@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { BuscadorGlobal } from "@/components/layout/BuscadorGlobal";
 import { Avatar } from "@/components/ui/Avatar";
+import { IconoSalir } from "@/components/ui/Iconos";
 import { BotonEnlace } from "@/components/ui/Boton";
 import { cerrarSesion } from "@/server/actions/cuentas";
 import type { Visitante } from "@/server/auth/session";
@@ -16,13 +17,17 @@ type Props = {
 export function BarraSuperior({ visitante, sectorPropio }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-6">
-        <Link href="/" className="font-display text-lg font-bold text-brand-700">
+      {/* En móvil el buscador baja a una segunda fila: cinco elementos en una
+          sola no caben en 390px y el campo de búsqueda quedaba inservible. */}
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-6">
+        <Link href="/" className="mr-auto font-display text-lg font-bold text-brand-700 sm:mr-0">
           FormaLink
         </Link>
 
-        <Suspense fallback={<div className="flex-1" />}>
-          <BuscadorGlobal />
+        <Suspense fallback={<div className="order-last w-full sm:order-none sm:w-auto sm:flex-1" />}>
+          <div className="order-last w-full sm:order-none sm:w-auto sm:flex-1">
+            <BuscadorGlobal />
+          </div>
         </Suspense>
 
         {visitante.tipo === "usuario" ? (
@@ -39,9 +44,11 @@ export function BarraSuperior({ visitante, sectorPropio }: Props) {
             <form action={cerrarSesion}>
               <button
                 type="submit"
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                aria-label="Cerrar sesión"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
               >
-                Cerrar sesión
+                <span className="hidden sm:inline">Cerrar sesión</span>
+                <IconoSalir className="size-5 sm:hidden" />
               </button>
             </form>
           </div>

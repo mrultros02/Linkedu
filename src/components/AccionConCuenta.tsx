@@ -22,7 +22,7 @@ export function AccionConCuenta({ visitante, motivo, etiquetaInvitado, children 
   return (
     <Link
       href={`/registro?motivo=${encodeURIComponent(motivo)}`}
-      className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50 hover:underline"
     >
       {etiquetaInvitado ?? "Crea una cuenta para esto"}
     </Link>

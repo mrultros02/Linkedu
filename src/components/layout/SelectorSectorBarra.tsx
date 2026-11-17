@@ -31,7 +31,7 @@ export function SelectorSectorBarra({ sector }: { sector: string | null }) {
         value={sector ?? ""}
         onChange={(evento) => cambiar(evento.target.value)}
         disabled={navegando}
-        className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-700 disabled:opacity-60"
+        className="min-h-11 max-w-[9.5rem] rounded-lg border border-slate-300 bg-white px-2 py-2 text-base text-slate-700 disabled:opacity-60 sm:max-w-none"
       >
         <option value="">Todos los sectores</option>
         {CODIGOS_SECTOR.map((codigo) => (

@@ -69,7 +69,10 @@ export function TarjetaPublicacion({
         // eslint-disable-next-line @next/next/no-img-element -- URL arbitraria del compositor, no un asset local optimizable.
         <img
           src={publicacion.imagenUrl}
-          alt=""
+          // La imagen es contenido, no decoración: con alt="" un lector de
+          // pantalla no podría explicarla. Alternativa genérica mientras el
+          // compositor no pida un texto alternativo (decisión de producto).
+          alt={`Imagen compartida por ${publicacion.autor.nombre}`}
           className="max-h-96 w-full rounded-xl border border-slate-200 object-cover"
         />
       ) : null}

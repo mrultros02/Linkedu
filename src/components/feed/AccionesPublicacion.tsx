@@ -19,7 +19,7 @@ export function AccionesPublicacion({ publicacion, visitante }: { publicacion: P
             <button
               type="submit"
               aria-pressed={publicacion.meGustaDelVisitante}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${
                 publicacion.meGustaDelVisitante ? "text-brand-700" : "text-slate-600"
               }`}
             >
@@ -69,11 +69,11 @@ export function AccionesPublicacion({ publicacion, visitante }: { publicacion: P
             required
             maxLength={500}
             placeholder="Escribe un comentario..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30"
           />
           <button
             type="submit"
-            className="shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50"
+            className="min-h-11 min-w-11 shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50"
           >
             Comentar
           </button>

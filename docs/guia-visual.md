@@ -220,7 +220,7 @@ Escala tipográfica (clases estándar de Tailwind, sin redefinir):
   - Reposo: `shadow-sm`
   - Elevado (menú, modal, dropdown): `shadow-md` / `shadow-xl`
   - No usar `shadow-2xl`: se ve plano y anticuado proyectado.
-- Foco de teclado (no negociable, en todo elemento interactivo): `focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2`. Nunca `outline-none` sin este sustituto.
+- Foco de teclado (no negociable, en todo elemento interactivo): `focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2`. Nunca `outline-none` sin este sustituto. Implementado también de forma centralizada en `globals.css` (`:focus-visible` dentro de `@layer base`), para que todo elemento lo tenga aunque el componente no repita las clases de Tailwind; no hace falta quitarlo si ya está puesto a mano en algún sitio.
 
 ---
 
@@ -290,25 +290,81 @@ Icono de escudo con check, `fill-brand-600`, 16px, junto al nombre de la empresa
 - Label: `text-sm font-medium text-slate-700 mb-1`
 - Error: `text-sm text-error-700 mt-1` + input con `border-error-700`
 - Texto de ayuda: `text-xs text-slate-500`
+- Todo campo de formulario (incluidos `<select>`) lleva `text-base`, nunca `text-sm`: por debajo de 16px, Safari de iOS hace zoom automático al enfocar. `Campo` ya lo documenta en un comentario; cualquier campo nuevo debe copiar ese criterio.
+
+### Buscador global y desplegable de sector (barra superior)
+
+Decisión de producto (`docs/producto.md`): el filtro de sector ya no vive en pastillas de la columna izquierda ni en una fila deslizable en móvil (lo que decía esta guía antes). Vive en la barra superior, junto al buscador de texto, y el mismo valor filtra a la vez el feed y la búsqueda.
+
+- Fila: `flex flex-1 items-center gap-2`, dentro de `BarraSuperior`.
+- Buscador de texto: igual que cualquier input (`text-base`, ver arriba); envía a `/buscar` arrastrando el sector elegido.
+- Desplegable de sector: mismo aspecto que un input (`rounded-lg border border-slate-300 bg-white px-2 py-2 text-base text-slate-700`), con la opción "Todos los sectores" seguida de los 4 sectores por nombre. Al cambiarlo, recarga la pantalla actual con `?sector=...` en la URL, así que el filtro se conserva al paginar o cambiar de pantalla.
+- El sector elegido aquí **no** usa el color propio de cada sector en el propio desplegable (es un control neutro de interfaz): el color de sector se reserva, como siempre, para identificar publicaciones y perfiles, no para decorar el filtro.
+
+### Pastillas de sector — ahora solo en formularios (registro, edición)
+
+El componente de pastillas (`SelectorSector`) ya no es un filtro: es la forma de **elegir** sector al registrarse o editar un perfil. Radio/checkbox real oculto solo visualmente (`sr-only`, nunca `display:none`, para que el lector de pantalla siga anunciando marcado/no marcado); aspecto `inline-flex items-center gap-1.5 rounded-full border-2 border-transparent px-3 py-1.5 text-sm font-medium`, con `peer-checked:border-current peer-checked:font-semibold` — el grosor y el borde confirman la selección sin depender solo del color — y fondo/texto con `estiloSector(...).etiqueta`.
+
+### Compositor ("¿Qué quieres compartir?")
+
+Tarjeta fija al principio de la columna central, encima del feed (ancla `id="compositor"`, a la que apunta el botón "+" de la barra inferior en móvil). No tiene versión colapsada: se muestra siempre completa, con o sin sesión.
+
+- Con sesión: `<h2 class="font-display text-lg font-semibold text-slate-900">` + textarea (`text-base`) + campo de URL de imagen opcional (`text-base`, no `text-sm`) + botón `Boton` primario "Publicar".
+- Sin sesión (invitado): el mismo marco, con un `<textarea>` de muestra deshabilitado y atenuado (`aria-hidden`, no es información real) y, debajo, el patrón "Crea cuenta para esto" en vez del botón de publicar.
+
+### Patrón "Crea cuenta para esto" (invitado)
+
+Toda acción que pide cuenta — me gusta, comentar, conectar, seguir, publicar, postularse — usa el mismo componente puente (`AccionConCuenta`) en el sitio exacto donde iría la acción real. En vez de desactivar el control (gris, candado), se sustituye por un enlace a `/registro`: `inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50 hover:underline`. El texto siempre dice qué se gana ("Postularme", "Comentar", "Crear cuenta para publicar"), nunca solo "Inicia sesión": es una invitación, no un aviso de que algo está bloqueado.
+
+Para la columna izquierda del invitado (ver más abajo) y para la tarjeta del compositor, la invitación sube de categoría a botón primario (`Boton`), porque ahí es la llamada a la acción principal de la pantalla, no una acción secundaria dentro de una publicación.
+
+### Tarjeta de perfil propio (columna izquierda, versión mini)
+
+Versión condensada de la "Tarjeta de perfil" de más arriba, pensada para la columna lateral de 240px de la portada:
+
+- Con sesión: franja de sector `h-2` a sangre (se cancela el padding de `Tarjeta` con `-m-4 sm:-m-6` para que la franja llegue al borde) + avatar 64px (`tamano="lg"`) + nombre + titular + pill de sector + conexiones; en cuenta premium, además, visitas al perfil.
+- Invitado: no hay mini-tarjeta de perfil — se sustituye por una invitación a registrarse con el mismo patrón que el resto de la pantalla (beneficio concreto + botón primario "Crear cuenta"), nunca un hueco vacío ni un bloqueo.
+
+### Columna de sugerencias (columna derecha)
+
+Tres bloques, siempre en este orden porque el primero es el diferenciador del producto:
+1. "Búsquedas en las que encajas", con el indicador de encaje.
+2. "Formadores de tu sector", con botón "Conectar".
+3. "Empresas de tu sector", con botón "Seguir".
+
+Cada bloque es una `Tarjeta` independiente con su propio `<h2 class="font-display text-base font-semibold text-slate-900">`. Solo se muestra a quien tiene cuenta.
+
+### Barra inferior (móvil)
+
+Patrón de app social (decisión 8 de la sección 9), `fixed inset-x-0 bottom-0`, con objetivos táctiles `min-h-11 min-w-11` ya aplicados correctamente: es la referencia a copiar en cualquier otro botón de la pantalla que no llegue a 44×44px. El botón central de publicar lleva el único fondo `bg-brand-700` de la barra, para marcar la acción principal. Enlaza a Inicio, Buscar y Publicar; Mensajes y Mi perfil se añaden cuando existan esas pantallas (no es una decisión de diseño pendiente, es que las pantallas todavía no están construidas).
 
 ---
 
 ## 7. Estructura de pantalla
 
-### Escritorio (≥ 1024px): 3 columnas
+La portada (feed social, `docs/producto.md`) es la pantalla de referencia de esta sección; el resto de pantallas reutilizan la misma barra superior y los mismos puntos de corte.
 
-- **Izquierda** (~260px, fija): logo, mini-tarjeta de perfil propio, navegación (Feed, Buscar, Mensajes, Notificaciones, Mi perfil/empresa), **filtro rápido por sector** (4 pills con icono + color) — momento clave para mostrar el diferenciador del producto.
-- **Centro** (`max-w-2xl`): compositor de publicación (con los 4 tipos como acciones rápidas) + feed.
-- **Derecha** (~300px, se puede ocultar en tablet): "Búsquedas que encajan contigo", alianzas recientes, aviso premium discreto.
-- **Barra superior** fija: logo, buscador central con filtro de sector integrado, iconos de mensajes/notificaciones/avatar.
+### Barra superior (todas las pantallas, con sesión o como invitado)
 
-### Móvil (< 640px): columna única
+Fija (`sticky top-0`): logo, buscador global con desplegable de sector integrado (ver sección 6) y, a la derecha, el estado de la cuenta — avatar + nombre + "Cerrar sesión" con sesión, o "Estás como invitado" + botón "Crear cuenta" sin ella.
 
-- Barra superior: logo + icono de búsqueda + avatar.
-- Fila de 4 pills de sector con scroll horizontal, pegada bajo la barra superior.
-- Compositor colapsado a una barra "Comparte algo..." que abre pantalla completa.
-- **Barra inferior fija de 5 iconos** (Feed, Buscar, Publicar [+, centrado y elevado en `bg-brand-700`], Mensajes, Perfil) — patrón de app social, deliberadamente distinto del menú superior de LinkedIn.
-- Columna derecha (matches, alianzas) se omite en móvil; accesible desde la pestaña Buscar.
+### Escritorio: hasta 3 columnas, en dos puntos de corte distintos
+
+- **A partir de 1024px** (`lg:`): aparece la **columna izquierda** (240px, fija/sticky) con la tarjeta de mi perfil, o la invitación a registrarse si soy invitado.
+- **A partir de 1280px** (`xl:`): aparece además la **columna derecha** (300px, fija/sticky) con las sugerencias de mi sector.
+- **Columna central** (ancho flexible entre las otras dos, dentro de un contenedor `max-w-6xl`): compositor + feed con los 4 tipos de publicación mezclados, paginado de 20 en 20.
+- **Aviso para la presentación en proyector**: la columna derecha (sugerencias, con el indicador de encaje) solo aparece a partir de 1280px *de viewport*, y un proyector a 1280×720 con cualquier barra de navegador o scrollbar ya baja de esos 1280px — esa columna podría no verse en directo aunque se vea perfectamente en el portátil de quien presenta. Antes de la presentación: maximizar la ventana en una pantalla de al menos 1366px de ancho, o comprobar con las herramientas de desarrollo a qué ancho exacto aparece. Ver lista de arreglos para una propuesta de punto de corte más seguro.
+
+### Móvil (por debajo de 1024px): columna única
+
+- Misma barra superior que en escritorio (logo + buscador + selector de sector + cuenta); no hay una versión reducida de la barra para móvil.
+- Compositor y feed en una sola columna; el compositor **no** se colapsa en una barra breve: se muestra siempre completo, encima del feed.
+- La columna de sugerencias no se muestra en móvil (todavía no tiene una pantalla propia a la que mover ese contenido).
+- **Barra inferior fija** (ver sección 6), con los objetivos táctiles de 44×44px aplicados.
+
+### Invitado
+
+Misma estructura de columnas que con sesión, según el ancho disponible, con dos diferencias: la columna izquierda se sustituye por una invitación a registrarse, y cada acción que pediría cuenta en el centro o en el feed se sustituye por el patrón "Crea cuenta para esto" (sección 6). El invitado ve todo el contenido del feed, los perfiles públicos y las búsquedas; no ve datos de contacto.
 
 ---
 
@@ -318,7 +374,7 @@ Icono de escudo con check, `fill-brand-600`, 16px, junto al nombre de la empresa
 2. El color nunca es el único portador de significado: encaje siempre con % + texto; coincide/falta siempre con icono + texto; sector siempre con icono + nombre, no solo color (daltonismo).
 3. Foco de teclado visible siempre (`focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2`), nunca `outline-none` sin sustituto.
 4. Texto mínimo 16px (`text-base`) en campos de formulario (evita el zoom automático de iOS) y 14px (`text-sm`) en cualquier texto de interfaz.
-5. Objetivos táctiles ≥ 44×44px en móvil (iconos de la barra inferior, botones de acción).
+5. Objetivos táctiles ≥ 44×44px en móvil (iconos de la barra inferior, botones de acción). La barra inferior (sección 6) ya lo cumple con `min-h-11 min-w-11`: es la referencia a copiar en cualquier botón que no llegue a esa medida.
 6. Un solo `<h1>` por página, jerarquía de encabezados sin saltos; iconos funcionales con `aria-label`, decorativos con `alt=""`.
 7. Errores de formulario anunciados (`aria-describedby`), no solo color rojo.
 8. Respetar `prefers-reduced-motion` (transiciones de 150-200ms, nada decorativo si el usuario lo ha desactivado).
@@ -335,3 +391,5 @@ Icono de escudo con check, `fill-brand-600`, 16px, junto al nombre de la empresa
 6. **Distinción del tipo de publicación**: icono + etiqueta de texto, sin color propio, para no competir con el color de sector (el diferenciador principal del producto).
 7. **Fondo del avatar de iniciales**: teñido con el color del sector de la persona, para reforzar la identidad de sector incluso sin foto.
 8. **Navegación móvil**: barra inferior de 5 iconos, estilo app social, en vez de un menú superior tipo LinkedIn, para marcar más diferencia y ser más usable con el pulgar.
+9. **Filtro de sector**: pasa de las pastillas (columna izquierda en escritorio, fila deslizable en móvil) a un buscador global con desplegable de sector (Todos + 4) en la barra superior, que filtra feed y búsqueda a la vez (`docs/producto.md`). Las pastillas de color quedan solo para *elegir* sector en formularios (registro, edición), nunca como filtro, para no tener dos mecanismos de sector en la misma pantalla.
+10. **Invitado**: ninguna acción que pida cuenta se desactiva (gris, candado); todas se sustituyen por un enlace a crear cuenta en el mismo lugar de la pantalla, con un texto que dice qué se gana. Transmite invitación, no restricción.
