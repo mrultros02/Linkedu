@@ -4,6 +4,8 @@ Red social profesional para **empresas de formación** y los **formadores y crea
 
 Todo lo decidido sobre el producto está en `docs/producto.md`.
 
+**Al empezar una sesión, lee `docs/estado.md`**: dice qué está hecho, qué queda y cómo arrancar.
+
 ## Fase actual: primera versión (aplicación real)
 
 - Qué incluye, flujo principal, datos iniciales y recortes: `docs/producto.md`, sección "Primera versión".
