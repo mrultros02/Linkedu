@@ -1,0 +1,71 @@
+# Decisiones técnicas
+
+Última actualización: 2026-11-17
+
+Decisiones del proyecto base de la primera versión. Las de producto están en `docs/producto.md`; las visuales, en `docs/guia-visual.md`.
+
+## Versiones fijadas
+
+Se fijan **versiones exactas** (`.npmrc` con `save-exact=true`) y se comitea `package-lock.json`.
+
+| Paquete | Versión | Motivo |
+|---|---|---|
+| next | 16.4.6 | Última estable |
+| react / react-dom | 19.3.1 | La que exige Next 16 |
+| typescript | 6.0.3 | **No 7.0.2**: `typescript-eslint` declara `typescript <6.1.0`, así que con TS 7 se pierde el linter con tipos |
+| tailwindcss | 4.3.5 | v4: sin `tailwind.config.ts`, los tokens van en CSS con `@theme` |
+| prisma / @prisma/client | 7.10.1 | **No 8**: el `latest` de npm es `8.0.0-rc.34`, una versión candidata |
+| @prisma/adapter-pg + pg | 7.10.1 / 8.23.1 | En Prisma 7 el adaptador es obligatorio; `pg` es JavaScript puro |
+| better-auth | 1.7.25 | Autenticación |
+| zod | 4.6.7 | Validación |
+| vitest + vite | 5.1.0 + 8.3.8 | Vitest 5 exige vite ≥6.4 como peer |
+| @playwright/test | 1.65.1 | Pruebas de extremo a extremo |
+| eslint + eslint-config-next | 10.15.0 + 16.4.6 | `eslint-config-next` acepta ESLint ≥9 |
+
+Node 26.13 es compatible con todo. Ningún paquete necesita compilación nativa.
+
+## Base de datos: PostgreSQL 18.6 en un contenedor
+
+Elegido frente a instalarlo con `pacman` porque en Arch (rolling release) un `pacman -Syu` puede subir de versión mayor y dejar el cluster sin arrancar hasta hacer `pg_upgrade`. Con contenedor la versión queda fijada y la base se borra y recrea en segundos.
+
+- **Puerto 5433** en el equipo, no el 5432: ese lo ocupa otro proyecto (`vainted-postgres`).
+- El volumen se monta en `/var/lib/postgresql`, **no** en `/var/lib/postgresql/data`: en PostgreSQL 18 la imagen oficial cambió la ruta de los datos. Con la ruta antigua se pierden.
+- Un único archivo de entorno, `.env.local`, que es el que carga Next de serie. `prisma7.config.ts` lo lee con `dotenv` porque la CLI de Prisma no lo hace sola.
+
+## Autenticación: Better Auth
+
+Lucia está deprecada desde 2025 y Auth.js/NextAuth v5 está en mantenimiento. Better Auth es el sucesor activo, con adaptador de Prisma, email y contraseña nativos, y sesiones en base de datos (mejor para RGPD que un token opaco).
+
+Queda **fuera** de la librería, en `src/server/`, con validación Zod y pruebas de acceso denegado:
+
+- verificación por dominio de correo y lista de proveedores gratuitos excluidos;
+- permisos de mensajería y límite de 15 / 100 conversaciones nuevas al mes;
+- "quién ha visto tu perfil" según el plan.
+
+## Orden del feed
+
+```
+puntuación = 0,45 × recencia + 0,35 × relevancia + 0,20 × habilidades
+```
+
+- `recencia = 1 / (1 + díasDeAntigüedad / 3)` → hoy 1,0 · 3 días 0,5 · 10 días 0,23.
+- `relevancia = min(1; 0,6 × mismoSector + 0,5 × autorRelacionado)`.
+- `habilidades = habilidadesCoincidentes / habilidadesExigidas` — el **mismo cálculo** que el indicador de encaje, para que el feed y el "encajas al 80 %" nunca se contradigan.
+
+Los tres pesos viven en un solo archivo para poder ajustarlos probando con los datos iniciales.
+
+## Cambios respecto al plan inicial, descubiertos al construir
+
+1. **Tailwind se integra con `@tailwindcss/turbopack`**, no con `@tailwindcss/postcss`. No hay `postcss.config.mjs`: la plantilla oficial de Next 16 lo configura como regla de Turbopack en `next.config.ts`.
+2. **No hizo falta el apaño de Prisma con Turbopack.** El plan preveía forzar el generador antiguo `prisma-client-js` sin `output` para evitar el error `Cannot find module '.prisma/client/default'`. Con el generador moderno (`prisma-client` con `output = "../src/generated/prisma"`) más `serverExternalPackages: ["@prisma/client", "pg"]`, la lectura desde un Server Component funciona en desarrollo y en producción. Comprobado.
+3. **`cacheComponents` desactivado.** La plantilla de Next 16 lo trae activado, y obliga a envolver en `<Suspense>` o marcar como cacheada cada lectura de base de datos: en desarrollo pasa, pero `npm run build` falla. En FormaLink casi todo es dinámico y por usuario (feed, perfiles, mensajes), así que no aporta.
+4. **Las páginas con datos necesitan ser dinámicas.** Sin `cacheComponents`, Next prerenderiza en la compilación y los datos quedarían congelados. Las pantallas con sesión lo serán solas (leen la cookie); una página pública con datos necesita `export const dynamic = "force-dynamic"`.
+5. **`prisma init` añade cosas no pedidas**: descarga *skills* de terceros a `.claude/skills/`, `.agents/` y `.windsurf/`, crea un `skills-lock.json` y un `.env` con credenciales de ejemplo. Se han eliminado. Varias de esas skills empujan a Prisma 8 y a la base de datos en la nube de Prisma, en contra de lo decidido aquí.
+
+## Aviso de seguridad conocido y aceptado
+
+`npm audit` informa de 16 vulnerabilidades altas que son **una sola**: ReDoS en `picomatch` (GHSA-fc5q-39xc-vjpf), del que dependen ESLint, Vite y Vitest. Es herramienta de desarrollo, no llega al programa que se ejecuta, y no es alcanzable desde datos de un usuario. Lo que npm propone como arreglo es **bajar** a versiones anteriores (Vitest 3, eslint-config-next 16.3), así que no se aplica. Revisar cuando `picomatch` publique 4.0.8.
+
+## Pendiente de la fase de arranque
+
+Pasos 4 en adelante del plan: Better Auth y su migración, modelo de dominio completo (`modelador-datos`), datos iniciales con las 4 empresas y 12 profesionales, configuración de Vitest y Playwright, y aplicar `docs/guia-visual.md` a `globals.css` y `layout.tsx`.

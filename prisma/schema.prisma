@@ -1,0 +1,25 @@
+// Esquema de datos de FormaLink.
+// La URL de conexión está en prisma7.config.ts (Prisma 7), no aquí.
+// Modelo de dominio completo: lo define el agente `modelador-datos`.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Taxonomía controlada de sectores. Los 4 del lanzamiento están en prisma/seed.ts.
+model Sector {
+  id       String   @id @default(cuid())
+  /// Identificador estable usado en el código y las URLs: "ciberseguridad", "cloud-devops"...
+  codigo   String   @unique
+  nombre   String
+  /// Color del sector según docs/guia-visual.md
+  color    String
+  creadoEn DateTime @default(now())
+
+  @@map("sectores")
+}

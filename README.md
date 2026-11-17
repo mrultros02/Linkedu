@@ -2,6 +2,35 @@
 
 Esta guía explica cómo trabajar con los agentes y skills de este proyecto, pensada para quien usa la orquestación con agentes por primera vez.
 
+## Arranque rápido (la aplicación ya existe)
+
+Requisitos: Node 20 o superior y Docker. Desde la carpeta del proyecto:
+
+```bash
+npm install                 # dependencias (versiones fijas, ver .npmrc)
+cp .env.example .env.local  # y cambia BETTER_AUTH_SECRET por: openssl rand -base64 32
+npm run db:up               # PostgreSQL 18 en un contenedor, puerto 5433
+npx prisma migrate dev      # crea las tablas
+npm run db:seed             # datos iniciales
+npm run dev                 # http://localhost:3000
+```
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run typecheck` | Comprobar tipos |
+| `npm run lint` | Linter |
+| `npm test` | Pruebas unitarias |
+| `npm run db:up` / `db:down` | Arrancar / parar la base de datos |
+| `npm run db:migrate` | Aplicar cambios del esquema |
+| `npm run db:seed` | Cargar los datos iniciales |
+| `npm run db:reset` | Vaciar la base de datos y volver a sembrarla |
+| `npm run db:studio` | Ver y editar los datos en el navegador |
+
+La base de datos usa el puerto **5433** del equipo (el 5432 estaba ocupado por otro proyecto). La cadena de conexión está en `.env.local`, que no se comitea; `.env.example` es la plantilla.
+
+Las decisiones técnicas y visuales están en `docs/decisiones-tecnicas.md` y `docs/guia-visual.md`.
+
 ## 1. Idea general en 2 minutos
 
 Trabajas con **Claude Code** dentro de esta carpeta. Claude Code lee automáticamente:
@@ -24,18 +53,14 @@ Tú hablas con el **agente principal**, que actúa como jefe de equipo. Cuando u
 3. Arranca Claude Code ejecutando `claude` dentro de la carpeta.
 4. Si usas Git, haz un commit inicial. Así puedes deshacer cualquier cambio de los agentes.
 
-El proyecto aún no tiene código: los comandos de `CLAUDE.md` (`npm run dev`, etc.) funcionarán cuando exista la aplicación.
+**Fase actual: primera versión**, con base de datos y cuentas, funcionando en tu ordenador. Qué incluye está en `docs/producto.md`, sección "Primera versión". El proyecto base (Next.js, Prisma y PostgreSQL) ya está montado: ver "Arranque rápido" más arriba.
 
-**Fase actual: primera versión**, con base de datos y cuentas, funcionando en tu ordenador. Qué incluye está en `docs/producto.md`, sección "Primera versión". Para arrancar, desde Windows Terminal:
+Para abrir una sesión de trabajo:
 
-```powershell
-cd "ruta\a\la\carpeta\del\proyecto"
+```bash
+cd /home/archlioli/DAW/FormaLink
 claude
 ```
-
-Primer mensaje para pegar:
-
-> Lee `CLAUDE.md` y `docs/producto.md`. Usa el agente arquitecto para planificar el proyecto base de la primera versión (Next.js, TypeScript, Tailwind, PostgreSQL en local, Prisma y autenticación), con información actual de herramientas y librerías. Después pide al especialista-diseno una guía visual. Enséñame ambos planes y las decisiones que tenga que tomar antes de crear archivos.
 
 ## 3. Los agentes: quién hace qué
 

@@ -1,0 +1,24 @@
+# Base de datos de desarrollo de FormaLink.
+# Arrancar: npm run db:up   ·   Parar: npm run db:down   ·   Borrar datos: docker compose down -v
+services:
+  db:
+    image: postgres:18.6-alpine
+    container_name: formalink-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: formalink
+      POSTGRES_PASSWORD: formalink_dev
+      POSTGRES_DB: formalink
+    ports:
+      - "5433:5432"   # 5433 en el equipo: el 5432 lo usa otro proyecto (vainted-postgres)
+    volumes:
+      # En PostgreSQL 18 los datos viven en /var/lib/postgresql (NO en .../data, como en PG 17 y anteriores)
+      - formalink-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U formalink -d formalink"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  formalink-pgdata:
