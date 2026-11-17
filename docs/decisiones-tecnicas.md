@@ -62,10 +62,30 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 4. **Las páginas con datos necesitan ser dinámicas.** Sin `cacheComponents`, Next prerenderiza en la compilación y los datos quedarían congelados. Las pantallas con sesión lo serán solas (leen la cookie); una página pública con datos necesita `export const dynamic = "force-dynamic"`.
 5. **`prisma init` añade cosas no pedidas**: descarga *skills* de terceros a `.claude/skills/`, `.agents/` y `.windsurf/`, crea un `skills-lock.json` y un `.env` con credenciales de ejemplo. Se han eliminado. Varias de esas skills empujan a Prisma 8 y a la base de datos en la nube de Prisma, en contra de lo decidido aquí.
 
+## Autenticación: detalles de la implementación
+
+- **El esquema de las tablas de Better Auth se obtuvo de la versión instalada**, no de la documentación: su CLI oficial (`@better-auth/cli`) va por detrás (1.4.21 frente a la librería 1.7.25) y habría generado tablas desparejadas. Si hay que regenerarlo tras actualizar Better Auth, se saca con `getAuthTables()` de `better-auth/db` pasándole `opcionesAuth`.
+- **`tipoCuenta` y `plan` son `String`, no `enum` de Prisma.** Better Auth los gestiona como `additionalFields` de tipo `"string"` y un enum podría romper el adaptador. El valor cerrado se garantiza validando con Zod en el servidor (`src/schemas/cuentas.ts`).
+- **La tabla de usuarios se llama `user`**, que es palabra reservada en PostgreSQL. Prisma la entrecomilla sola; en consultas a mano hay que escribir `SELECT * FROM "user";`.
+- **No se exige verificar el correo para entrar.** Una empresa sin verificar puede usar la plataforma, pero no luce distintivo ni puede escribir a desconocidos (`docs/producto.md`).
+
+## Trampas de Prisma 7 encontradas al construir
+
+- **`prisma migrate dev` ya NO regenera el cliente.** Esto provocó que Better Auth diera "faltan las tablas user, session, account, verification" cuando sí existían. Por eso `npm run db:migrate` encadena `prisma generate`, `db:reset` también, y hay un `postinstall` que lo hace al instalar. Si alguna vez vuelve a aparecer un error de "tabla que falta" y la tabla está en la base de datos, el cliente generado está obsoleto: `npx prisma generate`.
+- **El seed se ejecuta con `tsx` y las importaciones se evalúan antes que `dotenv`.** `npm run db:seed` funciona porque `prisma7.config.ts` carga el entorno antes; ejecutando `tsx prisma/seed.ts` a pelo hay que pasar `DATABASE_URL` por delante del comando.
+
+## Reglas que el modelo de datos deja al código (para `backend-dev`)
+
+- **Una sola conversación por pareja**: no hay restricción en la base de datos (la mensajería está modelada con una tabla de participantes, reutilizable para grupos). Antes de crear una conversación hay que buscar si ya existe una con esos dos participantes.
+- **`cuentaParaLimite`** se decide y se guarda al crear la conversación, y no se recalcula después. La regla de `docs/producto.md`: no cuentan las conversaciones con profesionales conectados ni con quien se ha postulado a una búsqueda de esa empresa.
+- **El encaje no se guarda**: se calcula al consultar, comparando las habilidades que exige una búsqueda con las del profesional. Mismo cálculo para el feed y para la búsqueda, en un solo sitio.
+
 ## Aviso de seguridad conocido y aceptado
 
 `npm audit` informa de 16 vulnerabilidades altas que son **una sola**: ReDoS en `picomatch` (GHSA-fc5q-39xc-vjpf), del que dependen ESLint, Vite y Vitest. Es herramienta de desarrollo, no llega al programa que se ejecuta, y no es alcanzable desde datos de un usuario. Lo que npm propone como arreglo es **bajar** a versiones anteriores (Vitest 3, eslint-config-next 16.3), así que no se aplica. Revisar cuando `picomatch` publique 4.0.8.
 
-## Pendiente de la fase de arranque
+## Pendiente
 
-Pasos 4 en adelante del plan: Better Auth y su migración, modelo de dominio completo (`modelador-datos`), datos iniciales con las 4 empresas y 12 profesionales, configuración de Vitest y Playwright, y aplicar `docs/guia-visual.md` a `globals.css` y `layout.tsx`.
+Hecho: proyecto base, autenticación con su migración, modelo de dominio completo, datos iniciales y pruebas unitarias con Vitest.
+
+Queda: aplicar `docs/guia-visual.md` a `globals.css` y `layout.tsx`, las pantallas (registro e inicio de sesión, perfiles, feed, búsqueda, búsquedas con postulación, mensajería), Playwright con la prueba del flujo principal, y las fotos de perfil generadas (mientras no existan, se muestran las iniciales).

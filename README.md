@@ -29,6 +29,18 @@ npm run dev                 # http://localhost:3000
 
 La base de datos usa el puerto **5433** del equipo (el 5432 estaba ocupado por otro proyecto). La cadena de conexión está en `.env.local`, que no se comitea; `.env.example` es la plantilla.
 
+### Cuentas de prueba
+
+Los datos iniciales (`prisma/seed.ts`) crean 4 empresas y 12 profesionales ficticios. La contraseña es la misma para todas: **`formalink123`**.
+
+| Cuenta | Email | Tipo | Plan |
+|---|---|---|---|
+| Empresa (verificada) | `admin@nebulasec-academy.es` | Empresa | Gratuito |
+| Profesional | `mateo.herrera@correo-demo.es` | Profesional | Gratuito |
+| Profesional premium | `lucia.fernandez@correo-demo.es` | Profesional | Premium (ve quién ha visitado su perfil) |
+
+Hay una cuarta empresa (`CodeCrafters School`, correo `admin.codecrafters@gmail.com`) registrada **sin** distintivo de verificación a propósito: su dominio de correo no coincide con su web.
+
 Las decisiones técnicas y visuales están en `docs/decisiones-tecnicas.md` y `docs/guia-visual.md`.
 
 ## 1. Idea general en 2 minutos

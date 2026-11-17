@@ -21,5 +21,607 @@ model Sector {
   color    String
   creadoEn DateTime @default(now())
 
+  perfilesProfesionales PerfilProfesional[]
+  empresas              EmpresaSector[]
+  habilidades           HabilidadSector[]
+  cursos                Curso[]
+  publicaciones         Publicacion[]
+  busquedas             Busqueda[]
+
   @@map("sectores")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Modelo de dominio. Convenciones: modelos y campos en español, tablas en
+// plural y en español (@@map). Taxonomía controlada en tablas (Sector,
+// Habilidad), nunca texto libre. Conjuntos cerrados como enum de Prisma.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum NivelHabilidad {
+  BASICO
+  INTERMEDIO
+  AVANZADO
+  EXPERTO
+}
+
+enum Modalidad {
+  PRESENCIAL
+  ONLINE
+  BOOTCAMP
+}
+
+enum Disponibilidad {
+  DISPONIBLE
+  NO_DISPONIBLE
+}
+
+/// Control de visibilidad del perfil (ver skill rgpd-privacidad).
+enum VisibilidadPerfil {
+  PRIVADO
+  SOLO_EMPRESAS_VERIFICADAS
+  PUBLICO
+}
+
+enum RolCurso {
+  IMPARTIDO
+  CREADO
+}
+
+enum TipoPublicacion {
+  TEXTO_IMAGEN
+  CURSO_NUEVO
+  BUSQUEDA_PUBLICADA
+  LOGRO_CERTIFICACION
+}
+
+enum EstadoConexion {
+  PENDIENTE
+  ACEPTADA
+  RECHAZADA
+}
+
+enum EstadoAlianza {
+  PENDIENTE
+  ACEPTADA
+  RECHAZADA
+}
+
+enum EstadoBusqueda {
+  ABIERTA
+  CERRADA
+}
+
+enum EstadoPostulacion {
+  ENVIADA
+  VISTA
+  ACEPTADA
+  RECHAZADA
+}
+
+/// Perfil de un profesional (formador o creador de contenido). 1:1 con User.
+model PerfilProfesional {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  titular   String
+  resumen   String?
+  sectorId  String
+  sector    Sector  @relation(fields: [sectorId], references: [id])
+  ubicacion String?
+  /// Mientras esté vacía, la interfaz muestra las iniciales (ver docs/producto.md).
+  foto      String?
+
+  disponibilidad Disponibilidad    @default(DISPONIBLE)
+  modalidades    Modalidad[]
+  /// Control de visibilidad del perfil (skill rgpd-privacidad): quién puede verlo.
+  visibilidad    VisibilidadPerfil @default(PUBLICO)
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  habilidades         HabilidadProfesional[]
+  certificaciones     Certificacion[]
+  cursos              CursoProfesional[]
+  conexionesEnviadas  Conexion[]             @relation("ConexionSolicitante")
+  conexionesRecibidas Conexion[]             @relation("ConexionReceptor")
+  empresasSeguidas    SeguimientoEmpresa[]
+  postulaciones       Postulacion[]
+  visitasRecibidas    VisitaPerfil[]         @relation("PerfilProfesionalVisitado")
+
+  @@index([sectorId])
+  @@map("perfiles_profesionales")
+}
+
+/// Taxonomía controlada de habilidades. Puede pertenecer a varios sectores.
+model Habilidad {
+  id       String   @id @default(cuid())
+  codigo   String   @unique
+  nombre   String
+  creadoEn DateTime @default(now())
+
+  sectores  HabilidadSector[]
+  perfiles  HabilidadProfesional[]
+  busquedas BusquedaHabilidad[]
+
+  @@map("habilidades")
+}
+
+/// Relación muchos-a-muchos habilidad-sector.
+model HabilidadSector {
+  id          String    @id @default(cuid())
+  habilidadId String
+  sectorId    String
+  habilidad   Habilidad @relation(fields: [habilidadId], references: [id], onDelete: Cascade)
+  sector      Sector    @relation(fields: [sectorId], references: [id], onDelete: Cascade)
+
+  @@unique([habilidadId, sectorId])
+  @@index([sectorId])
+  @@map("habilidades_sectores")
+}
+
+/// Habilidad declarada por un profesional, con nivel. Base del cálculo de encaje.
+model HabilidadProfesional {
+  id                  String            @id @default(cuid())
+  perfilProfesionalId String
+  habilidadId         String
+  nivel               NivelHabilidad
+  perfilProfesional   PerfilProfesional @relation(fields: [perfilProfesionalId], references: [id], onDelete: Cascade)
+  habilidad           Habilidad         @relation(fields: [habilidadId], references: [id], onDelete: Cascade)
+  creadoEn            DateTime          @default(now())
+
+  @@unique([perfilProfesionalId, habilidadId])
+  @@index([habilidadId])
+  @@map("habilidades_profesionales")
+}
+
+model Certificacion {
+  id                  String            @id @default(cuid())
+  perfilProfesionalId String
+  perfilProfesional   PerfilProfesional @relation(fields: [perfilProfesionalId], references: [id], onDelete: Cascade)
+  nombre              String
+  emisor              String
+  fechaObtencion      DateTime
+  fechaExpiracion     DateTime?
+  creadoEn            DateTime          @default(now())
+
+  publicaciones Publicacion[]
+
+  @@index([perfilProfesionalId])
+  @@map("certificaciones")
+}
+
+/// Empresa de formación. 1:1 con User (cuenta de tipo EMPRESA).
+model Empresa {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  nombre            String
+  descripcion       String?
+  web               String
+  /// Mientras esté vacío, la interfaz muestra las iniciales (ver docs/producto.md).
+  logo              String?
+  /// Distintivo de verificación: solo si confirmó un correo de un dominio que coincide con `web`.
+  verificada        Boolean @default(false)
+  dominioVerificado String?
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  sectores  EmpresaSector[]
+  cursos    Curso[]
+  busquedas Busqueda[]
+
+  alianzasComoA      Alianza[] @relation("AlianzaEmpresaA")
+  alianzasComoB      Alianza[] @relation("AlianzaEmpresaB")
+  alianzasPropuestas Alianza[] @relation("AlianzaPropuestaPor")
+
+  seguidores SeguimientoEmpresa[]
+  siguiendo  SeguimientoEntreEmpresas[] @relation("SeguimientoEmpresaSeguidora")
+  seguidaPor SeguimientoEntreEmpresas[] @relation("SeguimientoEmpresaSeguida")
+
+  conversacionesIniciadas Conversacion[]
+  visitasRecibidas        VisitaPerfil[] @relation("EmpresaVisitada")
+
+  @@map("empresas")
+}
+
+/// Relación muchos-a-muchos empresa-sector (una empresa puede formar en varios sectores).
+model EmpresaSector {
+  id        String  @id @default(cuid())
+  empresaId String
+  sectorId  String
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  sector    Sector  @relation(fields: [sectorId], references: [id], onDelete: Cascade)
+
+  @@unique([empresaId, sectorId])
+  @@index([sectorId])
+  @@map("empresas_sectores")
+}
+
+/// Curso del catálogo de una empresa.
+model Curso {
+  id            String    @id @default(cuid())
+  empresaId     String
+  empresa       Empresa   @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  titulo        String
+  descripcion   String?
+  sectorId      String
+  sector        Sector    @relation(fields: [sectorId], references: [id])
+  modalidad     Modalidad
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+
+  profesionales CursoProfesional[]
+  publicaciones Publicacion[]
+
+  @@index([empresaId])
+  @@index([sectorId])
+  @@map("cursos")
+}
+
+/// Relación profesional-curso: imparte, crea, o ambas cosas (`roles`).
+model CursoProfesional {
+  id                  String            @id @default(cuid())
+  cursoId             String
+  perfilProfesionalId String
+  curso               Curso             @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  perfilProfesional   PerfilProfesional @relation(fields: [perfilProfesionalId], references: [id], onDelete: Cascade)
+  roles               RolCurso[]
+  creadoEn            DateTime          @default(now())
+
+  @@unique([cursoId, perfilProfesionalId])
+  @@index([perfilProfesionalId])
+  @@map("cursos_profesionales")
+}
+
+/// Publicación del feed. El autor es siempre un User (profesional o empresa).
+model Publicacion {
+  id        String          @id @default(cuid())
+  autorId   String
+  autor     User            @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  tipo      TipoPublicacion
+  sectorId  String
+  sector    Sector          @relation(fields: [sectorId], references: [id])
+  contenido String
+  /// Generada en los datos iniciales; los usuarios nuevos no pueden subir imagen todavía.
+  imagenUrl String?
+
+  /// Solo cuando tipo = CURSO_NUEVO.
+  cursoId         String?
+  curso           Curso?         @relation(fields: [cursoId], references: [id], onDelete: SetNull)
+  /// Solo cuando tipo = BUSQUEDA_PUBLICADA.
+  busquedaId      String?
+  busqueda        Busqueda?      @relation(fields: [busquedaId], references: [id], onDelete: SetNull)
+  /// Solo cuando tipo = LOGRO_CERTIFICACION.
+  certificacionId String?
+  certificacion   Certificacion? @relation(fields: [certificacionId], references: [id], onDelete: SetNull)
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  meGustas    MeGusta[]
+  comentarios Comentario[]
+
+  @@index([autorId])
+  @@index([sectorId])
+  @@index([tipo])
+  @@index([creadoEn])
+  @@index([cursoId])
+  @@index([busquedaId])
+  @@index([certificacionId])
+  @@map("publicaciones")
+}
+
+model MeGusta {
+  id            String      @id @default(cuid())
+  publicacionId String
+  usuarioId     String
+  publicacion   Publicacion @relation(fields: [publicacionId], references: [id], onDelete: Cascade)
+  usuario       User        @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime    @default(now())
+
+  @@unique([publicacionId, usuarioId])
+  @@index([usuarioId])
+  @@map("me_gusta")
+}
+
+model Comentario {
+  id            String      @id @default(cuid())
+  publicacionId String
+  usuarioId     String
+  publicacion   Publicacion @relation(fields: [publicacionId], references: [id], onDelete: Cascade)
+  usuario       User        @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  contenido     String
+  creadoEn      DateTime    @default(now())
+
+  @@index([publicacionId, creadoEn])
+  @@index([usuarioId])
+  @@map("comentarios")
+}
+
+/// Conexión mutua entre dos profesionales (la recibe acepta o rechaza).
+model Conexion {
+  id            String            @id @default(cuid())
+  solicitanteId String
+  receptorId    String
+  solicitante   PerfilProfesional @relation("ConexionSolicitante", fields: [solicitanteId], references: [id], onDelete: Cascade)
+  receptor      PerfilProfesional @relation("ConexionReceptor", fields: [receptorId], references: [id], onDelete: Cascade)
+  estado        EstadoConexion    @default(PENDIENTE)
+  /// Par ordenado ("idMenor_idMayor") para que solo pueda existir una conexión entre dos profesionales, sin importar quién la inició.
+  parOrdenado   String            @unique
+  creadoEn      DateTime          @default(now())
+  actualizadoEn DateTime          @updatedAt
+
+  @@index([solicitanteId])
+  @@index([receptorId])
+  @@map("conexiones")
+}
+
+/// Un profesional sigue a una empresa (sin aceptación).
+model SeguimientoEmpresa {
+  id            String            @id @default(cuid())
+  profesionalId String
+  empresaId     String
+  profesional   PerfilProfesional @relation(fields: [profesionalId], references: [id], onDelete: Cascade)
+  empresa       Empresa           @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime          @default(now())
+
+  @@unique([profesionalId, empresaId])
+  @@index([empresaId])
+  @@map("seguimientos_empresas")
+}
+
+/// Una empresa sigue a otra (sin aceptación).
+model SeguimientoEntreEmpresas {
+  id          String   @id @default(cuid())
+  seguidoraId String
+  seguidaId   String
+  seguidora   Empresa  @relation("SeguimientoEmpresaSeguidora", fields: [seguidoraId], references: [id], onDelete: Cascade)
+  seguida     Empresa  @relation("SeguimientoEmpresaSeguida", fields: [seguidaId], references: [id], onDelete: Cascade)
+  creadoEn    DateTime @default(now())
+
+  @@unique([seguidoraId, seguidaId])
+  @@index([seguidaId])
+  @@map("seguimientos_entre_empresas")
+}
+
+/// Alianza entre dos empresas, propuesta por una y aceptada o rechazada por la otra.
+model Alianza {
+  id             String        @id @default(cuid())
+  empresaAId     String
+  empresaBId     String
+  empresaA       Empresa       @relation("AlianzaEmpresaA", fields: [empresaAId], references: [id], onDelete: Cascade)
+  empresaB       Empresa       @relation("AlianzaEmpresaB", fields: [empresaBId], references: [id], onDelete: Cascade)
+  propuestaPorId String
+  propuestaPor   Empresa       @relation("AlianzaPropuestaPor", fields: [propuestaPorId], references: [id], onDelete: Cascade)
+  estado         EstadoAlianza @default(PENDIENTE)
+  /// Par ordenado ("idMenor_idMayor") para que solo pueda existir una alianza entre dos empresas.
+  parOrdenado    String        @unique
+  creadoEn       DateTime      @default(now())
+  actualizadoEn  DateTime      @updatedAt
+
+  @@index([empresaAId])
+  @@index([empresaBId])
+  @@map("alianzas")
+}
+
+/// Búsqueda de profesional publicada por una empresa.
+model Busqueda {
+  id          String         @id @default(cuid())
+  empresaId   String
+  empresa     Empresa        @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  titulo      String
+  descripcion String
+  sectorId    String
+  sector      Sector         @relation(fields: [sectorId], references: [id])
+  modalidad   Modalidad?
+  estado      EstadoBusqueda @default(ABIERTA)
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  /// Habilidades exigidas. El encaje se calcula comparándolas con HabilidadProfesional, no se guarda.
+  habilidadesRequeridas BusquedaHabilidad[]
+  postulaciones         Postulacion[]
+  publicaciones         Publicacion[]
+
+  @@index([empresaId])
+  @@index([sectorId])
+  @@index([estado])
+  @@map("busquedas")
+}
+
+model BusquedaHabilidad {
+  id          String    @id @default(cuid())
+  busquedaId  String
+  habilidadId String
+  busqueda    Busqueda  @relation(fields: [busquedaId], references: [id], onDelete: Cascade)
+  habilidad   Habilidad @relation(fields: [habilidadId], references: [id], onDelete: Cascade)
+
+  @@unique([busquedaId, habilidadId])
+  @@index([habilidadId])
+  @@map("busquedas_habilidades")
+}
+
+/// Postulación de un profesional a una búsqueda publicada.
+model Postulacion {
+  id                  String            @id @default(cuid())
+  busquedaId          String
+  perfilProfesionalId String
+  busqueda            Busqueda          @relation(fields: [busquedaId], references: [id], onDelete: Cascade)
+  perfilProfesional   PerfilProfesional @relation(fields: [perfilProfesionalId], references: [id], onDelete: Cascade)
+  estado              EstadoPostulacion @default(ENVIADA)
+  mensaje             String?
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  @@unique([busquedaId, perfilProfesionalId])
+  @@index([perfilProfesionalId])
+  @@map("postulaciones")
+}
+
+/// Conversación de mensajería (pensada para 1:1, igual que las relaciones del producto).
+model Conversacion {
+  id String @id @default(cuid())
+
+  iniciadaPorId        String
+  iniciadaPor          User     @relation(fields: [iniciadaPorId], references: [id], onDelete: Cascade)
+  /// Si quien inicia es una cuenta de empresa, para contar el límite mensual de conversaciones nuevas.
+  iniciadaPorEmpresaId String?
+  iniciadaPorEmpresa   Empresa? @relation(fields: [iniciadaPorEmpresaId], references: [id], onDelete: SetNull)
+  /// Cuenta para el límite de 15/100 al mes (docs/producto.md): no cuenta si ya había conexión o postulación.
+  cuentaParaLimite     Boolean  @default(false)
+
+  creadoEn        DateTime @default(now())
+  ultimoMensajeEn DateTime @default(now())
+
+  participantes ParticipanteConversacion[]
+  mensajes      Mensaje[]
+
+  @@index([iniciadaPorEmpresaId, creadoEn])
+  @@index([ultimoMensajeEn])
+  @@map("conversaciones")
+}
+
+model ParticipanteConversacion {
+  id             String       @id @default(cuid())
+  conversacionId String
+  usuarioId      String
+  conversacion   Conversacion @relation(fields: [conversacionId], references: [id], onDelete: Cascade)
+  usuario        User         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  creadoEn       DateTime     @default(now())
+
+  @@unique([conversacionId, usuarioId])
+  @@index([usuarioId])
+  @@map("participantes_conversacion")
+}
+
+model Mensaje {
+  id             String       @id @default(cuid())
+  conversacionId String
+  autorId        String
+  conversacion   Conversacion @relation(fields: [conversacionId], references: [id], onDelete: Cascade)
+  autor          User         @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  contenido      String
+  leidoEn        DateTime?
+  creadoEn       DateTime     @default(now())
+
+  @@index([conversacionId, creadoEn])
+  @@index([autorId])
+  @@map("mensajes")
+}
+
+/// Registro de visitas a un perfil (profesional o empresa). Dato personal: ver skill rgpd-privacidad.
+model VisitaPerfil {
+  id          String @id @default(cuid())
+  visitanteId String
+  visitante   User   @relation("VisitanteDeVisitas", fields: [visitanteId], references: [id], onDelete: Cascade)
+
+  /// Exactamente uno de los dos está presente.
+  perfilProfesionalId String?
+  perfilProfesional   PerfilProfesional? @relation("PerfilProfesionalVisitado", fields: [perfilProfesionalId], references: [id], onDelete: Cascade)
+  empresaId           String?
+  empresa             Empresa?           @relation("EmpresaVisitada", fields: [empresaId], references: [id], onDelete: Cascade)
+
+  creadoEn DateTime @default(now())
+
+  @@index([perfilProfesionalId, creadoEn])
+  @@index([empresaId, creadoEn])
+  @@index([visitanteId])
+  @@map("visitas_perfil")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Tablas de Better Auth.
+// Los nombres de campo son los que espera la librería y NO se traducen
+// (ver docs/decisiones-tecnicas.md). Los modelos de dominio van en español.
+// Generado a partir de `getAuthTables()` de better-auth 1.7.25 instalado.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  /// Foto de la cuenta. Mientras esté vacía, la interfaz muestra las iniciales.
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  /// PROFESIONAL | EMPRESA. Se valida con Zod al registrarse.
+  tipoCuenta String
+  /// GRATUITO | PREMIUM. No lo elige el usuario: se asigna en los datos.
+  plan       String @default("GRATUITO")
+
+  sessions Session[]
+  accounts Account[]
+
+  /// Relaciones de dominio (modelador-datos): solo una de las dos siguientes
+  /// existe según tipoCuenta, pero eso no se puede expresar en el esquema.
+  perfilProfesional PerfilProfesional?
+  empresa           Empresa?
+
+  publicaciones               Publicacion[]
+  meGustas                    MeGusta[]
+  comentarios                 Comentario[]
+  mensajes                    Mensaje[]
+  participacionesConversacion ParticipanteConversacion[]
+  conversacionesIniciadas     Conversacion[]
+  visitasRealizadas           VisitaPerfil[]             @relation("VisitanteDeVisitas")
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Contraseña con hash (scrypt). La gestiona Better Auth, nunca se lee a mano.
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  /// Enlaces de confirmación de correo y de restablecimiento de contraseña.
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
