@@ -65,14 +65,14 @@ export function TarjetaPublicacion({
 
       <p className="whitespace-pre-wrap break-words text-slate-800">{publicacion.contenido}</p>
 
-      {publicacion.imagenUrl ? (
+      {/* Sin descripción escrita a mano no se muestra: una imagen sin describir
+          deja fuera a quien usa lector de pantalla. En esta versión las
+          imágenes solo pueden venir de los datos iniciales. */}
+      {publicacion.imagenUrl && publicacion.imagenTextoAlternativo ? (
         // eslint-disable-next-line @next/next/no-img-element -- URL arbitraria del compositor, no un asset local optimizable.
         <img
           src={publicacion.imagenUrl}
-          // La imagen es contenido, no decoración: con alt="" un lector de
-          // pantalla no podría explicarla. Alternativa genérica mientras el
-          // compositor no pida un texto alternativo (decisión de producto).
-          alt={`Imagen compartida por ${publicacion.autor.nombre}`}
+          alt={publicacion.imagenTextoAlternativo}
           className="max-h-96 w-full rounded-xl border border-slate-200 object-cover"
         />
       ) : null}
@@ -121,7 +121,12 @@ export function TarjetaPublicacion({
               <Boton type="submit">Postularme</Boton>
             </form>
           ) : (
-            <AccionConCuenta visitante={visitante} motivo="postularse" etiquetaInvitado="Postularme">
+            <AccionConCuenta
+              visitante={visitante}
+              motivo="postularse"
+              variante="boton"
+              etiquetaInvitado="Crear cuenta para postularme"
+            >
               <span />
             </AccionConCuenta>
           )}

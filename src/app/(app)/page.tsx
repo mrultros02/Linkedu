@@ -32,7 +32,7 @@ export default async function Portada({
   ]);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 xl:grid-cols-[240px_minmax(0,1fr)_300px]">
+    <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 min-[1180px]:grid-cols-[240px_minmax(0,1fr)_300px]">
       <h1 className="sr-only">Portada de FormaLink</h1>
 
       <aside className="hidden lg:sticky lg:top-20 lg:block">
@@ -44,7 +44,9 @@ export default async function Portada({
         <Feed resultado={feed} visitante={visitante} sector={sector} />
       </div>
 
-      <aside className="hidden xl:sticky xl:top-20 xl:block">
+      {/* 1180px y no xl (1280px): un proyector de 1280x720 con la barra del
+          navegador cae por debajo, y aquí vive el indicador de encaje. */}
+      <aside className="hidden min-[1180px]:sticky min-[1180px]:top-20 min-[1180px]:block">
         {visitante.tipo === "usuario" ? <ColumnaSugerencias sugerencias={sugerencias} /> : null}
       </aside>
 

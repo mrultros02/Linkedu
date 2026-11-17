@@ -80,6 +80,16 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 - **`cuentaParaLimite`** se decide y se guarda al crear la conversación, y no se recalcula después. La regla de `docs/producto.md`: no cuentan las conversaciones con profesionales conectados ni con quien se ha postulado a una búsqueda de esa empresa.
 - **El encaje no se guarda**: se calcula al consultar, comparando las habilidades que exige una búsqueda con las del profesional. Mismo cálculo para el feed y para la búsqueda, en un solo sitio.
 
+## Imágenes en las publicaciones
+
+`docs/producto.md` deja fuera de esta versión que los usuarios añadan imágenes, así que **el compositor del feed es solo texto**: tenía un campo de URL de imagen y se ha retirado. Las imágenes solo pueden venir de los datos iniciales.
+
+Toda imagen lleva su **descripción escrita a mano** en el campo `imagenTextoAlternativo` de `Publicacion`, y **sin descripción la imagen no se muestra**: una imagen sin describir deja fuera a quien usa lector de pantalla, y un texto alternativo generado automáticamente ("imagen compartida por X") no describe nada. Ahora mismo ninguna publicación del seed tiene imagen, así que el campo está sin usar; cuando se añadan, cada una necesita su descripción.
+
+## Trampa de los scripts de npm
+
+`db:migrate` y `db:reset` encadenaban dos comandos con `&&`. Eso rompe el paso de argumentos: `npm run db:migrate -- --name x` dejaba el flag en el **segundo** comando y `prisma migrate dev` se quedaba esperando el nombre de la migración sin que se viera el aviso. Ahora cada uno es un solo comando y `prisma generate` se ejecuta en un hook `post*` de npm, así los argumentos llegan al comando correcto.
+
 ## Datos iniciales y cuentas de prueba
 
 - **Los correos y las webs usan el dominio reservado `.test`** (`admin@nebulasec-academy.test`, `mateo.herrera@correo-demo.test`). `.test` está reservado por la norma RFC 2606 y **nunca puede existir de verdad**, así que ningún correo de prueba puede acabar enviándose a una persona real ni ninguna web ficticia apuntar a un sitio que exista. La empresa `CodeCrafters School` mantiene a propósito un correo (`admin.codecrafters@correo-personal.test`) cuyo dominio no coincide con su web, para poder probar el caso de la empresa sin distintivo.

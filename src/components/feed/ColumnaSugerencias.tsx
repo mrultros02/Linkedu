@@ -2,6 +2,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Boton } from "@/components/ui/Boton";
 import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
+import { BarraEncaje } from "@/components/ui/IndicadorEncaje";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import type { Sugerencias } from "@/server/queries/sugerencias";
 import { enviarSolicitudConexion, seguirEmpresa } from "@/server/actions/relaciones";
@@ -34,15 +35,7 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
                 <p className="text-sm font-medium text-slate-900">{busqueda.titulo}</p>
                 <p className="text-xs text-slate-500">{busqueda.empresaNombre}</p>
                 {busqueda.porcentaje !== null ? (
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-sm font-medium text-slate-900">{busqueda.porcentaje}%</span>
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
-                      <span
-                        className="block h-1.5 rounded-full bg-brand-600"
-                        style={{ width: `${busqueda.porcentaje}%` }}
-                      />
-                    </span>
-                  </div>
+                  <BarraEncaje porcentaje={busqueda.porcentaje} tamano="fino" />
                 ) : null}
               </li>
             ))}

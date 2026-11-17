@@ -14,11 +14,13 @@
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f db",
-    "db:migrate": "prisma migrate dev && prisma generate",
+    "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
-    "db:reset": "prisma migrate reset --force && prisma generate",
+    "db:reset": "prisma migrate reset --force",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "postdb:migrate": "prisma generate",
+    "postdb:reset": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

@@ -19,7 +19,6 @@ export async function crearPublicacion(
 
   const analisis = crearPublicacionSchema.safeParse({
     contenido: formData.get("contenido"),
-    imagenUrl: formData.get("imagenUrl"),
   });
   if (!analisis.success) {
     return { ok: false, error: analisis.error.issues[0]?.message ?? "Revisa los datos." };
@@ -34,7 +33,6 @@ export async function crearPublicacion(
       tipo: "TEXTO_IMAGEN",
       sectorId,
       contenido: analisis.data.contenido,
-      imagenUrl: analisis.data.imagenUrl || null,
     },
   });
 

@@ -32,16 +32,6 @@ export function FormularioCompositor() {
         aria-describedby={estado.error ? "compositor-error" : undefined}
         className="w-full resize-none rounded-lg border border-slate-300 bg-white p-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30"
       />
-      <label htmlFor="compositor-imagen" className="sr-only">
-        URL de una imagen (opcional)
-      </label>
-      <input
-        id="compositor-imagen"
-        name="imagenUrl"
-        type="url"
-        placeholder="URL de una imagen (opcional)"
-        className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30"
-      />
       {estado.error ? (
         <p id="compositor-error" className="text-sm text-error-700">
           {estado.error}

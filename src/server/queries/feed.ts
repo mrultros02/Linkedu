@@ -23,6 +23,7 @@ export type PublicacionFeed = {
   tipo: TipoPublicacion;
   contenido: string;
   imagenUrl: string | null;
+  imagenTextoAlternativo: string | null;
   creadoEn: Date;
   autor: AutorFeed;
   sector: { codigo: string; nombre: string };
@@ -147,6 +148,7 @@ export async function obtenerFeed(opciones: {
         tipo: true,
         contenido: true,
         imagenUrl: true,
+        imagenTextoAlternativo: true,
         creadoEn: true,
         autorId: true,
         sector: { select: { codigo: true, nombre: true } },
@@ -220,6 +222,7 @@ export async function obtenerFeed(opciones: {
       tipo: fila.tipo,
       contenido: fila.contenido,
       imagenUrl: fila.imagenUrl,
+      imagenTextoAlternativo: fila.imagenTextoAlternativo,
       creadoEn: fila.creadoEn,
       autor: {
         id: fila.autor.id,
