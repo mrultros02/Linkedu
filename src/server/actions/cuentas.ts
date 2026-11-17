@@ -15,6 +15,7 @@ import {
   registroProfesionalSchema,
 } from "@/schemas/cuentas";
 import { auth } from "@/server/auth/config";
+import { marcarComoInvitado, olvidarInvitado } from "@/server/auth/invitado";
 import { db } from "@/server/db";
 
 function erroresDeCampos(issues: { path: PropertyKey[]; message: string }[]): Record<string, string> {
@@ -165,5 +166,12 @@ export async function iniciarSesion(
 /** Cierre de sesión, para el botón de la portada. */
 export async function cerrarSesion(): Promise<void> {
   await auth.api.signOut({ headers: await headers() });
+  await olvidarInvitado();
+  redirect("/entrar");
+}
+
+/** "Entrar como invitado": se puede mirar sin cuenta, no actuar. */
+export async function entrarComoInvitado(): Promise<void> {
+  await marcarComoInvitado();
   redirect("/");
 }

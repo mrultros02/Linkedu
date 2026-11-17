@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 
 import type { Plan, TipoCuenta } from "@/schemas/cuentas";
 import { auth } from "@/server/auth/config";
+import { esInvitado } from "@/server/auth/invitado";
 
 export type UsuarioSesion = {
   id: string;
@@ -70,4 +71,29 @@ export async function exigirPremium(): Promise<UsuarioSesion> {
     throw new SinPermisoError("Esto es una función del plan premium");
   }
   return usuario;
+}
+
+export type Visitante =
+  | { tipo: "usuario"; usuario: UsuarioSesion }
+  | { tipo: "invitado" }
+  | { tipo: "anonimo" };
+
+/**
+ * Quién está mirando. El invitado puede ver, pero no actuar ni ver datos de
+ * contacto (docs/producto.md). El anónimo no ha entrado siquiera.
+ */
+export async function obtenerVisitante(): Promise<Visitante> {
+  const usuario = await obtenerUsuario();
+  if (usuario) return { tipo: "usuario", usuario };
+  return (await esInvitado()) ? { tipo: "invitado" } : { tipo: "anonimo" };
+}
+
+/** ¿Puede dar me gusta, comentar, conectar, seguir, escribir o postularse? */
+export function puedeActuar(visitante: Visitante): boolean {
+  return visitante.tipo === "usuario";
+}
+
+/** ¿Puede ver correos y teléfonos? El invitado no. La web de empresa sí es pública. */
+export function puedeVerContacto(visitante: Visitante): boolean {
+  return visitante.tipo === "usuario";
 }

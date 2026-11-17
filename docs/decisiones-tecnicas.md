@@ -96,6 +96,8 @@ Hecho: proyecto base, autenticación con su migración, modelo de dominio comple
 
 Queda: perfiles (ver y editar), feed, búsqueda con indicador de encaje, búsquedas publicadas con postulación, mensajería, visitas al perfil y lo premium, la prueba de extremo a extremo del flujo principal, y las fotos de perfil generadas (mientras no existan, se muestran las iniciales).
 
+**Orden obligado:** la **vista del perfil (sin edición) va antes de la mensajería**, porque el flujo principal pasa por abrir el perfil de un formador para escribirle.
+
 **Nota sobre las pruebas con navegador:** los selectores de sector esconden el `input` real con `sr-only` para poder dibujar la pastilla de color. Playwright no puede marcar un elemento oculto, así que las pruebas **pulsan la etiqueta**, que es además lo que hace una persona, y comprueban después que el `input` quedó marcado.
 
 **Plan del feed si va justo:** se construyen primero los dos tipos que necesita el flujo principal (texto libre y búsquedas publicadas). Si sobra tiempo, **lo primero que se añade son los otros dos tipos: novedades de curso y logros o certificaciones** — por delante de cualquier otro extra. Ya están modelados en la base de datos, así que añadirlos no requiere migración.
