@@ -5,6 +5,7 @@ import { esCodigoSector, type CodigoSector } from "@/lib/sectores";
 
 export const PARAM_SECTOR = "sector";
 export const PARAM_BUSQUEDA = "q";
+export const PARAM_PAGINA = "pagina";
 
 /** Lee el sector de los parámetros de la URL, ignorando valores inventados. */
 export function sectorDeParametros(
@@ -26,4 +27,14 @@ export function textoDeParametros(
 /** Construye una URL conservando el sector elegido. */
 export function conSector(ruta: string, sector: CodigoSector | null): string {
   return sector ? `${ruta}?${PARAM_SECTOR}=${sector}` : ruta;
+}
+
+/** Página del feed o de un listado (1 si no hay parámetro o no es válido). */
+export function paginaDeParametros(
+  params: Record<string, string | string[] | undefined> | undefined,
+): number {
+  const valor = params?.[PARAM_PAGINA];
+  const texto = Array.isArray(valor) ? valor[0] : valor;
+  const numero = Number(texto);
+  return Number.isInteger(numero) && numero > 0 ? numero : 1;
 }

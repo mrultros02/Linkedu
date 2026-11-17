@@ -28,3 +28,25 @@ export async function obtenerSectorDeUsuario(
   });
   return empresaSector?.sector.codigo ?? null;
 }
+
+/**
+ * Id del sector propio (el suyo si es profesional, el primero de su empresa si
+ * es empresa). Se usa al crear una publicación: toda publicación necesita un
+ * sector, y el más razonable por defecto es el del autor.
+ */
+export async function obtenerSectorIdDeUsuario(usuario: UsuarioSesion): Promise<string | null> {
+  if (usuario.tipoCuenta === "PROFESIONAL") {
+    const perfil = await db.perfilProfesional.findUnique({
+      where: { userId: usuario.id },
+      select: { sectorId: true },
+    });
+    return perfil?.sectorId ?? null;
+  }
+
+  const empresaSector = await db.empresaSector.findFirst({
+    where: { empresa: { userId: usuario.id } },
+    select: { sectorId: true },
+    orderBy: { id: "asc" },
+  });
+  return empresaSector?.sectorId ?? null;
+}

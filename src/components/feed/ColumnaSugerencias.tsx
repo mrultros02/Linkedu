@@ -1,0 +1,103 @@
+import { Avatar } from "@/components/ui/Avatar";
+import { Boton } from "@/components/ui/Boton";
+import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
+import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
+import { Tarjeta } from "@/components/ui/Tarjeta";
+import type { Sugerencias } from "@/server/queries/sugerencias";
+import { enviarSolicitudConexion, seguirEmpresa } from "@/server/actions/relaciones";
+
+// Columna derecha: sugerencias del sector propio (docs/producto.md). El
+// bloque 1 (búsquedas en las que encajo) es el diferenciador del producto y
+// va primero; los otros dos se dejan como listas sencillas.
+export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }) {
+  const sinSugerencias =
+    sugerencias.busquedas.length === 0 && sugerencias.formadores.length === 0 && sugerencias.empresas.length === 0;
+
+  if (sinSugerencias) {
+    return (
+      <Tarjeta>
+        <p className="text-sm text-slate-500">
+          Las sugerencias de tu sector aparecen aquí para las cuentas de profesional.
+        </p>
+      </Tarjeta>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {sugerencias.busquedas.length > 0 ? (
+        <Tarjeta className="space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Búsquedas en las que encajas</h2>
+          <ul className="space-y-3">
+            {sugerencias.busquedas.map((busqueda) => (
+              <li key={busqueda.id} className="space-y-1.5">
+                <p className="text-sm font-medium text-slate-900">{busqueda.titulo}</p>
+                <p className="text-xs text-slate-500">{busqueda.empresaNombre}</p>
+                {busqueda.porcentaje !== null ? (
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-sm font-medium text-slate-900">{busqueda.porcentaje}%</span>
+                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+                      <span
+                        className="block h-1.5 rounded-full bg-brand-600"
+                        style={{ width: `${busqueda.porcentaje}%` }}
+                      />
+                    </span>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+
+      {sugerencias.formadores.length > 0 ? (
+        <Tarjeta className="space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Formadores de tu sector</h2>
+          <ul className="space-y-3">
+            {sugerencias.formadores.map((formador) => (
+              <li key={formador.perfilProfesionalId} className="flex items-center gap-2">
+                <Avatar nombre={formador.nombre} foto={formador.foto} sector={formador.sectorCodigo} tamano="sm" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-slate-900">{formador.nombre}</p>
+                  <p className="truncate text-xs text-slate-500">{formador.titular}</p>
+                </div>
+                <form action={enviarSolicitudConexion}>
+                  <input type="hidden" name="perfilProfesionalId" value={formador.perfilProfesionalId} />
+                  <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
+                    Conectar
+                  </Boton>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+
+      {sugerencias.empresas.length > 0 ? (
+        <Tarjeta className="space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Empresas de tu sector</h2>
+          <ul className="space-y-3">
+            {sugerencias.empresas.map((empresa) => (
+              <li key={empresa.id} className="flex items-center gap-2">
+                <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={empresa.sectorCodigo} tamano="sm" />
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-center gap-1 truncate text-sm font-medium text-slate-900">
+                    {empresa.nombre}
+                    {empresa.verificada ? <DistintivoVerificado /> : null}
+                  </p>
+                  {empresa.sectorCodigo ? <EtiquetaSector codigo={empresa.sectorCodigo} /> : null}
+                </div>
+                <form action={seguirEmpresa}>
+                  <input type="hidden" name="empresaId" value={empresa.id} />
+                  <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
+                    Seguir
+                  </Boton>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+    </div>
+  );
+}

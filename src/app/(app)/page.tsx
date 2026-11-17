@@ -1,9 +1,17 @@
-// Portada provisional: comprueba que el armazón y el filtro de sector funcionan.
-// La portada real (tres columnas, compositor y feed) la construye `frontend-dev`.
-import { Tarjeta } from "@/components/ui/Tarjeta";
-import { sectorDeParametros } from "@/lib/filtro-sector";
-import { estiloSector } from "@/lib/sectores";
+// Portada: el feed social en tres columnas (docs/producto.md).
+// Izquierda: mi perfil (o invitación a registrarse). Centro: compositor y
+// feed con los 4 tipos de publicación. Derecha: sugerencias de mi sector.
+// Una sola columna y barra inferior en móvil.
+import { BarraInferior } from "@/components/layout/BarraInferior";
+import { ColumnaPerfilPropio } from "@/components/feed/ColumnaPerfilPropio";
+import { ColumnaSugerencias } from "@/components/feed/ColumnaSugerencias";
+import { Compositor } from "@/components/feed/Compositor";
+import { Feed } from "@/components/feed/Feed";
+import { paginaDeParametros, sectorDeParametros } from "@/lib/filtro-sector";
 import { obtenerVisitante } from "@/server/auth/session";
+import { obtenerFeed } from "@/server/queries/feed";
+import { obtenerResumenPerfilPropio } from "@/server/queries/perfil";
+import { obtenerSugerencias } from "@/server/queries/sugerencias";
 
 export const dynamic = "force-dynamic";
 
@@ -14,20 +22,33 @@ export default async function Portada({
 }) {
   const [visitante, params] = await Promise.all([obtenerVisitante(), searchParams]);
   const sector = sectorDeParametros(params);
+  const pagina = paginaDeParametros(params);
+  const usuario = visitante.tipo === "usuario" ? visitante.usuario : null;
+
+  const [feed, resumenPerfil, sugerencias] = await Promise.all([
+    obtenerFeed({ visitante, sector, pagina }),
+    usuario ? obtenerResumenPerfilPropio(usuario) : Promise.resolve(null),
+    obtenerSugerencias(usuario),
+  ]);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-2xl font-bold">Feed</h1>
-      <Tarjeta className="mt-4 space-y-1">
-        <p className="text-slate-700">
-          Filtrando por <strong>{sector ? estiloSector(sector).nombre : "todos los sectores"}</strong>.
-        </p>
-        <p className="text-sm text-slate-500">
-          {visitante.tipo === "usuario"
-            ? `Has entrado como ${visitante.usuario.name}.`
-            : "Estás mirando como invitado."}
-        </p>
-      </Tarjeta>
+    <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 xl:grid-cols-[240px_minmax(0,1fr)_300px]">
+      <h1 className="sr-only">Portada de FormaLink</h1>
+
+      <aside className="hidden lg:sticky lg:top-20 lg:block">
+        <ColumnaPerfilPropio visitante={visitante} resumen={resumenPerfil} />
+      </aside>
+
+      <div className="min-w-0 space-y-4">
+        <Compositor visitante={visitante} />
+        <Feed resultado={feed} visitante={visitante} sector={sector} />
+      </div>
+
+      <aside className="hidden xl:sticky xl:top-20 xl:block">
+        {visitante.tipo === "usuario" ? <ColumnaSugerencias sugerencias={sugerencias} /> : null}
+      </aside>
+
+      <BarraInferior />
     </main>
   );
 }

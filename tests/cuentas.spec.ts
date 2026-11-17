@@ -67,17 +67,17 @@ test.describe("Cuentas", () => {
     await page.goto("/entrar");
     await page.getByLabel("Correo", { exact: true }).fill(CUENTA_SEED.email);
     await page.getByLabel("Contraseña").fill(CUENTA_SEED.password);
-    await page.getByRole("button", { name: /Entrar/i }).click();
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
 
     await expect(page).toHaveURL("/");
-    await expect(page.getByRole("button", { name: /Cerrar sesión/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
   });
 
   test("una contraseña incorrecta no deja entrar y lo dice sin revelar si el correo existe", async ({ page }) => {
     await page.goto("/entrar");
     await page.getByLabel("Correo", { exact: true }).fill(CUENTA_SEED.email);
     await page.getByLabel("Contraseña").fill("contrasena-que-no-es");
-    await page.getByRole("button", { name: /Entrar/i }).click();
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
 
     await expect(page.getByText(/Correo o contraseña incorrectos/i)).toBeVisible();
     await expect(page).toHaveURL(/\/entrar/);

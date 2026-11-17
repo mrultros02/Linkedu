@@ -41,7 +41,7 @@ export function BarraSuperior({ visitante, sectorPropio }: Props) {
                 type="submit"
                 className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
               >
-                Salir
+                Cerrar sesión
               </button>
             </form>
           </div>
