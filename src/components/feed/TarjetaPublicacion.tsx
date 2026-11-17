@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { AccionesPublicacion } from "@/components/feed/AccionesPublicacion";
 import { AccionConCuenta } from "@/components/AccionConCuenta";
 import { Avatar } from "@/components/ui/Avatar";
@@ -45,15 +47,35 @@ export function TarjetaPublicacion({
   return (
     <article className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <header className="flex items-start gap-3">
-        <Avatar
-          nombre={publicacion.autor.nombre}
-          foto={publicacion.autor.foto}
-          sector={publicacion.sector.codigo}
-          tamano="md"
-        />
+        {publicacion.autor.rutaPerfil ? (
+          <Link href={publicacion.autor.rutaPerfil} className="shrink-0 rounded-full focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+            <Avatar
+              nombre={publicacion.autor.nombre}
+              foto={publicacion.autor.foto}
+              sector={publicacion.sector.codigo}
+              tamano="md"
+            />
+          </Link>
+        ) : (
+          <Avatar
+            nombre={publicacion.autor.nombre}
+            foto={publicacion.autor.foto}
+            sector={publicacion.sector.codigo}
+            tamano="md"
+          />
+        )}
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-display font-semibold text-slate-900">{publicacion.autor.nombre}</span>
+            {publicacion.autor.rutaPerfil ? (
+              <Link
+                href={publicacion.autor.rutaPerfil}
+                className="font-display font-semibold text-slate-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+              >
+                {publicacion.autor.nombre}
+              </Link>
+            ) : (
+              <span className="font-display font-semibold text-slate-900">{publicacion.autor.nombre}</span>
+            )}
             {publicacion.autor.verificada ? <DistintivoVerificado /> : null}
             <EtiquetaSector codigo={publicacion.sector.codigo} nombre={publicacion.sector.nombre} />
           </div>

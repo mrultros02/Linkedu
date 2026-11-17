@@ -16,6 +16,8 @@ export type AutorFeed = {
   foto: string | null;
   tipoCuenta: "PROFESIONAL" | "EMPRESA";
   verificada: boolean;
+  /** Ruta a su perfil (/perfil/[id] o /empresa/[id]). Null si, por lo que sea, no tiene fila de dominio todavía. */
+  rutaPerfil: string | null;
 };
 
 export type PublicacionFeed = {
@@ -158,8 +160,8 @@ export async function obtenerFeed(opciones: {
             name: true,
             image: true,
             tipoCuenta: true,
-            perfilProfesional: { select: { foto: true } },
-            empresa: { select: { logo: true, verificada: true } },
+            perfilProfesional: { select: { id: true, foto: true } },
+            empresa: { select: { id: true, logo: true, verificada: true } },
           },
         },
         meGustas: { select: { usuarioId: true } },
@@ -216,6 +218,13 @@ export async function obtenerFeed(opciones: {
   const publicaciones: PublicacionFeed[] = pagina_.map(({ fila, encaje }) => {
     const esEmpresa = fila.autor.tipoCuenta === "EMPRESA";
     const foto = esEmpresa ? fila.autor.empresa?.logo ?? fila.autor.image : fila.autor.perfilProfesional?.foto ?? fila.autor.image;
+    const rutaPerfil = esEmpresa
+      ? fila.autor.empresa
+        ? `/empresa/${fila.autor.empresa.id}`
+        : null
+      : fila.autor.perfilProfesional
+        ? `/perfil/${fila.autor.perfilProfesional.id}`
+        : null;
 
     return {
       id: fila.id,
@@ -230,6 +239,7 @@ export async function obtenerFeed(opciones: {
         foto: foto ?? null,
         tipoCuenta: fila.autor.tipoCuenta === "EMPRESA" ? "EMPRESA" : "PROFESIONAL",
         verificada: fila.autor.empresa?.verificada ?? false,
+        rutaPerfil,
       },
       sector: fila.sector,
       totalMeGusta: fila._count.meGustas,

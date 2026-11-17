@@ -10,7 +10,7 @@ import { Feed } from "@/components/feed/Feed";
 import { paginaDeParametros, sectorDeParametros } from "@/lib/filtro-sector";
 import { obtenerVisitante } from "@/server/auth/session";
 import { obtenerFeed } from "@/server/queries/feed";
-import { obtenerResumenPerfilPropio } from "@/server/queries/perfil";
+import { obtenerResumenPerfilPropio, obtenerRutaPerfilPropio } from "@/server/queries/perfil";
 import { obtenerSugerencias } from "@/server/queries/sugerencias";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +25,11 @@ export default async function Portada({
   const pagina = paginaDeParametros(params);
   const usuario = visitante.tipo === "usuario" ? visitante.usuario : null;
 
-  const [feed, resumenPerfil, sugerencias] = await Promise.all([
+  const [feed, resumenPerfil, sugerencias, rutaPerfilPropio] = await Promise.all([
     obtenerFeed({ visitante, sector, pagina }),
     usuario ? obtenerResumenPerfilPropio(usuario) : Promise.resolve(null),
     obtenerSugerencias(usuario),
+    usuario ? obtenerRutaPerfilPropio(usuario) : Promise.resolve(null),
   ]);
 
   return (
@@ -50,7 +51,7 @@ export default async function Portada({
         {visitante.tipo === "usuario" ? <ColumnaSugerencias sugerencias={sugerencias} /> : null}
       </aside>
 
-      <BarraInferior />
+      <BarraInferior rutaPerfilPropio={rutaPerfilPropio} />
     </main>
   );
 }

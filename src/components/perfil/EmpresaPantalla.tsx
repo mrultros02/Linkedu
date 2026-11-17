@@ -1,0 +1,155 @@
+import Link from "next/link";
+
+import { AccionConCuenta } from "@/components/AccionConCuenta";
+import { Avatar } from "@/components/ui/Avatar";
+import { Boton } from "@/components/ui/Boton";
+import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
+import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
+import { BarraEncaje } from "@/components/ui/IndicadorEncaje";
+import { Tarjeta } from "@/components/ui/Tarjeta";
+import { estiloSector } from "@/lib/sectores";
+import type { Visitante } from "@/server/auth/session";
+import { seguirEmpresa } from "@/server/actions/relaciones";
+import type { VistaEmpresa } from "@/server/queries/perfil";
+
+const MODALIDADES: Record<string, string> = {
+  PRESENCIAL: "Presencial",
+  ONLINE: "Online",
+  BOOTCAMP: "Bootcamp",
+};
+
+function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
+  if (vista.propia) return null;
+
+  if (visitante.tipo !== "usuario") {
+    return (
+      <AccionConCuenta visitante={visitante} motivo="seguir" variante="boton" etiquetaInvitado="Crear cuenta para seguir">
+        <span />
+      </AccionConCuenta>
+    );
+  }
+
+  if (visitante.usuario.tipoCuenta !== "PROFESIONAL") {
+    // Solo las cuentas de profesional siguen empresas (docs/producto.md).
+    return null;
+  }
+
+  if (vista.siguiendo) {
+    return <p className="text-sm font-medium text-success-700">Ya sigues a esta empresa</p>;
+  }
+
+  return (
+    <form action={seguirEmpresa}>
+      <input type="hidden" name="empresaId" value={vista.empresa.id} />
+      <Boton type="submit">Seguir</Boton>
+    </form>
+  );
+}
+
+export function EmpresaPantalla({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
+  const { empresa } = vista;
+  const sectorPrincipal = empresa.sectores[0]?.codigo ?? null;
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
+      <Tarjeta className="space-y-4">
+        <div
+          className={`-m-4 mb-0 h-2 rounded-t-2xl sm:-m-6 sm:mb-0 ${estiloSector(sectorPrincipal).franja}`}
+          aria-hidden
+        />
+
+        <div className="flex flex-wrap items-start gap-4">
+          <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={sectorPrincipal} tamano="lg" />
+
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-900">
+              {empresa.nombre}
+              {empresa.verificada ? <DistintivoVerificado /> : null}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              {empresa.sectores.map((sector) => (
+                <EtiquetaSector key={sector.codigo} codigo={sector.codigo} nombre={sector.nombre} />
+              ))}
+            </div>
+            <p className="text-sm">
+              <a href={empresa.web} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
+                {empresa.web}
+              </a>
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            <AccionSeguir vista={vista} visitante={visitante} />
+          </div>
+        </div>
+
+        {empresa.descripcion ? <p className="whitespace-pre-wrap text-slate-700">{empresa.descripcion}</p> : null}
+      </Tarjeta>
+
+      {empresa.busquedasAbiertas.length > 0 ? (
+        <Tarjeta className="mt-4 space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Búsquedas abiertas</h2>
+          <ul className="space-y-3">
+            {empresa.busquedasAbiertas.map((busqueda) => (
+              <li key={busqueda.id} className="rounded-xl border border-slate-200 p-3">
+                <p className="font-medium text-slate-900">{busqueda.titulo}</p>
+                <p className="text-sm text-slate-600">{busqueda.descripcion}</p>
+                {busqueda.habilidades.length > 0 ? (
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {busqueda.habilidades.map((h) => (
+                      <li
+                        key={h.id}
+                        className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
+                      >
+                        {h.nombre}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {busqueda.encajePorcentaje !== null ? (
+                  <div className="mt-2">
+                    <BarraEncaje porcentaje={busqueda.encajePorcentaje} tamano="fino" />
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+
+      {empresa.cursos.length > 0 ? (
+        <Tarjeta className="mt-4 space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Catálogo de cursos</h2>
+          <ul className="space-y-2">
+            {empresa.cursos.map((curso) => (
+              <li key={curso.id} className="rounded-xl bg-slate-50 p-3">
+                <p className="font-medium text-slate-900">{curso.titulo}</p>
+                <p className="text-sm text-slate-600">{MODALIDADES[curso.modalidad] ?? curso.modalidad}</p>
+                {curso.descripcion ? <p className="mt-1 text-sm text-slate-600">{curso.descripcion}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+
+      {empresa.alianzas.length > 0 ? (
+        <Tarjeta className="mt-4 space-y-3">
+          <h2 className="font-display text-base font-semibold text-slate-900">Alianzas</h2>
+          <ul className="flex flex-wrap gap-3">
+            {empresa.alianzas.map((alianza) => (
+              <li key={alianza.id}>
+                <Link
+                  href={`/empresa/${alianza.empresaId}`}
+                  className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                >
+                  <Avatar nombre={alianza.nombre} foto={alianza.foto} tamano="sm" />
+                  {alianza.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Tarjeta>
+      ) : null}
+    </main>
+  );
+}

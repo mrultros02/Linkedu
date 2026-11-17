@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Avatar } from "@/components/ui/Avatar";
 import { Boton } from "@/components/ui/Boton";
 import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
@@ -49,11 +51,16 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
           <ul className="space-y-3">
             {sugerencias.formadores.map((formador) => (
               <li key={formador.perfilProfesionalId} className="flex items-center gap-2">
-                <Avatar nombre={formador.nombre} foto={formador.foto} sector={formador.sectorCodigo} tamano="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{formador.nombre}</p>
-                  <p className="truncate text-xs text-slate-500">{formador.titular}</p>
-                </div>
+                <Link
+                  href={`/perfil/${formador.perfilProfesionalId}`}
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                >
+                  <Avatar nombre={formador.nombre} foto={formador.foto} sector={formador.sectorCodigo} tamano="sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-slate-900 hover:underline">{formador.nombre}</p>
+                    <p className="truncate text-xs text-slate-500">{formador.titular}</p>
+                  </div>
+                </Link>
                 <form action={enviarSolicitudConexion}>
                   <input type="hidden" name="perfilProfesionalId" value={formador.perfilProfesionalId} />
                   <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
@@ -72,14 +79,19 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
           <ul className="space-y-3">
             {sugerencias.empresas.map((empresa) => (
               <li key={empresa.id} className="flex items-center gap-2">
-                <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={empresa.sectorCodigo} tamano="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-1 truncate text-sm font-medium text-slate-900">
-                    {empresa.nombre}
-                    {empresa.verificada ? <DistintivoVerificado /> : null}
-                  </p>
-                  {empresa.sectorCodigo ? <EtiquetaSector codigo={empresa.sectorCodigo} /> : null}
-                </div>
+                <Link
+                  href={`/empresa/${empresa.id}`}
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                >
+                  <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={empresa.sectorCodigo} tamano="sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1 truncate text-sm font-medium text-slate-900 hover:underline">
+                      {empresa.nombre}
+                      {empresa.verificada ? <DistintivoVerificado /> : null}
+                    </p>
+                    {empresa.sectorCodigo ? <EtiquetaSector codigo={empresa.sectorCodigo} /> : null}
+                  </div>
+                </Link>
                 <form action={seguirEmpresa}>
                   <input type="hidden" name="empresaId" value={empresa.id} />
                   <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
