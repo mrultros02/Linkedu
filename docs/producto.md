@@ -44,6 +44,15 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - No es una regla: no impide postularse ni contactar.
 - **Relaciones**: a las **empresas se las sigue** (sin aceptación); entre **profesionales, conexión mutua** (la otra persona acepta), como en LinkedIn.
 - **Relación entre empresas**: las empresas pueden **seguirse** entre sí y establecer **alianzas**: proponer colaboraciones y mostrar a sus socios en el perfil.
+- **Primera pantalla sin sesión**: el **inicio de sesión**, con un enlace **"Entrar como invitado"** debajo.
+- **Modo invitado**: puede **ver** el feed, los **perfiles públicos** y las búsquedas. **No puede** dar me gusta, comentar, conectar, seguir, escribir ni postularse: al intentarlo se le invita a crear cuenta. **No ve datos de contacto** (correo, teléfono ni web de contacto directo).
+- **Buscador global** en la barra superior, con un **desplegable de sector** (Todos + los 4 sectores). El sector elegido **filtra el feed y la búsqueda** a la vez. Las pastillas de color como forma de *elegir* sector se quedan solo en el registro; el sector sigue identificando con color, icono y nombre a cada publicación y cada perfil.
+- **La portada es el feed social**: publicaciones de profesionales y empresas **mezcladas**, con los 4 tipos (publicaciones libres, logros, novedades de curso y búsquedas) y el orden mixto acordado. Las **búsquedas son un tipo más**, no el contenido principal.
+- **Portada en tres columnas**:
+  - **izquierda**: tarjeta de mi perfil — foto o iniciales, nombre, titular, sector, número de conexiones y, si soy premium, las visitas a mi perfil. Para el invitado, esta columna **invita a registrarse**;
+  - **centro**: cuadro **"¿Qué quieres compartir?"** y el feed;
+  - **derecha**: **sugerencias de mi sector** — formadores para conectar, empresas para seguir y búsquedas en las que encajo, con su porcentaje.
+  - En **móvil**, una sola columna con la **barra inferior** de navegación.
 - **Nombre de la plataforma**: **FormaLink**.
 - **Verificación**: se **verifican las empresas mediante el dominio de su correo**: la empresa se registra con un correo de su propio dominio (por ejemplo, `nombre@empresa.es`) que coincide con su web, y confirma ese correo con un enlace. No valen correos de proveedores gratuitos (Gmail, Outlook, Yahoo…). Las empresas verificadas muestran un distintivo. Las habilidades y certificaciones de los profesionales son declarativas por ahora.
 - **Dominio que no coincide con la web**: la empresa **se registra igualmente, pero sin distintivo de verificación**. El distintivo aparece solo cuando confirma un correo cuyo dominio coincide con su web. No se bloquea el registro: una empresa sin verificar puede usar la plataforma, pero no disfruta de lo que depende de estar verificada (escribir a profesionales con los que no tiene conexión).
@@ -67,7 +76,9 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Cuentas | Registro e inicio de sesión con email y contraseña; tipo de cuenta: profesional o empresa |
 | Perfil de profesional | Ver y editar: titular, sector, habilidades con nivel, certificaciones, cursos impartidos y creados, modalidades, disponibilidad |
 | Perfil de empresa | Ver y editar: descripción, sectores, cursos, distintivo de verificación, alianzas, búsquedas abiertas |
-| Feed | Crear y ver los 4 tipos de publicación; me gusta y comentarios; orden mixto (cronológico, relevancia y habilidades); filtro por sector |
+| Feed | Es la **portada**. Crear y ver los 4 tipos de publicación mezclados; me gusta y comentarios; orden mixto (cronológico, relevancia y habilidades); filtro por sector desde el buscador de la barra superior |
+| Portada | Tres columnas: mi perfil, compositor y feed, sugerencias de mi sector. Una columna y barra inferior en móvil |
+| Invitado | Ver feed, perfiles públicos y búsquedas sin cuenta. Toda acción (me gusta, comentar, conectar, seguir, escribir, postularse) invita a registrarse. Sin datos de contacto |
 | Relaciones | Seguir empresas; conexión mutua entre profesionales (enviar, aceptar, rechazar); seguimiento entre empresas |
 | Alianzas | Una empresa propone una alianza a otra; si se acepta, aparece en ambos perfiles |
 | Búsqueda | Profesionales por sector y habilidades, ordenados por encaje, con filtro opcional de encaje mínimo |
@@ -103,13 +114,16 @@ La base de datos se rellena con un script (`prisma/seed.ts`) para que la platafo
 
 ### Si falta tiempo
 Recortar en este orden y dejarlo para la siguiente fase:
-1. comentarios del feed;
-2. edición avanzada de perfiles (dejar los campos principales);
-3. seguimiento entre empresas;
-4. límite mensual de mensajes (dejar la regla escrita, sin aplicar);
-5. lista de "quién ha visto tu perfil" (se siguen registrando las visitas).
+1. **alianzas editables** (proponer y aceptar alianzas; se siguen mostrando las de los datos iniciales);
+2. **visitas al perfil** y la lista de "quién ha visto tu perfil" (se siguen registrando);
+3. comentarios del feed;
+4. edición avanzada de perfiles (dejar los campos principales);
+5. seguimiento entre empresas;
+6. límite mensual de mensajes (dejar la regla escrita, sin aplicar).
 
-**No se recorta:** cuentas, perfiles, feed, búsqueda, búsquedas con postulación, mensajería básica ni el flujo principal.
+**No se recorta:** cuentas, perfiles, **el feed con sus 4 tipos**, el modo invitado, la búsqueda, las búsquedas con postulación, la mensajería básica ni el flujo principal.
+
+El feed necesita los 4 tipos: es la portada y lo que da sensación de red social viva. Antes de simplificar el feed se recortan las alianzas editables y las visitas al perfil.
 
 ### Decisiones técnicas que propondrá el arquitecto
 - Cómo tener PostgreSQL en el ordenador (instalación en Windows, Docker o una base gratuita en la nube).
