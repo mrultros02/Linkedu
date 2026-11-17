@@ -95,30 +95,30 @@ const EMPRESAS = [
     nombre: "NébulaSec Academy",
     descripcion:
       "Academia especializada en ciberseguridad ofensiva y defensiva: pentesting, respuesta a incidentes y hacking ético.",
-    web: "https://www.nebulasec-academy.es",
-    email: "admin@nebulasec-academy.es",
+    web: "https://www.nebulasec-academy.test",
+    email: "admin@nebulasec-academy.test",
     sectores: ["ciberseguridad"],
     verificada: true,
-    dominioVerificado: "nebulasec-academy.es",
+    dominioVerificado: "nebulasec-academy.test",
   },
   {
     clave: "cloudforge",
     nombre: "CloudForge Training",
     descripcion:
       "Formación práctica en cloud, contenedores y automatización de infraestructura para equipos DevOps.",
-    web: "https://www.cloudforge-training.com",
-    email: "hola@cloudforge-training.com",
+    web: "https://www.cloudforge-training.test",
+    email: "hola@cloudforge-training.test",
     sectores: ["cloud-devops"],
     verificada: true,
-    dominioVerificado: "cloudforge-training.com",
+    dominioVerificado: "cloudforge-training.test",
   },
   {
     clave: "codecrafters",
     nombre: "CodeCrafters School",
     descripcion: "Escuela de desarrollo de software full-stack, con bootcamps y cursos online.",
-    web: "https://www.codecrafters-school.io",
+    web: "https://www.codecrafters-school.test",
     // Dominio de correo distinto al de la web: se registra, pero sin distintivo.
-    email: "admin.codecrafters@gmail.com",
+    email: "admin.codecrafters@correo-personal.test",
     sectores: ["desarrollo-software"],
     verificada: false,
     dominioVerificado: null as string | null,
@@ -127,11 +127,11 @@ const EMPRESAS = [
     clave: "datamind",
     nombre: "DataMind Academy",
     descripcion: "Formación en ciencia de datos, machine learning y MLOps para equipos técnicos.",
-    web: "https://www.datamind-academy.es",
-    email: "contacto@datamind-academy.es",
+    web: "https://www.datamind-academy.test",
+    email: "contacto@datamind-academy.test",
     sectores: ["datos-ia"],
     verificada: true,
-    dominioVerificado: "datamind-academy.es",
+    dominioVerificado: "datamind-academy.test",
   },
 ] as const;
 
@@ -158,7 +158,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "lucia",
     nombre: "Lucía Fernández Prada",
-    email: "lucia.fernandez@correo-demo.es",
+    email: "lucia.fernandez@correo-demo.test",
     sector: "ciberseguridad",
     titular: "Pentester senior y formadora de hacking ético",
     resumen:
@@ -177,7 +177,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "mateo",
     nombre: "Mateo Herrera Solís",
-    email: "mateo.herrera@correo-demo.es",
+    email: "mateo.herrera@correo-demo.test",
     sector: "ciberseguridad",
     titular: "Analista de ciberinteligencia y respuesta a incidentes",
     resumen: "Forma equipos de SOC en detección y contención de incidentes de seguridad.",
@@ -193,7 +193,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "marina",
     nombre: "Marina Costa Bravo",
-    email: "marina.costa@correo-demo.es",
+    email: "marina.costa@correo-demo.test",
     sector: "ciberseguridad",
     titular: "Creadora de contenido y laboratorios de hacking ético",
     resumen: "Diseña retos de CTF y materiales didácticos para academias de ciberseguridad.",
@@ -210,7 +210,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "diego",
     nombre: "Diego Salazar Moreno",
-    email: "diego.salazar@correo-demo.es",
+    email: "diego.salazar@correo-demo.test",
     sector: "cloud-devops",
     titular: "Site Reliability Engineer y formador de Kubernetes",
     resumen: "Ayuda a equipos a migrar a Kubernetes sin tiempos de caída.",
@@ -227,7 +227,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "paula",
     nombre: "Paula Ibáñez Cortés",
-    email: "paula.ibanez@correo-demo.es",
+    email: "paula.ibanez@correo-demo.test",
     sector: "cloud-devops",
     titular: "Instructora DevOps especializada en Terraform y AWS",
     resumen: "Enseña infraestructura como código a equipos que empiezan en la nube.",
@@ -244,7 +244,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "ruben",
     nombre: "Rubén Alcázar Nieto",
-    email: "ruben.alcazar@correo-demo.es",
+    email: "ruben.alcazar@correo-demo.test",
     sector: "cloud-devops",
     titular: "Arquitecto cloud multi-nube",
     resumen: "Diseña arquitecturas en AWS y Azure para despliegues críticos.",
@@ -261,7 +261,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "elena",
     nombre: "Elena Marín Torres",
-    email: "elena.marin@correo-demo.es",
+    email: "elena.marin@correo-demo.test",
     sector: "desarrollo-software",
     titular: "Instructora full-stack de React y Node.js",
     resumen: "Especializada en formar equipos junior en desarrollo web moderno.",
@@ -277,7 +277,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "hugo",
     nombre: "Hugo Pardo Jiménez",
-    email: "hugo.pardo@correo-demo.es",
+    email: "hugo.pardo@correo-demo.test",
     sector: "desarrollo-software",
     titular: "Creador de contenido backend con Java y Spring",
     resumen: "Autor de materiales de formación backend para bootcamps.",
@@ -293,7 +293,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "carla",
     nombre: "Carla Esteban Rivas",
-    email: "carla.esteban@correo-demo.es",
+    email: "carla.esteban@correo-demo.test",
     sector: "desarrollo-software",
     titular: "Instructora de desarrollo móvil multiplataforma",
     resumen: "Forma a equipos en apps nativas con Kotlin y Swift.",
@@ -310,7 +310,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "ivan",
     nombre: "Iván Cabrera Luque",
-    email: "ivan.cabrera@correo-demo.es",
+    email: "ivan.cabrera@correo-demo.test",
     sector: "datos-ia",
     titular: "Instructor de ciencia de datos y machine learning",
     resumen: "Enseña machine learning aplicado a casos reales de negocio.",
@@ -326,7 +326,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "noa",
     nombre: "Noa Villalba Serra",
-    email: "noa.villalba@correo-demo.es",
+    email: "noa.villalba@correo-demo.test",
     sector: "datos-ia",
     titular: "Creadora de contenido de MLOps",
     resumen: "Autora de cursos sobre poner modelos de IA en producción.",
@@ -342,7 +342,7 @@ const PROFESIONALES: DatosProfesional[] = [
   {
     clave: "adrian",
     nombre: "Adrián Font Rosselló",
-    email: "adrian.font@correo-demo.es",
+    email: "adrian.font@correo-demo.test",
     sector: "datos-ia",
     titular: "Instructor de ingeniería de datos y BI",
     resumen: "Forma equipos en modelado de datos y cuadros de mando.",
@@ -948,6 +948,16 @@ function parOrdenado(idA: string, idB: string): string {
 // ─────────────────────────────────────────────────────────────────────────
 
 async function main() {
+  // Estas cuentas tienen una contraseña conocida y escrita en el README, y varias
+  // están marcadas como verificadas o premium sin haber pasado ninguna comprobación.
+  // Son solo para el ordenador de desarrollo: nunca deben llegar a producción.
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "El seed no se ejecuta en producción: crea cuentas de prueba con contraseña conocida. " +
+        "Ver docs/decisiones-tecnicas.md, apartado de datos iniciales.",
+    );
+  }
+
   // 1. Sectores
   for (const sector of SECTORES) {
     await db.sector.upsert({
@@ -1326,9 +1336,9 @@ async function main() {
   console.log(`Visitas de perfil: ${VISITAS_PERFIL.length}`);
 
   console.log("\nCuentas de prueba (contraseña para todas: " + PASSWORD_DEMO + "):");
-  console.log("  Empresa:              admin@nebulasec-academy.es");
-  console.log("  Profesional gratuito: mateo.herrera@correo-demo.es");
-  console.log("  Profesional premium:  lucia.fernandez@correo-demo.es");
+  console.log("  Empresa:              admin@nebulasec-academy.test");
+  console.log("  Profesional gratuito: mateo.herrera@correo-demo.test");
+  console.log("  Profesional premium:  lucia.fernandez@correo-demo.test");
 }
 
 main()

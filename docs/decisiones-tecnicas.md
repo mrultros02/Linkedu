@@ -80,6 +80,12 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 - **`cuentaParaLimite`** se decide y se guarda al crear la conversación, y no se recalcula después. La regla de `docs/producto.md`: no cuentan las conversaciones con profesionales conectados ni con quien se ha postulado a una búsqueda de esa empresa.
 - **El encaje no se guarda**: se calcula al consultar, comparando las habilidades que exige una búsqueda con las del profesional. Mismo cálculo para el feed y para la búsqueda, en un solo sitio.
 
+## Datos iniciales y cuentas de prueba
+
+- **Los correos y las webs usan el dominio reservado `.test`** (`admin@nebulasec-academy.test`, `mateo.herrera@correo-demo.test`). `.test` está reservado por la norma RFC 2606 y **nunca puede existir de verdad**, así que ningún correo de prueba puede acabar enviándose a una persona real ni ninguna web ficticia apuntar a un sitio que exista. La empresa `CodeCrafters School` mantiene a propósito un correo (`admin.codecrafters@correo-personal.test`) cuyo dominio no coincide con su web, para poder probar el caso de la empresa sin distintivo.
+- **Las cuentas de prueba se eliminan antes de cualquier despliegue.** Están pensadas solo para el ordenador del propietario: comparten una contraseña conocida y escrita en el README (`formalink123`) y varias están marcadas como verificadas o premium sin haber pasado por ninguna comprobación. Antes de publicar en internet hay que vaciar la base de datos de producción de todo lo que venga de `prisma/seed.ts` y no ejecutar nunca el seed contra ella. Conviene además que el seed se niegue a ejecutarse si `NODE_ENV` es `production`.
+- **Cambiar los identificadores del seed exige vaciar la base de datos.** El seed es idempotente porque hace `upsert` sobre claves estables (el correo de cada cuenta, la clave de cada empresa). Si se cambian esos identificadores —como ocurrió al pasar los dominios a `.test`— el `upsert` no reconoce las filas antiguas y crea otras nuevas al lado, dejando la base duplicada y a medias. En ese caso hay que vaciarla y rellenarla: `npx prisma migrate reset --force` seguido de `npm run db:seed`. Ojo: ese comando está protegido y pide consentimiento explícito de la persona antes de borrar nada.
+
 ## Aviso de seguridad conocido y aceptado
 
 `npm audit` informa de 16 vulnerabilidades altas que son **una sola**: ReDoS en `picomatch` (GHSA-fc5q-39xc-vjpf), del que dependen ESLint, Vite y Vitest. Es herramienta de desarrollo, no llega al programa que se ejecuta, y no es alcanzable desde datos de un usuario. Lo que npm propone como arreglo es **bajar** a versiones anteriores (Vitest 3, eslint-config-next 16.3), así que no se aplica. Revisar cuando `picomatch` publique 4.0.8.
@@ -89,3 +95,5 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 Hecho: proyecto base, autenticación con su migración, modelo de dominio completo, datos iniciales y pruebas unitarias con Vitest.
 
 Queda: aplicar `docs/guia-visual.md` a `globals.css` y `layout.tsx`, las pantallas (registro e inicio de sesión, perfiles, feed, búsqueda, búsquedas con postulación, mensajería), Playwright con la prueba del flujo principal, y las fotos de perfil generadas (mientras no existan, se muestran las iniciales).
+
+**Plan del feed si va justo:** se construyen primero los dos tipos que necesita el flujo principal (texto libre y búsquedas publicadas). Si sobra tiempo, **lo primero que se añade son los otros dos tipos: novedades de curso y logros o certificaciones** — por delante de cualquier otro extra. Ya están modelados en la base de datos, así que añadirlos no requiere migración.
