@@ -29,11 +29,16 @@ const nombre = z
   .min(2, "Escribe un nombre")
   .max(80, "El nombre es demasiado largo");
 
+// El sector es el eje del producto (docs/producto.md): toda cuenta se crea
+// junto con su sector o sectores, nunca sin ellos.
+const sectorId = z.string().trim().min(1, "Elige un sector");
+
 export const registroProfesionalSchema = z.object({
   tipoCuenta: z.literal("PROFESIONAL"),
   name: nombre,
   email: correo,
   password: contrasena,
+  sectorId,
 });
 
 export const registroEmpresaSchema = z.object({
@@ -47,6 +52,7 @@ export const registroEmpresaSchema = z.object({
     .trim()
     .min(4, "Escribe la web de la empresa")
     .max(200, "La dirección es demasiado larga"),
+  sectorIds: z.array(sectorId).min(1, "Elige al menos un sector"),
 });
 
 export const registroSchema = z.discriminatedUnion("tipoCuenta", [
@@ -61,3 +67,15 @@ export const inicioSesionSchema = z.object({
 
 export type DatosRegistro = z.infer<typeof registroSchema>;
 export type DatosInicioSesion = z.infer<typeof inicioSesionSchema>;
+
+// Forma común del resultado de las server actions de cuentas (registro e
+// inicio de sesión), para que los formularios muestren error general y
+// errores por campo de la misma manera. Vive aquí (no en un archivo "use
+// server") porque un módulo de servidor solo puede exportar funciones async.
+export type EstadoFormulario = {
+  ok: boolean;
+  error?: string;
+  campos?: Record<string, string>;
+};
+
+export const ESTADO_INICIAL: EstadoFormulario = { ok: false };

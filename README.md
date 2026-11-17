@@ -21,6 +21,7 @@ npm run dev                 # http://localhost:3000
 | `npm run typecheck` | Comprobar tipos |
 | `npm run lint` | Linter |
 | `npm test` | Pruebas unitarias |
+| `npm run test:e2e` | Pruebas de extremo a extremo con navegador (necesita la base de datos arrancada) |
 | `npm run db:up` / `db:down` | Arrancar / parar la base de datos |
 | `npm run db:migrate` | Aplicar cambios del esquema |
 | `npm run db:seed` | Cargar los datos iniciales |
