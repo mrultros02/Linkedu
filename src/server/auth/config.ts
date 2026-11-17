@@ -8,6 +8,7 @@ import { nextCookies } from "better-auth/next-js";
 
 import { enviarCorreo } from "@/lib/correo";
 import { db } from "@/server/db";
+import { revisarVerificacionDeEmpresa } from "@/server/empresas/verificacion";
 
 export const opcionesAuth = {
   database: prismaAdapter(db, { provider: "postgresql" }),
@@ -23,6 +24,11 @@ export const opcionesAuth = {
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
+    // El distintivo de empresa verificada se concede aquí, no al registrarse:
+    // hace falta confirmar un correo cuyo dominio coincida con la web.
+    afterEmailVerification: async (user) => {
+      await revisarVerificacionDeEmpresa(user.id);
+    },
     sendVerificationEmail: async ({ user, url }) => {
       await enviarCorreo({
         para: user.email,

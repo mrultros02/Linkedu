@@ -1,26 +1,68 @@
+/* Tokens de la guía visual: docs/guia-visual.md, sección 3.
+   Tailwind 4 no usa tailwind.config.ts: los tokens se declaran aquí.
+   Cada --color-x-n genera las utilidades bg-x-n, text-x-n, border-x-n... */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Tipografía. Las variables las genera next/font en layout.tsx. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Marca */
+  --color-brand-50: #ecfdf5;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+
+  /* Sectores. El color solo se usa para el sector: es el eje del producto. */
+  --color-sector-ciberseguridad-50: #fff1f2;
+  --color-sector-ciberseguridad-700: #9d174d;
+
+  --color-sector-cloud-50: #f0f9ff;
+  --color-sector-cloud-700: #0369a1;
+
+  --color-sector-desarrollo-50: #fff7ed;
+  --color-sector-desarrollo-700: #c2410c;
+
+  --color-sector-datosia-50: #f5f3ff;
+  --color-sector-datosia-600: #7c3aed;
+
+  /* Estados. A propósito distintos de los colores de sector. */
+  --color-success-50: #f0fdf4;
+  --color-success-700: #15803d;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-700: #b45309;
+
+  --color-error-50: #fef2f2;
+  --color-error-700: #b91c1c;
+
+  --color-info-50: #eef2ff;
+  --color-info-600: #4f46e5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Modo oscuro: NO en esta versión (decisión 4 de la guía visual).
+   Tonos ya verificados para cuando se añada, sin rehacer componentes:
+   brand-400 #34D399 · ciberseguridad-400 #FB7185 · cloud-400 #38BDF8
+   desarrollo-400 #FB923C · datosia-400 #A78BFA */
+
+/* Quien navega con el teclado tiene que ver siempre dónde está. */
+@layer base {
+  :focus-visible {
+    outline: none;
+    --tw-ring-shadow: 0 0 0 2px var(--color-brand-600);
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px var(--color-brand-600);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

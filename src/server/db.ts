@@ -5,18 +5,10 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 
 import { PrismaClient } from "@/generated/prisma/client";
+import { env } from "@/lib/env";
 
-const crearCliente = () => {
-  const connectionString = process.env.DATABASE_URL;
-
-  if (!connectionString) {
-    throw new Error(
-      "Falta DATABASE_URL. Copia .env.example como .env.local y arranca la base de datos con `npm run db:up`.",
-    );
-  }
-
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
-};
+const crearCliente = () =>
+  new PrismaClient({ adapter: new PrismaPg({ connectionString: env.DATABASE_URL }) });
 
 const globalParaPrisma = globalThis as unknown as {
   prisma?: ReturnType<typeof crearCliente>;
