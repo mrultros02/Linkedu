@@ -72,7 +72,8 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 ## Trampas de Prisma 7 encontradas al construir
 
 - **`prisma migrate dev` ya NO regenera el cliente.** Esto provocó que Better Auth diera "faltan las tablas user, session, account, verification" cuando sí existían. Por eso `npm run db:migrate` encadena `prisma generate`, `db:reset` también, y hay un `postinstall` que lo hace al instalar. Si alguna vez vuelve a aparecer un error de "tabla que falta" y la tabla está en la base de datos, el cliente generado está obsoleto: `npx prisma generate`.
-- **Tras una migración hay que reiniciar `npm run dev`.** El servidor que ya estaba en marcha se queda con el cliente de Prisma viejo cargado en memoria, aunque el archivo generado ya esté al día: recompilar al guardar no lo recarga. Pasó al quitar `modalidades`: el registro de profesional fallaba contra el servidor antiguo y pasaba contra uno recién arrancado. Si una prueba de navegador falla por algo que acabas de migrar, reinicia el servidor antes de buscar el error en el código.
+- **Tras una migración hay que reiniciar `npm run dev`.** El servidor que ya estaba en marcha se queda con el cliente de Prisma viejo cargado en memoria, aunque el archivo generado ya esté al día: recompilar al guardar no lo recarga. Pasó al quitar `modalidades`: el registro de profesional fallaba contra el servidor antiguo y pasaba contra uno recién arrancado.
+- **Y no solo tras una migración.** Lo mismo ha pasado con un cambio en un componente (`SelectorSector`): el servidor seguía sirviendo la versión anterior y las pastillas de sector salían sin marcar. **Regla práctica**: si una prueba de navegador falla por algo que acabas de cambiar y el HTML parece de la versión anterior, reinicia el servidor antes de buscar el error en el código.
 - **El seed se ejecuta con `tsx` y las importaciones se evalúan antes que `dotenv`.** `npm run db:seed` funciona porque `prisma7.config.ts` carga el entorno antes; ejecutando `tsx prisma/seed.ts` a pelo hay que pasar `DATABASE_URL` por delante del comando.
 
 ## Búsqueda con encaje (`/buscar`)
@@ -125,6 +126,14 @@ La prueba de navegador que existía no lo detectó porque solo comprobaba que el
 - **Una búsqueda de otra empresa responde 404**, no 403: la consulta filtra por `empresa.userId`, así que desde fuera no se distingue de una que no existe. Mismo criterio que una conversación ajena.
 - **Abrir la lista marca las postulaciones como VISTA**, igual que abrir un hilo marca los mensajes como leídos. Por eso la ficha **no** pinta una etiqueta "nueva": duraría un refresco. El aviso de "sin ver" vive en la lista de búsquedas, que es donde sirve.
 - El orden sale de `compararPorEncaje` y el porcentaje de `calcularEncaje`, los mismos que el feed, la búsqueda y las sugerencias.
+
+## Edición de perfil
+
+- **Solo el propio perfil**: el id no llega del formulario, se busca por el `userId` de la sesión. No hay forma de editar el de otra persona aunque se manipule lo enviado.
+- **Los formularios son controlados, y el `<form>` se vuelve a montar al terminar la acción.** React **vacía los campos de un formulario en cuanto termina una server action**, también los controlados: al guardar, el formulario se quedaba en blanco aunque el dato sí estuviera guardado, y al fallar la validación se perdía lo escrito. La solución son dos piezas: estado de React en cada campo (para no perder lo escrito) y una `key` que cambia con cada resultado de la acción (para que el DOM se redibuje a partir de ese estado). El ajuste se hace **durante el render**, no en un `useEffect`: el linter del proyecto rechaza `setState` dentro de un efecto, y además así no hay un segundo pintado.
+- **Cambiar la web puede costar el distintivo.** `revisarVerificacionDeEmpresa` solo concede el distintivo, nunca lo quita. Al editar, si el dominio del correo deja de coincidir con la web nueva, se retira ahí mismo: si no, bastaría con verificarse con un dominio y luego cambiar la web a otro. La pantalla lo avisa **antes** de guardar y el servidor lo dice después.
+- **Las habilidades se reemplazan solo entre las que se mostraron.** El formulario envía un campo oculto por cada habilidad que había en pantalla; el servidor borra y recrea solo esas. Así, al cambiar de sector no desaparecen sin avisar las habilidades del sector anterior: siguen a la vista y se quitan a mano.
+- **La visibilidad del perfil ya se puede cambiar.** Hasta ahora se respetaba en todas las consultas pero no había forma de elegirla (skill `rgpd-privacidad`); es un campo principal, no "edición avanzada".
 
 ## Reglas que el modelo de datos deja al código (para `backend-dev`)
 

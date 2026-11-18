@@ -122,8 +122,13 @@ function VerMiPerfil({ ruta }: { ruta: string | null }) {
   if (!ruta) return null;
 
   return (
-    <BotonEnlace href={ruta} variante="secundario" className="w-full">
-      Ver mi perfil
-    </BotonEnlace>
+    <div className="space-y-2">
+      <BotonEnlace href={ruta} variante="secundario" className="w-full">
+        Ver mi perfil
+      </BotonEnlace>
+      <BotonEnlace href="/editar-perfil" variante="secundario" className="w-full">
+        Editar perfil
+      </BotonEnlace>
+    </div>
   );
 }

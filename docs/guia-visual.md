@@ -356,6 +356,14 @@ Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente �
 - **Hilo**: mis mensajes a la derecha con fondo `bg-brand-50`, los suyos a la izquierda con `bg-slate-100`. Además de posición y color, **cada burbuja dice quién escribe y cuándo** (`Tú · hace 5 min`): el color no es el único portador de significado.
 - **Botón "Escribir"**: tres estados y ninguno es un botón gris desactivado — invitado (enlace a crear cuenta), sin permiso (una frase con lo que falta: "Conecta con esta persona para poder escribirle") y permitido (botón, que pone "Ver conversación" si ya existe).
 
+### Formulario de edición de perfil
+
+Dos tarjetas (los datos y las habilidades) y un botón primario "Guardar cambios" fuera de ellas, con el aviso de resultado al lado: `text-success-700` al guardar, `text-error-700` si algo falla.
+
+- Las **pastillas de sector** (`SelectorSector`) son aquí la forma de elegir sector, igual que en el registro.
+- Las **habilidades** son una fila por habilidad: nombre en `font-mono` y un `<select>` de nivel con "No la tengo" como primera opción. No hay casillas: un solo control por fila dice a la vez si la tienes y cuánto.
+- El aviso de que un cambio va a costar el **distintivo de verificación** aparece en cuanto se escribe la web nueva, en el bloque de aviso (`border-warning-700/20 bg-warning-50 text-warning-700`), no después de guardar.
+
 ### Barra inferior (móvil)
 
 Patrón de app social (decisión 8 de la sección 9), `fixed inset-x-0 bottom-0`, con objetivos táctiles `min-h-11 min-w-11` ya aplicados correctamente: es la referencia a copiar en cualquier otro botón de la pantalla que no llegue a 44×44px. El botón central de publicar lleva el único fondo `bg-brand-700` de la barra, para marcar la acción principal. Enlaza a Inicio, Buscar, Publicar, Mensajes y Mi perfil.

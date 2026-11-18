@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AccionConCuenta } from "@/components/AccionConCuenta";
 import { BotonEscribir } from "@/components/mensajes/BotonEscribir";
 import { Avatar } from "@/components/ui/Avatar";
-import { Boton } from "@/components/ui/Boton";
+import { Boton, BotonEnlace } from "@/components/ui/Boton";
 import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { BarraEncaje } from "@/components/ui/IndicadorEncaje";
@@ -85,6 +85,11 @@ export function EmpresaPantalla({
           </div>
 
           <div className="flex shrink-0 flex-col items-end gap-2">
+            {vista.propia ? (
+              <BotonEnlace href="/editar-perfil" variante="secundario">
+                Editar perfil
+              </BotonEnlace>
+            ) : null}
             <AccionSeguir vista={vista} visitante={visitante} />
             {vista.propia ? null : (
               <BotonEscribir

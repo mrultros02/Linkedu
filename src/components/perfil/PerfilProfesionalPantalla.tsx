@@ -1,7 +1,7 @@
 import { AccionConCuenta } from "@/components/AccionConCuenta";
 import { BotonEscribir } from "@/components/mensajes/BotonEscribir";
 import { Avatar } from "@/components/ui/Avatar";
-import { Boton } from "@/components/ui/Boton";
+import { Boton, BotonEnlace } from "@/components/ui/Boton";
 import { EtiquetaHabilidad } from "@/components/ui/EtiquetaHabilidad";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IconoAviso, IconoCheck } from "@/components/ui/Iconos";
@@ -103,6 +103,11 @@ export function PerfilProfesionalPantalla({
           </div>
 
           <div className="flex shrink-0 flex-col items-end gap-2">
+            {vista.propio ? (
+              <BotonEnlace href="/editar-perfil" variante="secundario">
+                Editar perfil
+              </BotonEnlace>
+            ) : null}
             <AccionConexion vista={vista} visitante={visitante} />
             {vista.propio ? null : (
               <BotonEscribir
