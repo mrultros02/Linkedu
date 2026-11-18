@@ -21,6 +21,8 @@ const DESCRIPCIONES: Record<string, string> = {
     "Hombre de mediana edad con el pelo castaño corto y barba recortada, sonriente, con camisa azul claro.",
   "/seed/paula-ibanez.png":
     "Mujer joven de melena larga y ondulada color castaño rojizo, sonriente, con americana beige sobre camiseta blanca.",
+  "/seed/adrian-font.png":
+    "Hombre joven de pelo oscuro y rizado algo voluminoso, sonriente, con americana gris oscuro sobre camisa azul claro.",
   "/seed/ruben-alcazar.png":
     "Hombre joven de pelo oscuro rizado, gafas redondas de pasta y barba corta, sonriente, con jersey verde oscuro sobre camisa azul claro.",
 };

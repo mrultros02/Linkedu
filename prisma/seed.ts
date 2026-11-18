@@ -362,6 +362,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "adrian",
     nombre: "Adrián Font Rosselló",
     email: "adrian.font@correo-demo.test",
+    foto: "/seed/adrian-font.png",
     sector: "datos-ia",
     titular: "Instructor de ingeniería de datos y BI",
     resumen: "Forma equipos en modelado de datos y cuadros de mando.",

@@ -38,7 +38,7 @@ Contraseña para todas: **`formalink123`**
 
 También hay **modo invitado**: en `/entrar`, "Entrar como invitado".
 
-Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una premium a propósito, y 12 profesionales, 3 por sector, 6 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
+Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una premium a propósito, y 12 profesionales, 3 por sector, 7 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
 
 ## Hecho
 
@@ -80,7 +80,7 @@ Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pe
 ## A medias o pendiente de decidir
 
 - **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
-- **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **6 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 6 siguen con iniciales** (Adrián, Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva. La imagen se lee siempre de donde vive —`Empresa.logo` o `PerfilProfesional.foto`—, **nunca de `User.image`**, que el registro no rellena.
+- **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **7 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 5 siguen con iniciales** (Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva. La imagen se lee siempre de donde vive —`Empresa.logo` o `PerfilProfesional.foto`—, **nunca de `User.image`**, que el registro no rellena.
 - **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
 - **Edición avanzada de perfiles**: certificaciones, cursos impartidos y creados, alianzas y búsquedas publicadas se ven pero no se editan (`docs/producto.md`, recorte 4). Publicar una búsqueda nueva tampoco: las cinco vienen de los datos iniciales.
