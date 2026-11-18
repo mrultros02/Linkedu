@@ -1,4 +1,5 @@
 import { iniciales } from "@/lib/iniciales";
+import { descripcionDeImagen } from "@/lib/retratos";
 import { estiloSector } from "@/lib/sectores";
 
 const TAMANOS = {
@@ -36,16 +37,19 @@ export function Avatar({ nombre, foto, sector, tamano = "md", tipo = "persona" }
   const radio = tipo === "empresa" ? RADIOS_EMPRESA[tamano] : "rounded-full";
 
   if (foto) {
+    // Un retrato lleva su descripción escrita a mano (`src/lib/retratos.ts`):
+    // dice algo que el texto de al lado no dice. Un logotipo no la lleva y es
+    // decorativo: es una marca geométrica cuyo significado es el nombre de la
+    // empresa, que ya va escrito al lado; con `alt={nombre}` el lector de
+    // pantalla lo decía dos veces seguidas.
+    const descripcion = descripcionDeImagen(foto);
+
     return (
       // eslint-disable-next-line @next/next/no-img-element -- las fotos y logotipos son archivos locales de public/
       <img
         src={foto}
-        // Decorativa, igual que las iniciales: en todas las pantallas el
-        // nombre va escrito justo al lado, y con `alt={nombre}` un lector de
-        // pantalla lo decía dos veces seguidas ("NébulaSec Academy NébulaSec
-        // Academy"). Se notó al añadir los logotipos de los datos iniciales.
-        alt=""
-        aria-hidden
+        alt={descripcion ?? ""}
+        aria-hidden={descripcion ? undefined : true}
         className={`${TAMANOS[tamano]} ${radio} shrink-0 object-cover`}
       />
     );

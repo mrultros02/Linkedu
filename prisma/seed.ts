@@ -157,6 +157,13 @@ type DatosProfesional = {
   resumen: string;
   ubicacion: string;
   disponibilidad: Disponibilidad;
+  /**
+   * Retrato en `public/seed/`. Solo lo tienen algunos: los demás se ven con
+   * sus iniciales, que es lo que verá cualquier cuenta nueva mientras no haya
+   * subida de imágenes (docs/producto.md). Cada retrato lleva su descripción
+   * escrita a mano en `src/lib/retratos.ts`.
+   */
+  foto?: string;
   habilidades: { codigo: string; nivel: NivelHabilidad }[];
   plan?: "GRATUITO" | "PREMIUM";
 };
@@ -167,6 +174,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "lucia",
     nombre: "Lucía Fernández Prada",
     email: "lucia.fernandez@correo-demo.test",
+    foto: "/seed/lucia-fernandez.png",
     sector: "ciberseguridad",
     titular: "Pentester senior y formadora de hacking ético",
     resumen:
@@ -185,6 +193,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "mateo",
     nombre: "Mateo Herrera Solís",
     email: "mateo.herrera@correo-demo.test",
+    foto: "/seed/mateo-herrera.png",
     sector: "ciberseguridad",
     titular: "Analista de ciberinteligencia y respuesta a incidentes",
     resumen: "Forma equipos de SOC en detección y contención de incidentes de seguridad.",
@@ -200,6 +209,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "marina",
     nombre: "Marina Costa Bravo",
     email: "marina.costa@correo-demo.test",
+    foto: "/seed/marina-costa.png",
     sector: "ciberseguridad",
     titular: "Creadora de contenido y laboratorios de hacking ético",
     resumen: "Diseña retos de CTF y materiales didácticos para academias de ciberseguridad.",
@@ -216,6 +226,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "diego",
     nombre: "Diego Salazar Moreno",
     email: "diego.salazar@correo-demo.test",
+    foto: "/seed/diego-salazar.png",
     sector: "cloud-devops",
     titular: "Site Reliability Engineer y formador de Kubernetes",
     resumen: "Ayuda a equipos a migrar a Kubernetes sin tiempos de caída.",
@@ -232,6 +243,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "paula",
     nombre: "Paula Ibáñez Cortés",
     email: "paula.ibanez@correo-demo.test",
+    foto: "/seed/paula-ibanez.png",
     sector: "cloud-devops",
     titular: "Instructora DevOps especializada en Terraform y AWS",
     resumen: "Enseña infraestructura como código a equipos que empiezan en la nube.",
@@ -248,6 +260,7 @@ const PROFESIONALES: DatosProfesional[] = [
     clave: "ruben",
     nombre: "Rubén Alcázar Nieto",
     email: "ruben.alcazar@correo-demo.test",
+    foto: "/seed/ruben-alcazar.png",
     sector: "cloud-devops",
     titular: "Arquitecto cloud multi-nube",
     resumen: "Diseña arquitecturas en AWS y Azure para despliegues críticos.",
@@ -1051,6 +1064,7 @@ async function main() {
         resumen: p.resumen,
         sectorId: sectorIdPorCodigo.get(p.sector)!,
         ubicacion: p.ubicacion,
+        foto: p.foto ?? null,
         disponibilidad: p.disponibilidad,
       },
       create: {
@@ -1059,7 +1073,7 @@ async function main() {
         resumen: p.resumen,
         sectorId: sectorIdPorCodigo.get(p.sector)!,
         ubicacion: p.ubicacion,
-        foto: null,
+        foto: p.foto ?? null,
         disponibilidad: p.disponibilidad,
       },
     });

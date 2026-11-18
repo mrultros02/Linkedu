@@ -156,6 +156,14 @@ La prueba de navegador que existía no lo detectó porque solo comprobaba que el
 
 Toda imagen lleva su **descripción escrita a mano** en el campo `imagenTextoAlternativo` de `Publicacion`, y **sin descripción la imagen no se muestra**: una imagen sin describir deja fuera a quien usa lector de pantalla, y un texto alternativo generado automáticamente ("imagen compartida por X") no describe nada. Ahora mismo ninguna publicación del seed tiene imagen, así que el campo está sin usar; cuando se añadan, cada una necesita su descripción.
 
+## Texto alternativo de los retratos de los datos iniciales
+
+Misma regla que las imágenes de las publicaciones: **toda imagen lleva su descripción escrita a mano**, mirándola. Las descripciones de los 6 retratos de `public/seed/` viven en `src/lib/retratos.ts`, **indexadas por la ruta del archivo**, y `Avatar` las busca ahí.
+
+- **Por qué por ruta y no en la base de datos**: en esta versión *todas* las imágenes vienen de `public/seed/` —no hay subida de imágenes (`docs/producto.md`)—, así que una tabla de consulta junto a los archivos basta y evita una migración y tocar las ocho consultas que seleccionan `foto`. **Cuando exista la subida**, la descripción tendrá que viajar en la base de datos al lado de la foto, igual que `imagenTextoAlternativo` en `Publicacion`.
+- **Los logotipos no llevan descripción y son decorativos** (`alt=""`): son marcas geométricas cuyo significado es el nombre de la empresa, y ese nombre va escrito al lado; con `alt={nombre}` un lector de pantalla lo decía dos veces seguidas. Un **retrato** sí la lleva, porque dice algo que el texto de al lado no dice.
+- **Consecuencia conocida**: en el feed, quien aparece varias veces se describe varias veces. Si resulta verboso, la alternativa es describir el retrato solo donde la foto es el sujeto (el perfil) y dejarlo decorativo en las listas.
+
 ## Trampa de los scripts de npm
 
 `db:migrate` y `db:reset` encadenaban dos comandos con `&&`. Eso rompe el paso de argumentos: `npm run db:migrate -- --name x` dejaba el flag en el **segundo** comando y `prisma migrate dev` se quedaba esperando el nombre de la migración sin que se viera el aviso. Ahora cada uno es un solo comando y `prisma generate` se ejecuta en un hook `post*` de npm, así los argumentos llegan al comando correcto.
