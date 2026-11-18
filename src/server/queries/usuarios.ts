@@ -16,14 +16,11 @@ const SIN_IDENTIDAD: IdentidadDeBarra = { sectorCodigo: null, foto: null };
 /**
  * Sector y avatar de la barra superior, en una sola lectura.
  *
- * Una **empresa** se ve con su logotipo (`Empresa.logo`), igual que en el
- * resto de la aplicación: antes la barra pintaba `User.image`, que el registro
- * no rellena, así que era el único sitio donde una empresa con logotipo seguía
- * viéndose con sus iniciales.
- *
- * Un **profesional** sigue con `User.image`. Su retrato vive en
- * `PerfilProfesional.foto` y tiene exactamente el mismo desajuste, pero
- * cambiarlo no estaba en el encargo; está anotado en `docs/estado.md`.
+ * La imagen sale de donde vive de verdad —`Empresa.logo` o
+ * `PerfilProfesional.foto`—, **no de `User.image`**, que el registro no
+ * rellena: mientras la barra pintaba `User.image` era el único sitio de la
+ * aplicación donde una cuenta con logotipo o retrato seguía viéndose con sus
+ * iniciales. Quien no tiene imagen sigue con ellas, que es lo correcto.
  */
 export async function obtenerIdentidadDeBarra(
   usuario: UsuarioSesion | null,
@@ -33,9 +30,12 @@ export async function obtenerIdentidadDeBarra(
   if (usuario.tipoCuenta === "PROFESIONAL") {
     const perfil = await db.perfilProfesional.findUnique({
       where: { userId: usuario.id },
-      select: { sector: { select: { codigo: true } } },
+      select: { foto: true, sector: { select: { codigo: true } } },
     });
-    return { sectorCodigo: perfil?.sector.codigo ?? null, foto: usuario.image };
+    return {
+      sectorCodigo: perfil?.sector.codigo ?? null,
+      foto: perfil?.foto ?? usuario.image,
+    };
   }
 
   const empresa = await db.empresa.findUnique({

@@ -10,6 +10,8 @@ const NEBULASEC = "admin@nebulasec-academy.test";
 // del distintivo, y esta prueba lo fija.
 const CODECRAFTERS = "admin.codecrafters@correo-personal.test";
 const MATEO = "mateo.herrera@correo-demo.test";
+// Elena es de los 6 profesionales del seed que todavía no tienen retrato.
+const ELENA_SIN_RETRATO = "elena.marin@correo-demo.test";
 
 async function entrar(page: Page, email: string) {
   await page.goto("/entrar");
@@ -59,14 +61,41 @@ test.describe("Avatar de la barra superior", () => {
     expect(await logo.evaluate((n) => getComputedStyle(n).borderRadius)).toBe("6px");
   });
 
-  test("un profesional sigue como estaba: con sus iniciales", async ({ page }) => {
+  test("un profesional con retrato se ve con él, redondo y descrito", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await entrar(page, MATEO);
 
-    // Su retrato vive en PerfilProfesional.foto y la barra sigue pintando
-    // User.image, que está vacío: es el mismo desajuste, sin arreglar a
-    // propósito (docs/estado.md).
+    const retrato = barra(page).locator("img");
+    await expect(retrato).toHaveAttribute(
+      "src",
+      consultar(
+        `SELECT pp.foto FROM perfiles_profesionales pp JOIN "user" u ON u.id = pp."userId" WHERE u.email = '${MATEO}'`,
+      ),
+    );
+
+    // Redondo, que es la forma de una persona, no el cuadrado de una empresa.
+    // `rounded-full` de Tailwind no es "50%": es un radio enorme en px, así
+    // que lo que se comprueba es que pase de la mitad del lado.
+    const caja = (await retrato.boundingBox())!;
+    const radio = await retrato.evaluate((n) => Number.parseFloat(getComputedStyle(n).borderRadius));
+    expect(radio).toBeGreaterThanOrEqual(caja.width / 2);
+
+    // Y con su descripción escrita a mano, la misma que en el resto de la
+    // aplicación: sale de src/lib/retratos.ts, no de cada pantalla.
+    await expect(retrato).toHaveAttribute("alt", /^Hombre joven de pelo oscuro rizado y barba corta/);
+  });
+
+  test("un profesional sin retrato sigue con sus iniciales", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect(
+      consultar(
+        `SELECT coalesce(pp.foto, 'sin foto') FROM perfiles_profesionales pp JOIN "user" u ON u.id = pp."userId" WHERE u.email = '${ELENA_SIN_RETRATO}'`,
+      ),
+    ).toBe("sin foto");
+
+    await entrar(page, ELENA_SIN_RETRATO);
+
     await expect(barra(page).locator("img")).toHaveCount(0);
-    await expect(barra(page).getByText("MH")).toBeVisible();
+    await expect(barra(page).getByText("EM")).toBeVisible();
   });
 });

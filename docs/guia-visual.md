@@ -393,7 +393,7 @@ El radio sube con el tamaño para que la esquina se vea igual de redondeada en u
 
 La imagen del avatar es **decorativa** (`alt=""` y `aria-hidden`), igual que las iniciales: en todas las pantallas el nombre va escrito al lado, y con `alt={nombre}` un lector de pantalla lo decía dos veces seguidas. Lo decide la prop `tipo` de `Avatar` (`"persona"` por defecto): **cualquier sitio donde el avatar pueda ser de una empresa tiene que pasarla** — feed, mensajería, sugerencias, visitas, postulaciones, barra superior y las dos pantallas de perfil.
 
-**De dónde sale la imagen**: de `Empresa.logo` o de `PerfilProfesional.foto`, **no de `User.image`**, que el registro no rellena. La barra superior no tiene esas filas a mano (solo la sesión), así que se las resuelve el layout con `obtenerIdentidadDeBarra`.
+**De dónde sale la imagen**: de `Empresa.logo` o de `PerfilProfesional.foto`, **no de `User.image`**, que el registro no rellena. La barra superior no tiene esas filas a mano (solo la sesión), así que se las resuelve el layout con `obtenerIdentidadDeBarra`, para empresas y para profesionales. Quien no tiene imagen sigue con sus iniciales, que es lo que ve cualquier cuenta nueva.
 
 ### Botones
 
