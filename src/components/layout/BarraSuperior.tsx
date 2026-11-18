@@ -58,6 +58,7 @@ export function BarraSuperior({ visitante, sectorPropio, mensajesSinLeer = 0 }: 
               foto={visitante.usuario.image}
               sector={sectorPropio}
               tamano="sm"
+              tipo={visitante.usuario.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
             />
             <form action={cerrarSesion}>
               <button

@@ -71,6 +71,7 @@ export default async function Visitas() {
                     nombre={visita.visitante.nombre}
                     foto={visita.visitante.foto}
                     sector={visita.visitante.sectorCodigo}
+                    tipo={visita.visitante.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
                   />
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1.5 font-display font-semibold text-slate-900">

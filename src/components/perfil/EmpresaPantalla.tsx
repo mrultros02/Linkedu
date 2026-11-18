@@ -65,7 +65,7 @@ export function EmpresaPantalla({
         />
 
         <div className="flex flex-wrap items-start gap-4">
-          <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={sectorPrincipal} tamano="lg" />
+          <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={sectorPrincipal} tamano="lg" tipo="empresa" />
 
           <div className="min-w-0 flex-1 space-y-1.5">
             <h1 className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-slate-900">
@@ -175,7 +175,7 @@ export function EmpresaPantalla({
                   href={`/empresa/${alianza.empresaId}`}
                   className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
                 >
-                  <Avatar nombre={alianza.nombre} foto={alianza.foto} tamano="sm" />
+                  <Avatar nombre={alianza.nombre} foto={alianza.foto} tamano="sm" tipo="empresa" />
                   {alianza.nombre}
                 </Link>
               </li>

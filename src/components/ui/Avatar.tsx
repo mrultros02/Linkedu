@@ -7,6 +7,19 @@ const TAMANOS = {
   lg: "size-20 text-xl",
 } as const;
 
+// Una persona se ve redonda; una empresa, cuadrada con las esquinas
+// redondeadas (docs/guia-visual.md). Es la forma, no el color, la que dice de
+// un vistazo si quien publica, escribe o visita es alguien o algo: el color
+// sigue reservado al sector. El radio sube con el tamaño para que la esquina
+// se vea igual de redondeada en un logotipo de 32px y en uno de 80px.
+const RADIOS_EMPRESA = {
+  sm: "rounded-md",
+  md: "rounded-lg",
+  lg: "rounded-xl",
+} as const;
+
+export type TipoAvatar = "persona" | "empresa";
+
 type Props = {
   nombre: string;
   /** Cuando haya subida de imágenes, la ruta de la foto. Mientras: iniciales. */
@@ -14,10 +27,13 @@ type Props = {
   /** Tiñe las iniciales con el color del sector (docs/guia-visual.md, decisión 7). */
   sector?: string | null;
   tamano?: keyof typeof TAMANOS;
+  /** Persona (redondo) o empresa (cuadrado con esquinas redondeadas). */
+  tipo?: TipoAvatar;
 };
 
-export function Avatar({ nombre, foto, sector, tamano = "md" }: Props) {
+export function Avatar({ nombre, foto, sector, tamano = "md", tipo = "persona" }: Props) {
   const estilo = estiloSector(sector);
+  const radio = tipo === "empresa" ? RADIOS_EMPRESA[tamano] : "rounded-full";
 
   if (foto) {
     return (
@@ -25,7 +41,7 @@ export function Avatar({ nombre, foto, sector, tamano = "md" }: Props) {
       <img
         src={foto}
         alt={nombre}
-        className={`${TAMANOS[tamano]} rounded-full object-cover`}
+        className={`${TAMANOS[tamano]} ${radio} shrink-0 object-cover`}
       />
     );
   }
@@ -34,7 +50,7 @@ export function Avatar({ nombre, foto, sector, tamano = "md" }: Props) {
     <span
       // El nombre ya aparece escrito al lado, así que las iniciales son decorativas.
       aria-hidden
-      className={`${TAMANOS[tamano]} ${estilo.avatar} inline-flex shrink-0 items-center justify-center rounded-full font-display font-semibold`}
+      className={`${TAMANOS[tamano]} ${estilo.avatar} ${radio} inline-flex shrink-0 items-center justify-center font-display font-semibold`}
     >
       {iniciales(nombre)}
     </span>

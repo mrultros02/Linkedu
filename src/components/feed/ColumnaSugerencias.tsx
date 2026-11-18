@@ -90,7 +90,7 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
                   href={`/empresa/${empresa.id}`}
                   className="flex min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
                 >
-                  <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={empresa.sectorCodigo} tamano="sm" />
+                  <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={empresa.sectorCodigo} tamano="sm" tipo="empresa" />
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1 truncate text-sm font-medium text-slate-900 hover:underline">
                       {empresa.nombre}

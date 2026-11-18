@@ -50,10 +50,17 @@ export function IndicadorEncaje({
   encaje,
   variante = "compacto",
   voz = "segunda",
+  sobreFondoDeMarca = false,
 }: {
   encaje: Encaje;
   variante?: "compacto" | "expandido";
   voz?: VozEncaje;
+  /**
+   * Dentro de una tarjeta de búsqueda abierta, que ya es verde suave, el
+   * recuadro se pinta en blanco: sobre `bg-brand-50` el mismo `bg-brand-50`
+   * no se vería, y el encaje es justo lo que hay que leer de esa tarjeta.
+   */
+  sobreFondoDeMarca?: boolean;
 }) {
   if (encaje.porcentaje === null) return null;
 
@@ -64,7 +71,11 @@ export function IndicadorEncaje({
   const textos = TEXTOS[voz];
 
   return (
-    <div className="space-y-2 rounded-xl border border-brand-600/20 bg-brand-50 p-3">
+    <div
+      className={`space-y-2 rounded-xl border border-brand-600/20 p-3 ${
+        sobreFondoDeMarca ? "bg-white" : "bg-brand-50"
+      }`}
+    >
       <p className="font-display text-lg font-semibold text-slate-900">
         {textos.titulo(encaje.porcentaje)}
       </p>

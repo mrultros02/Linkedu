@@ -77,6 +77,7 @@ export default async function MisPostulaciones() {
                       foto={postulacion.empresa.foto}
                       sector={postulacion.busqueda.sector.codigo}
                       tamano="sm"
+                      tipo="empresa"
                     />
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-base font-semibold text-slate-900">

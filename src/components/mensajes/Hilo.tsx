@@ -19,7 +19,12 @@ export function Hilo({ conversacion }: { conversacion: Conversacion }) {
   return (
     <div className="space-y-6">
       <Tarjeta className="flex items-center gap-3">
-        <Avatar nombre={interlocutor.nombre} foto={interlocutor.foto} sector={interlocutor.sectorCodigo} />
+        <Avatar
+          nombre={interlocutor.nombre}
+          foto={interlocutor.foto}
+          sector={interlocutor.sectorCodigo}
+          tipo={interlocutor.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
+        />
         <div className="min-w-0 flex-1">
           <h2 className="flex items-center gap-1.5 font-display text-lg font-semibold text-slate-900">
             {interlocutor.rutaPerfil ? (

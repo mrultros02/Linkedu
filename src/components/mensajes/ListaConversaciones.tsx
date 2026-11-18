@@ -32,6 +32,7 @@ export function ListaConversaciones({ conversaciones }: { conversaciones: Resume
               nombre={conversacion.interlocutor.nombre}
               foto={conversacion.interlocutor.foto}
               sector={conversacion.interlocutor.sectorCodigo}
+              tipo={conversacion.interlocutor.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2">

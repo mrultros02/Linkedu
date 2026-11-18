@@ -336,8 +336,12 @@ Para no tocar de más al aplicar esto:
 - Etiqueta de tipo (solo si no es texto libre): `text-xs font-semibold uppercase tracking-wide text-slate-500` + icono 16px `text-slate-500`.
   - **Texto libre**: sin etiqueta de tipo (caso más común, se queda "neutro").
   - **Novedad de curso**: mini-tarjeta interior con nombre del curso + modalidad (`bg-slate-100 rounded-xl p-3` — nivel "hundido" de la sección 2; antes era `bg-slate-50`, el mismo tono que el fondo de la página, así que no se distinguía de nada).
-  - **Búsqueda de empresa**: indicador de encaje (ver más abajo) + botón "Postularme".
-  - **Logro/certificación**: chip tipo diploma con `border-l-4 border-brand-600` (único uso del color de marca fuera de botones/verificación, para marcar "logro destacado").
+  - **Búsqueda de empresa**: la tarjeta **entera** va en verde de marca muy suave con franja de acento a la izquierda — `border-l-4 border-l-brand-600 bg-brand-50` (añadido 2026-11-18) — además del indicador de encaje y el botón "Postularme". Es la publicación que mueve el producto (de ahí salen las postulaciones) y en un feed mezclado se perdía entre las demás; ahora se reconoce desde lejos, sin leerla.
+    - Dentro de esa tarjeta, el **indicador de encaje se pinta en blanco** (`sobreFondoDeMarca`), no en `bg-brand-50`: sobre verde, el mismo verde no se vería, y el encaje es justo lo que hay que leer ahí.
+    - Las **pastillas de habilidad** de esa tarjeta llevan borde `border-brand-600/20` en vez de `border-slate-200`, para despegarse del fondo verde.
+  - **Logro/certificación**: chip tipo diploma con `border-l-4 border-brand-600` y `bg-brand-50`, para marcar "logro destacado".
+
+**Dónde se usa el verde de marca, y por qué no se diluye** (revisado 2026-11-18): botones primarios, distintivo de verificación, indicador de encaje, **tarjeta de búsqueda abierta** y chip de logro. Los cinco son lo mismo visto desde ángulos distintos —encajar, cumplir, lograr—, y ninguno compite con el color de sector, que sigue siendo el único que identifica *de qué* trata algo. Búsqueda y logro no se confunden entre sí porque están a niveles distintos (tarjeta entera contra chip interior) y porque cada publicación lleva siempre su etiqueta de tipo escrita.
 
 ### Tarjeta de perfil
 
@@ -358,9 +362,18 @@ Nunca solo color: siempre número + barra + lista textual.
 
 Icono de escudo con check, `fill-brand-600`, 16px, junto al nombre de la empresa, con `aria-label="Empresa verificada por dominio"`. Única excepción donde el color de marca se usa como icono semántico: la verificación es la promesa de la marca.
 
-### Avatar con iniciales
+### Avatar: la forma distingue persona de empresa (añadido 2026-11-18)
 
-`rounded-full` con fondo `bg-sector-{sector}-50` y texto `text-sector-{sector}-700` (en vez de un gris genérico): refuerza la identidad de sector incluso antes de que exista una foto. Tamaños: 32px (lista), 40px (feed), 48-64px (tarjeta de perfil). Empresas o perfiles sin sector claro: `bg-slate-100 text-slate-700`.
+Fondo `bg-sector-{sector}-50` y texto `text-sector-{sector}-700` (en vez de un gris genérico): refuerza la identidad de sector incluso antes de que exista una foto. Sin sector claro: `bg-slate-100 text-slate-700`.
+
+**La forma dice de un vistazo si quien publica, escribe o visita es alguien o algo**, sin leer el nombre y sin gastar un segundo código de color (el color sigue siendo solo del sector):
+
+| | Forma | Radio por tamaño |
+|---|---|---|
+| **Persona** (formador, creador de contenido) | círculo | `rounded-full` en los tres tamaños |
+| **Empresa** (de formación) | cuadrado de esquinas redondeadas, como un logotipo | `rounded-md` (32px) · `rounded-lg` (48px) · `rounded-xl` (80px) |
+
+El radio sube con el tamaño para que la esquina se vea igual de redondeada en un logotipo pequeño y en uno grande. Lo decide la prop `tipo` de `Avatar` (`"persona"` por defecto): **cualquier sitio donde el avatar pueda ser de una empresa tiene que pasarla** — feed, mensajería, sugerencias, visitas, postulaciones, barra superior y las dos pantallas de perfil.
 
 ### Botones
 
@@ -529,3 +542,4 @@ Misma estructura de columnas que con sesión, según el ancho disponible, con do
 10. **Invitado**: ninguna acción que pida cuenta se desactiva (gris, candado); todas se sustituyen por un enlace a crear cuenta en el mismo lugar de la pantalla, con un texto que dice qué se gana. Transmite invitación, no restricción.
 11. **Portada a dos columnas** (antes tres): el feed se queda con todo el ancho útil a la izquierda, y mi perfil y las sugerencias se apilan en una sola columna derecha de 300px. Da más sitio a lo que se lee, deja un único punto de corte y quita el riesgo de proyector del corte de 1280px.
 12. **Profundidad y jerarquía** (2026-11-18): la interfaz se veía plana porque fondo de página y tarjeta eran casi del mismo tono y la sombra por defecto de Tailwind (`shadow-sm`) es casi imperceptible sobre ese fondo; además, el espaciado era uniforme (`space-y-4` para todo) y el peso de los títulos no bajaba entre H1 y H2. Se añade una escala de sombra propia con tinte `slate-900` (`shadow-card`/`shadow-card-hover`/`shadow-elevated`, sección 2), un sistema explícito de niveles de superficie (fondo/tarjeta/hundido/flotante), una regla de espaciado de dos niveles (sección 5) y el H2 de sección pasa a `font-bold` (sección 4). Deliberadamente no se toca ningún color, radio ni tamaño de texto: es un ajuste de profundidad, no una nueva dirección visual.
+13. **Persona contra empresa, y búsqueda contra el resto** (2026-11-18): la forma del avatar distingue a una persona (círculo) de una empresa (cuadrado redondeado), y la tarjeta de búsqueda abierta se tiñe de verde de marca muy suave con franja de acento. Se eligió la **forma** para el primer caso porque el color ya está comprometido con el sector; y el **verde** para el segundo porque la búsqueda es el contenido que mueve el producto y el verde ya significa "encaje" en esta interfaz.

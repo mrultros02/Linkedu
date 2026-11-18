@@ -84,7 +84,7 @@ export function ColumnaPerfilPropio({
   return (
     <Tarjeta className="space-y-3">
       <Cabecera ruta={rutaPerfilPropio}>
-        <Avatar nombre={resumen.nombre} foto={resumen.foto} sector={resumen.sectores[0]?.codigo} tamano="lg" />
+        <Avatar nombre={resumen.nombre} foto={resumen.foto} sector={resumen.sectores[0]?.codigo} tamano="lg" tipo="empresa" />
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 font-display font-semibold text-slate-900 group-hover:underline">
             {resumen.nombre}

@@ -63,8 +63,16 @@ export function TarjetaPublicacion({
   publicacion: PublicacionFeed;
   visitante: Visitante;
 }) {
+  // Una búsqueda abierta se reconoce desde lejos, sin leerla: verde de marca
+  // muy suave y franja de acento a la izquierda (docs/guia-visual.md). Es la
+  // publicación que mueve el producto —de ahí salen las postulaciones—, y en
+  // un feed mezclado se perdía entre las demás.
+  const esBusqueda = publicacion.tipo === "BUSQUEDA_PUBLICADA";
+  const ESTILO_TARJETA = esBusqueda
+    ? "border-slate-200 border-l-4 border-l-brand-600 bg-brand-50"
+    : "border-slate-200 bg-white";
   return (
-    <article className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
+    <article className={`space-y-3 rounded-2xl border p-4 shadow-card sm:p-5 ${ESTILO_TARJETA}`}>
       <header className="flex items-start gap-3">
         {publicacion.autor.rutaPerfil ? (
           <Link href={publicacion.autor.rutaPerfil} className="shrink-0 rounded-full focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
@@ -73,6 +81,7 @@ export function TarjetaPublicacion({
               foto={publicacion.autor.foto}
               sector={publicacion.sector.codigo}
               tamano="md"
+              tipo={publicacion.autor.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
             />
           </Link>
         ) : (
@@ -81,6 +90,7 @@ export function TarjetaPublicacion({
             foto={publicacion.autor.foto}
             sector={publicacion.sector.codigo}
             tamano="md"
+            tipo={publicacion.autor.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}
           />
         )}
         <div className="min-w-0 flex-1 space-y-1">
@@ -145,7 +155,7 @@ export function TarjetaPublicacion({
               {publicacion.busqueda.habilidades.map((h) => (
                 <li
                   key={h.id}
-                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
+                  className="rounded-full border border-brand-600/20 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
                 >
                   {h.nombre}
                 </li>
@@ -154,7 +164,11 @@ export function TarjetaPublicacion({
           ) : null}
 
           {publicacion.busqueda.encaje ? (
-            <IndicadorEncaje encaje={publicacion.busqueda.encaje} variante="expandido" />
+            <IndicadorEncaje
+              encaje={publicacion.busqueda.encaje}
+              variante="expandido"
+              sobreFondoDeMarca
+            />
           ) : null}
 
           {publicacion.busqueda.estado !== "ABIERTA" ? (
