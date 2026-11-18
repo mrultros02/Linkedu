@@ -18,7 +18,7 @@ function formatearFecha(fecha: Date): string {
 }
 
 /**
- * Un estado ("Ya estáis conectados") ocupa la misma caja que un botón:
+ * Un estado ("Ya tienes conexión…") ocupa la misma caja que un botón:
  * mismo alto mínimo y mismo padding lateral. Si no, el texto se pega al
  * borde de arriba de la tarjeta y queda desalineado con el botón que tiene
  * debajo, aunque los dos estén alineados a la derecha.
@@ -59,7 +59,7 @@ function AccionConexion({ vista, visitante }: { vista: VistaPerfilProfesional; v
   }
 
   if (vista.estadoConexion === "ACEPTADA") {
-    return <EstadoDeRelacion>Ya estáis conectados</EstadoDeRelacion>;
+    return <EstadoDeRelacion>Ya tienes conexión con esta persona</EstadoDeRelacion>;
   }
 
   if (vista.estadoConexion === "PENDIENTE") {

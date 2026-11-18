@@ -19,6 +19,18 @@ Evita deliberadamente:
 
 Dirección elegida: **"Claro profesional"** — base clara (blanco / `slate-50`), texto en escala `slate`, un único color de marca discreto (verde esmeralda, no azul) y los 4 colores de sector como el único elemento "vivo" de cada pantalla. Proyecta bien en cualquier sala y cumple contraste AA con margen.
 
+### Cómo se escribe: de tú, siempre (añadido 2026-11-18)
+
+**Toda la interfaz trata de tú**, también a las empresas. Nada de "vosotros": ni `vuestro`, ni `podéis`, ni `confirmad`, ni `formáis`, ni `os`.
+
+Por qué: detrás de una cuenta de empresa hay **una persona** leyendo la pantalla, no una sala. Y mezclar los dos tratos es peor que elegir mal cualquiera de los dos — pasaba en el registro ("Crea **tu** cuenta" junto a "confirmad un correo de **vuestro** dominio") y en la edición de perfil de empresa, donde el formulario decía "el dominio de **vuestro** correo" y el mensaje del servidor, dos centímetros más abajo, "el dominio de **tu** correo" para el mismo hecho.
+
+Cuidado con los plurales que parecen correctos: "Ya **estáis** conectados" describe bien una conexión mutua, pero es trato de vosotros. Se dice **"Ya tienes conexión con esta persona"**, que además evita tener que concordar en género con quien lee.
+
+Al añadir texto, antes de darlo por bueno: `grep -rniE "vuestr|podéis|podréis|confirmad|confirméis|tenéis|vosotros|estáis|formáis" src`.
+
+(No hay archivo de traducciones: los textos viven en sus componentes. Si algún día se añade `src/lib/i18n/`, esta regla se aplica allí igual.)
+
 ---
 
 ## 2. Tokens de color, con contraste comprobado

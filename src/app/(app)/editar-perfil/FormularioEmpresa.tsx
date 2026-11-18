@@ -63,7 +63,7 @@ export function FormularioEmpresa({
   return (
     <form key={montaje} action={accion} className="space-y-6" noValidate>
       <Tarjeta className="space-y-5">
-        <h2 className="font-display text-lg font-semibold text-slate-900">Vuestro perfil</h2>
+        <h2 className="font-display text-lg font-semibold text-slate-900">Tu perfil</h2>
 
         <Campo
           etiqueta="Nombre de la empresa"
@@ -86,7 +86,7 @@ export function FormularioEmpresa({
             value={descripcion}
             onChange={(evento) => setDescripcion(evento.target.value)}
             className="w-full resize-none rounded-lg border border-slate-300 bg-white p-3 text-base text-slate-900 placeholder:text-slate-400"
-            placeholder="En qué formáis, a quién y con qué formato."
+            placeholder="En qué formas, a quién y con qué formato."
           />
           {estado.campos?.descripcion ? (
             <p className="text-sm text-error-700">{estado.campos.descripcion}</p>
@@ -98,22 +98,22 @@ export function FormularioEmpresa({
           name="web"
           value={web}
           onChange={(evento) => setWeb(evento.target.value)}
-          ayuda={`El distintivo de verificación depende de que el dominio de vuestro correo (${correo}) coincida con esta web.`}
+          ayuda={`El distintivo de verificación depende de que el dominio de tu correo (${correo}) coincida con esta web.`}
           maxLength={200}
           error={estado.campos?.web}
         />
 
         {perderaDistintivo ? (
           <p role="alert" className="rounded-xl border border-warning-700/20 bg-warning-50 p-3 text-sm text-warning-700">
-            Con esa web, el dominio de vuestro correo deja de coincidir: al guardar se retirará el
-            distintivo de verificación hasta que confirméis un correo del dominio nuevo.
+            Con esa web, el dominio de tu correo deja de coincidir: al guardar se retirará el
+            distintivo de verificación hasta que confirmes un correo del dominio nuevo.
           </p>
         ) : null}
 
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium text-slate-700">Sectores</legend>
           <p className="text-xs text-slate-500">
-            En qué formáis. Decide a qué formadores veis y quién os ve a vosotros.
+            En qué formas. Decide a qué formadores ves y quién te ve a ti.
           </p>
           <div className="flex flex-wrap gap-2">
             {edicion.sectores.map((sector) => (

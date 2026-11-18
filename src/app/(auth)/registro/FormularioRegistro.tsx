@@ -25,10 +25,10 @@ function avisoVerificacion(correo: string, web: string): string | null {
   if (resultado.verificable) return null;
 
   if (resultado.motivo === "proveedor-gratuito") {
-    return "Ese correo es de un proveedor gratuito (Gmail, Outlook...). Podéis crear la cuenta igual, pero sin distintivo de verificación: para conseguirlo, confirmad un correo de vuestro propio dominio.";
+    return "Ese correo es de un proveedor gratuito (Gmail, Outlook...). Puedes crear la cuenta igual, pero sin distintivo de verificación: para conseguirlo, confirma un correo de tu propio dominio.";
   }
   if (resultado.motivo === "dominio-no-coincide") {
-    return "El dominio de ese correo no coincide con la web indicada. La cuenta se crea igual, pero sin distintivo de verificación hasta que confirméis un correo de ese dominio.";
+    return "El dominio de ese correo no coincide con la web indicada. La cuenta se crea igual, pero sin distintivo de verificación hasta que confirmes un correo de ese dominio.";
   }
   return null;
 }
@@ -92,7 +92,7 @@ export function FormularioRegistro({ sectores }: Props) {
           value={correo}
           onChange={(evento) => setCorreo(evento.target.value)}
           error={estado.campos?.email}
-          ayuda={esEmpresa ? "Si es el correo de vuestro dominio, podréis conseguir el distintivo de verificación." : undefined}
+          ayuda={esEmpresa ? "Si es el correo de tu dominio, podrás conseguir el distintivo de verificación." : undefined}
         />
 
         <Campo

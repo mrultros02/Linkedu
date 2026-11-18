@@ -17,7 +17,7 @@ import type { EstadoContacto } from "@/server/mensajeria/contacto";
 import type { VistaEmpresa } from "@/server/queries/perfil";
 
 /**
- * Un estado ("Ya estáis conectados") ocupa la misma caja que un botón:
+ * Un estado ("Ya sigues a esta empresa") ocupa la misma caja que un botón:
  * mismo alto mínimo y mismo padding lateral. Si no, el texto se pega al
  * borde de arriba de la tarjeta y queda desalineado con el botón que tiene
  * debajo, aunque los dos estén alineados a la derecha.
