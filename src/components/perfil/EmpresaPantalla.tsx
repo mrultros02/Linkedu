@@ -131,9 +131,15 @@ export function EmpresaPantalla({
         {empresa.descripcion ? <p className="whitespace-pre-wrap text-slate-700">{empresa.descripcion}</p> : null}
       </Tarjeta>
 
-      {empresa.busquedasAbiertas.length > 0 ? (
-        <Tarjeta className="mt-4 space-y-3">
-          <h2 className="font-display text-base font-semibold text-slate-900">Búsquedas abiertas</h2>
+      {/* Esta sección se pinta siempre, aunque esté vacía: que una empresa no
+          tenga búsquedas abiertas es justo lo que se viene a mirar aquí, y
+          esconder la sección obligaba a deducirlo de su ausencia. Mismo texto
+          que su tarjeta en los resultados de búsqueda (`TarjetaEmpresa`). */}
+      <Tarjeta className="mt-4 space-y-3">
+        <h2 className="font-display text-base font-semibold text-slate-900">Búsquedas abiertas</h2>
+        {empresa.busquedasAbiertas.length === 0 ? (
+          <p className="text-sm text-slate-600">Sin búsquedas abiertas ahora mismo</p>
+        ) : (
           <ul className="space-y-3">
             {empresa.busquedasAbiertas.map((busqueda) => (
               // Toda la ficha es un enlace a la búsqueda completa, donde está
@@ -178,8 +184,8 @@ export function EmpresaPantalla({
               </li>
             ))}
           </ul>
-        </Tarjeta>
-      ) : null}
+        )}
+      </Tarjeta>
 
       {empresa.cursos.length > 0 ? (
         <Tarjeta className="mt-4 space-y-3">
