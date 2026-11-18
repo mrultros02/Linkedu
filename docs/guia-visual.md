@@ -336,12 +336,26 @@ Para no tocar de más al aplicar esto:
 - Etiqueta de tipo (solo si no es texto libre): `text-xs font-semibold uppercase tracking-wide text-slate-500` + icono 16px `text-slate-500`.
   - **Texto libre**: sin etiqueta de tipo (caso más común, se queda "neutro").
   - **Novedad de curso**: mini-tarjeta interior con nombre del curso + modalidad (`bg-slate-100 rounded-xl p-3` — nivel "hundido" de la sección 2; antes era `bg-slate-50`, el mismo tono que el fondo de la página, así que no se distinguía de nada).
-  - **Búsqueda de empresa**: la tarjeta **entera** va en verde de marca muy suave con franja de acento a la izquierda — `border-l-4 border-l-brand-600 bg-brand-50` (añadido 2026-11-18) — además del indicador de encaje y el botón "Postularme". Es la publicación que mueve el producto (de ahí salen las postulaciones) y en un feed mezclado se perdía entre las demás; ahora se reconoce desde lejos, sin leerla.
-    - Dentro de esa tarjeta, el **indicador de encaje se pinta en blanco** (`sobreFondoDeMarca`), no en `bg-brand-50`: sobre verde, el mismo verde no se vería, y el encaje es justo lo que hay que leer ahí.
-    - Las **pastillas de habilidad** de esa tarjeta llevan borde `border-brand-600/20` en vez de `border-slate-200`, para despegarse del fondo verde.
+  - **Búsqueda de empresa**: indicador de encaje + botón "Postularme". El color de la tarjeta sigue las **dos señales** de más abajo.
+
+#### Las dos señales verdes de una tarjeta, que no significan lo mismo (revisado 2026-11-18)
+
+| Señal | Qué dice | Cuándo aparece |
+|---|---|---|
+| **Franja a la izquierda** `border-l-4 border-l-brand-600` | "Esto lo publica una empresa" | **Toda** publicación de una cuenta de empresa, sea del tipo que sea. Las de personas no la llevan. |
+| **Fondo** `bg-brand-50` | "Esta búsqueda encaja contigo" | Solo en una **búsqueda abierta**, solo si quien mira es un **profesional con sesión** y su encaje llega a `ENCAJE_DESTACADO` (**50 %**). |
+
+Separarlas importa: antes el verde lo decía todo a la vez y no se sabía si hablaba de quién publica o de cuánto encajas. Ahora la franja es de quién, el fondo es de cuánto.
+
+- **Por debajo del umbral, la tarjeta es normal**: blanca, con su franja si la publica una empresa. **Nunca roja ni ámbar**. El color marca la presencia de encaje, nunca su falta: un feed teñido de advertencias no ayuda a nadie a postularse.
+- **Las empresas y los invitados ven siempre el fondo blanco** (con franja): ese verde, para ellos, no podría significar nada.
+- **El porcentaje y la barra se ven siempre**, con fondo verde o sin él: el color no es nunca la única señal (sección 8, regla 2).
+- El **indicador de encaje** se adapta al fondo real de la tarjeta con `sobreFondoDeMarca`: blanco sobre la tarjeta verde, `bg-brand-50` sobre la blanca. Las **pastillas de habilidad**, igual: `border-brand-600/20` sobre verde, `border-slate-200` sobre blanco.
+- El umbral vive en **`ENCAJE_DESTACADO`, en `src/lib/encaje.ts`**, junto al cálculo, y se consulta con `encajeDestacado()` / `porcentajeDestacado()`. **No se repite en ningún componente**: si se repitiera, una pantalla acabaría destacando lo que otra no.
+- La misma regla se aplica en las **otras dos superficies que enseñan una búsqueda**: su pantalla (`/busquedas/[id]`) y la lista del perfil de la empresa. Si no, una tarjeta blanca abriría una pantalla verde y el color dejaría de querer decir nada.
   - **Logro/certificación**: chip tipo diploma con `border-l-4 border-brand-600` y `bg-brand-50`, para marcar "logro destacado".
 
-**Dónde se usa el verde de marca, y por qué no se diluye** (revisado 2026-11-18): botones primarios, distintivo de verificación, indicador de encaje, **tarjeta de búsqueda abierta** y chip de logro. Los cinco son lo mismo visto desde ángulos distintos —encajar, cumplir, lograr—, y ninguno compite con el color de sector, que sigue siendo el único que identifica *de qué* trata algo. Búsqueda y logro no se confunden entre sí porque están a niveles distintos (tarjeta entera contra chip interior) y porque cada publicación lleva siempre su etiqueta de tipo escrita.
+**Dónde se usa el verde de marca, y por qué no se diluye** (revisado 2026-11-18): botones primarios, distintivo de verificación, indicador de encaje, **franja y fondo de las tarjetas** (ver la tabla de las dos señales) y chip de logro. Los cinco son lo mismo visto desde ángulos distintos —encajar, cumplir, lograr—, y ninguno compite con el color de sector, que sigue siendo el único que identifica *de qué* trata algo. Búsqueda y logro no se confunden entre sí porque están a niveles distintos (tarjeta entera contra chip interior) y porque cada publicación lleva siempre su etiqueta de tipo escrita.
 
 ### Tarjeta de perfil
 
@@ -561,4 +575,5 @@ Misma estructura de columnas que con sesión, según el ancho disponible, con do
 10. **Invitado**: ninguna acción que pida cuenta se desactiva (gris, candado); todas se sustituyen por un enlace a crear cuenta en el mismo lugar de la pantalla, con un texto que dice qué se gana. Transmite invitación, no restricción.
 11. **Portada a dos columnas** (antes tres): el feed se queda con todo el ancho útil a la izquierda, y mi perfil y las sugerencias se apilan en una sola columna derecha de 300px. Da más sitio a lo que se lee, deja un único punto de corte y quita el riesgo de proyector del corte de 1280px.
 12. **Profundidad y jerarquía** (2026-11-18): la interfaz se veía plana porque fondo de página y tarjeta eran casi del mismo tono y la sombra por defecto de Tailwind (`shadow-sm`) es casi imperceptible sobre ese fondo; además, el espaciado era uniforme (`space-y-4` para todo) y el peso de los títulos no bajaba entre H1 y H2. Se añade una escala de sombra propia con tinte `slate-900` (`shadow-card`/`shadow-card-hover`/`shadow-elevated`, sección 2), un sistema explícito de niveles de superficie (fondo/tarjeta/hundido/flotante), una regla de espaciado de dos niveles (sección 5) y el H2 de sección pasa a `font-bold` (sección 4). Deliberadamente no se toca ningún color, radio ni tamaño de texto: es un ajuste de profundidad, no una nueva dirección visual.
-13. **Persona contra empresa, y búsqueda contra el resto** (2026-11-18): la forma del avatar distingue a una persona (círculo) de una empresa (cuadrado redondeado), y la tarjeta de búsqueda abierta se tiñe de verde de marca muy suave con franja de acento. Se eligió la **forma** para el primer caso porque el color ya está comprometido con el sector; y el **verde** para el segundo porque la búsqueda es el contenido que mueve el producto y el verde ya significa "encaje" en esta interfaz.
+13. **Persona contra empresa, y búsqueda contra el resto** (2026-11-18): la forma del avatar distingue a una persona (círculo) de una empresa (cuadrado redondeado). Se eligió la **forma** porque el color ya está comprometido con el sector.
+14. **Las dos señales verdes de una tarjeta** (2026-11-18): la franja de la izquierda dice **quién publica** (una empresa) y el fondo dice **cuánto encajas** (una búsqueda con encaje ≥ 50 %, y solo para un profesional con sesión). Antes el verde hacía las dos cosas a la vez en la tarjeta de búsqueda, así que no se sabía qué estaba diciendo. Por debajo del umbral la tarjeta es normal y **nunca** roja ni ámbar: el color marca la presencia de encaje, no su falta.

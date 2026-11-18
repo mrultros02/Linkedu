@@ -9,6 +9,7 @@ import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IconoBusqueda, IconoCurso, IconoLogro } from "@/components/ui/Iconos";
 import { IndicadorEncaje } from "@/components/ui/IndicadorEncaje";
 import { nombreModalidad } from "@/lib/modalidades";
+import { encajeDestacado } from "@/lib/encaje";
 import { textoEstadoPostulacion } from "@/lib/estado-postulacion";
 import { fechaRelativa } from "@/lib/fecha-relativa";
 import type { PublicacionFeed } from "@/server/queries/feed";
@@ -63,14 +64,28 @@ export function TarjetaPublicacion({
   publicacion: PublicacionFeed;
   visitante: Visitante;
 }) {
-  // Una búsqueda abierta se reconoce desde lejos, sin leerla: verde de marca
-  // muy suave y franja de acento a la izquierda (docs/guia-visual.md). Es la
-  // publicación que mueve el producto —de ahí salen las postulaciones—, y en
-  // un feed mezclado se perdía entre las demás.
+  // Dos señales distintas, que no significan lo mismo (docs/guia-visual.md):
+  //
+  //  - la FRANJA verde a la izquierda dice "esto lo publica una empresa", y la
+  //    lleva cualquier publicación suya, sea del tipo que sea;
+  //  - el FONDO verde dice "esta búsqueda encaja contigo", y solo aparece si
+  //    quien mira es un profesional con sesión y su encaje llega al umbral.
+  //
+  // Una empresa y un invitado nunca ven el fondo verde: para ellos ese verde
+  // no podría significar nada. Y por debajo del umbral la tarjeta es normal,
+  // nunca roja ni ámbar: el color marca presencia de encaje, jamás su falta.
   const esBusqueda = publicacion.tipo === "BUSQUEDA_PUBLICADA";
-  const ESTILO_TARJETA = esBusqueda
-    ? "border-slate-200 border-l-4 border-l-brand-600 bg-brand-50"
-    : "border-slate-200 bg-white";
+  const laPublicaUnaEmpresa = publicacion.autor.tipoCuenta === "EMPRESA";
+  const miraUnProfesional =
+    visitante.tipo === "usuario" && visitante.usuario.tipoCuenta === "PROFESIONAL";
+  const fondoDeEncaje =
+    esBusqueda && miraUnProfesional && encajeDestacado(publicacion.busqueda?.encaje);
+
+  const ESTILO_TARJETA = [
+    "border-slate-200",
+    laPublicaUnaEmpresa ? "border-l-4 border-l-brand-600" : "",
+    fondoDeEncaje ? "bg-brand-50" : "bg-white",
+  ].join(" ");
   return (
     <article className={`space-y-3 rounded-2xl border p-4 shadow-card sm:p-5 ${ESTILO_TARJETA}`}>
       <header className="flex items-start gap-3">
@@ -155,7 +170,9 @@ export function TarjetaPublicacion({
               {publicacion.busqueda.habilidades.map((h) => (
                 <li
                   key={h.id}
-                  className="rounded-full border border-brand-600/20 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
+                  className={`rounded-full border bg-white px-2.5 py-1 text-xs font-mono text-slate-700 ${
+                    fondoDeEncaje ? "border-brand-600/20" : "border-slate-200"
+                  }`}
                 >
                   {h.nombre}
                 </li>
@@ -167,7 +184,7 @@ export function TarjetaPublicacion({
             <IndicadorEncaje
               encaje={publicacion.busqueda.encaje}
               variante="expandido"
-              sobreFondoDeMarca
+              sobreFondoDeMarca={fondoDeEncaje}
             />
           ) : null}
 

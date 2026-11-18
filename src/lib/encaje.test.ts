@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { calcularEncaje, compararPorEncaje, resumenEncaje } from "@/lib/encaje";
+import {
+  calcularEncaje,
+  compararPorEncaje,
+  encajeDestacado,
+  ENCAJE_DESTACADO,
+  resumenEncaje,
+} from "@/lib/encaje";
 
 const h = (id: string, nombre: string) => ({ id, nombre });
 
@@ -100,5 +106,36 @@ describe("compararPorEncaje", () => {
     lista.sort(compararPorEncaje);
 
     expect(lista.map((x) => x.nombre)).toEqual(["Mateo", "Nuñez", "Núñez"]);
+  });
+});
+
+describe("encajeDestacado", () => {
+  /** Un encaje de exactamente `porcentaje`, montado con habilidades de mentira. */
+  function de(porcentaje: number) {
+    const exigidas = Array.from({ length: 100 }, (_, i) => h(String(i), `hab-${i}`));
+    return calcularEncaje(exigidas, exigidas.slice(0, porcentaje));
+  }
+
+  it("el umbral es 50 %", () => {
+    expect(ENCAJE_DESTACADO).toBe(50);
+  });
+
+  it("49 % no destaca y 50 % sí: el umbral entra", () => {
+    expect(encajeDestacado(de(49))).toBe(false);
+    expect(encajeDestacado(de(50))).toBe(true);
+  });
+
+  it("0 % y 100 % se comportan como dicen los extremos", () => {
+    expect(encajeDestacado(de(0))).toBe(false);
+    expect(encajeDestacado(de(100))).toBe(true);
+  });
+
+  it("sin habilidades exigidas no destaca: no hay porcentaje que comparar", () => {
+    expect(encajeDestacado(calcularEncaje([], [h("1", "AWS")]))).toBe(false);
+  });
+
+  it("sin encaje tampoco: en la duda no se destaca", () => {
+    expect(encajeDestacado(null)).toBe(false);
+    expect(encajeDestacado(undefined)).toBe(false);
   });
 });

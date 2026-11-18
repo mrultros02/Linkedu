@@ -9,6 +9,7 @@ import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { BarraEncaje } from "@/components/ui/IndicadorEncaje";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { estiloSector } from "@/lib/sectores";
+import { porcentajeDestacado } from "@/lib/encaje";
 import { nombreModalidad } from "@/lib/modalidades";
 import type { Visitante } from "@/server/auth/session";
 import { seguirEmpresa } from "@/server/actions/relaciones";
@@ -142,7 +143,9 @@ export function EmpresaPantalla({
               <li key={busqueda.id}>
                 <Link
                   href={`/busquedas/${busqueda.id}`}
-                  className="block rounded-xl border border-l-4 border-slate-200 border-l-brand-600 bg-brand-50 p-3 transition-shadow duration-200 hover:shadow-card-hover"
+                  className={`block rounded-xl border border-l-4 border-slate-200 border-l-brand-600 p-3 transition-shadow duration-200 hover:shadow-card-hover ${
+                    porcentajeDestacado(busqueda.encajePorcentaje) ? "bg-brand-50" : "bg-white"
+                  }`}
                 >
                   <p className="font-display font-semibold text-slate-900">{busqueda.titulo}</p>
                   {busqueda.modalidad ? (
@@ -156,7 +159,7 @@ export function EmpresaPantalla({
                       {busqueda.habilidades.map((h) => (
                         <li
                           key={h.id}
-                          className="rounded-full border border-brand-600/20 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
+                          className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
                         >
                           {h.nombre}
                         </li>

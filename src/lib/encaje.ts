@@ -31,6 +31,31 @@ export function calcularEncaje(
   };
 }
 
+/**
+ * A partir de aquí, una búsqueda se considera "encaja contigo" y la interfaz
+ * puede destacarla (docs/producto.md). Vive aquí, con el cálculo, y no en los
+ * componentes: si el umbral se repitiera en cada pantalla, una acabaría
+ * destacando lo que otra no.
+ */
+export const ENCAJE_DESTACADO = 50;
+
+/**
+ * ¿Este encaje llega al umbral para destacarse?
+ *
+ * Sin encaje (no hay sesión de profesional) o sin porcentaje (la búsqueda no
+ * exige ninguna habilidad) la respuesta es **no**: en la duda no se destaca,
+ * porque el verde solo puede significar "esto encaja contigo", nunca "esto no
+ * se ha podido calcular".
+ */
+export function encajeDestacado(encaje: Encaje | null | undefined): boolean {
+  return porcentajeDestacado(encaje?.porcentaje);
+}
+
+/** Lo mismo cuando solo se tiene el porcentaje suelto, sin el desglose. */
+export function porcentajeDestacado(porcentaje: number | null | undefined): boolean {
+  return porcentaje != null && porcentaje >= ENCAJE_DESTACADO;
+}
+
 /** Frase corta para la interfaz: "4 de 5 habilidades, te falta Terraform". */
 export function resumenEncaje(encaje: Encaje): string | null {
   if (encaje.porcentaje === null) return null;

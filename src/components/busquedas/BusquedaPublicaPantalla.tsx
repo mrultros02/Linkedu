@@ -7,6 +7,7 @@ import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IndicadorEncaje } from "@/components/ui/IndicadorEncaje";
 import { Tarjeta } from "@/components/ui/Tarjeta";
+import { encajeDestacado } from "@/lib/encaje";
 import { textoEstadoPostulacion } from "@/lib/estado-postulacion";
 import { fechaRelativa } from "@/lib/fecha-relativa";
 import { nombreModalidad } from "@/lib/modalidades";
@@ -71,9 +72,18 @@ export function BusquedaPublicaPantalla({
   busqueda: BusquedaPublica;
   visitante: Visitante;
 }) {
+  // El mismo criterio que la tarjeta del feed, y por el mismo motivo: si aquí
+  // el verde fuera siempre, una tarjeta blanca abriría una pantalla verde y el
+  // color dejaría de querer decir "esto encaja contigo".
+  const fondoDeEncaje = encajeDestacado(busqueda.encaje);
+
   return (
     <div className="space-y-6">
-      <Tarjeta className="space-y-4 border-l-4 border-l-brand-600 bg-brand-50">
+      <Tarjeta
+        className={`space-y-4 border-l-4 border-l-brand-600 ${
+          fondoDeEncaje ? "bg-brand-50" : "bg-white"
+        }`}
+      >
         <div className="flex items-start gap-3">
           <Avatar
             nombre={busqueda.empresa.nombre}
@@ -120,7 +130,9 @@ export function BusquedaPublicaPantalla({
               {busqueda.habilidades.map((habilidad) => (
                 <li
                   key={habilidad.id}
-                  className="rounded-full border border-brand-600/20 bg-white px-3 py-1 font-mono text-sm text-slate-700"
+                  className={`rounded-full border bg-white px-3 py-1 font-mono text-sm text-slate-700 ${
+                    fondoDeEncaje ? "border-brand-600/20" : "border-slate-200"
+                  }`}
                 >
                   {habilidad.nombre}
                 </li>
@@ -130,10 +142,14 @@ export function BusquedaPublicaPantalla({
         ) : null}
 
         {busqueda.encaje ? (
-          <IndicadorEncaje encaje={busqueda.encaje} variante="expandido" sobreFondoDeMarca />
+          <IndicadorEncaje
+            encaje={busqueda.encaje}
+            variante="expandido"
+            sobreFondoDeMarca={fondoDeEncaje}
+          />
         ) : null}
 
-        <div className="border-t border-brand-600/20 pt-3">
+        <div className={`border-t pt-3 ${fondoDeEncaje ? "border-brand-600/20" : "border-slate-100"}`}>
           <Postular busqueda={busqueda} visitante={visitante} />
         </div>
       </Tarjeta>

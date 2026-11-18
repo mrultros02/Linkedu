@@ -19,8 +19,8 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 | Comando | Para qué |
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
-| `npm test` | 108 pruebas unitarias |
-| `npm run test:e2e` | 72 pruebas de navegador |
+| `npm test` | 113 pruebas unitarias |
+| `npm run test:e2e` | 77 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -44,7 +44,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 - **Proyecto base**: Next 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, Prisma 7.10.1, PostgreSQL 18.6 en Docker. Versiones fijas a propósito; ver `docs/decisiones-tecnicas.md` antes de actualizar nada.
 - **Cuentas** con Better Auth: registro de profesional y de empresa, inicio de sesión, confirmación de correo (el enlace se imprime en la consola del servidor) y verificación de empresa por dominio.
 - **Modelo de datos completo** (29 tablas) y datos iniciales idempotentes.
-- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada; la búsqueda abierta va en verde con franja de acento.
+- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada. En el feed, la **franja verde** dice que lo publica una empresa y el **fondo verde** que esa búsqueda encaja contigo (umbral del 50 %, `ENCAJE_DESTACADO`); por debajo, tarjeta normal, nunca roja ni ámbar.
 - **Armazón**: sin sesión la primera pantalla es `/entrar`; modo invitado por cookie; buscador global con desplegable de sector que viaja en la URL (`?sector=`) y filtra feed y búsqueda a la vez.
 - **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
 - **Vista de perfil** de profesional y de empresa, enlazada desde el feed y las sugerencias.
