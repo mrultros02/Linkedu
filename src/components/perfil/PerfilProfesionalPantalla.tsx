@@ -58,7 +58,7 @@ function ListaCursos({ titulo, cursos }: { titulo: string; cursos: CursoProfesio
       <h2 className="font-display text-base font-semibold text-slate-900">{titulo}</h2>
       <ul className="space-y-2">
         {cursos.map((curso) => (
-          <li key={curso.id} className="rounded-xl bg-slate-50 p-3">
+          <li key={curso.id} className="rounded-xl bg-slate-100 p-3">
             <p className="font-medium text-slate-900">{curso.titulo}</p>
             <p className="text-sm text-slate-600">
               {curso.empresaNombre} · {nombreModalidad(curso.modalidad)}
@@ -94,7 +94,7 @@ export function PerfilProfesionalPantalla({
           <Avatar nombre={perfil.nombre} foto={perfil.foto} sector={perfil.sector.codigo} tamano="lg" />
 
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h1 className="font-display text-2xl font-bold text-slate-900">{perfil.nombre}</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">{perfil.nombre}</h1>
             <p className="text-slate-600">{perfil.titular}</p>
             <div className="flex flex-wrap items-center gap-2">
               <EtiquetaSector codigo={perfil.sector.codigo} nombre={perfil.sector.nombre} />

@@ -67,7 +67,7 @@ export function FiltrosBusqueda({
                 <li key={habilidad.codigo}>
                   <Link
                     href={urlSinHabilidad(filtros, habilidad.codigo)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-slate-500 bg-slate-50 px-3 py-1.5 font-mono text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-slate-500 bg-slate-100 px-3 py-1.5 font-mono text-sm font-semibold text-slate-900 hover:bg-slate-200"
                   >
                     {habilidad.nombre}
                     <span aria-hidden className="text-slate-600">

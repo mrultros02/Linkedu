@@ -95,7 +95,7 @@ export function TarjetaPostulacion({
       </div>
 
       {postulacion.mensaje ? (
-        <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+        <p className="whitespace-pre-wrap rounded-xl bg-slate-100 p-3 text-sm text-slate-700">
           {postulacion.mensaje}
         </p>
       ) : null}

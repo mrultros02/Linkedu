@@ -29,7 +29,9 @@ export function Campo({ etiqueta, error, ayuda, id, className = "", ...props }: 
         aria-invalid={error ? true : undefined}
         aria-describedby={descrito}
         // text-base evita que el móvil haga zoom al enfocar el campo.
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 ${
+        // shadow-inner: un campo no es una tarjeta ni el fondo de la página,
+        // es una ranura donde se escribe (guía visual, nivel 1h).
+        className={`w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 shadow-inner placeholder:text-slate-400 ${
           error ? "border-error-700" : "border-slate-300"
         } ${className}`}
         {...props}

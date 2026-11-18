@@ -18,7 +18,7 @@ export function Compositor({ visitante }: { visitante: Visitante }) {
             rows={2}
             aria-hidden
             placeholder="Comparte una novedad con tu red de formación..."
-            className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 p-3 text-base text-slate-400"
+            className="w-full resize-none rounded-lg border border-slate-200 bg-slate-100 p-3 text-base text-slate-400"
           />
           <div className="flex justify-end">
             <AccionConCuenta visitante={visitante} motivo="publicar" etiquetaInvitado="Crear cuenta para publicar">

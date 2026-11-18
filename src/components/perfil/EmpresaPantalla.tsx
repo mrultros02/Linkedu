@@ -68,7 +68,7 @@ export function EmpresaPantalla({
           <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={sectorPrincipal} tamano="lg" />
 
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-900">
+            <h1 className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-slate-900">
               {empresa.nombre}
               {empresa.verificada ? <DistintivoVerificado /> : null}
             </h1>
@@ -155,7 +155,7 @@ export function EmpresaPantalla({
           <h2 className="font-display text-base font-semibold text-slate-900">Catálogo de cursos</h2>
           <ul className="space-y-2">
             {empresa.cursos.map((curso) => (
-              <li key={curso.id} className="rounded-xl bg-slate-50 p-3">
+              <li key={curso.id} className="rounded-xl bg-slate-100 p-3">
                 <p className="font-medium text-slate-900">{curso.titulo}</p>
                 <p className="text-sm text-slate-600">{nombreModalidad(curso.modalidad)}</p>
                 {curso.descripcion ? <p className="mt-1 text-sm text-slate-600">{curso.descripcion}</p> : null}

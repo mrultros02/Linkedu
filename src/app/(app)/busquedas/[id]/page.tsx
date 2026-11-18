@@ -49,13 +49,13 @@ export default async function PostulacionesDeBusqueda({
         ← Mis búsquedas
       </Link>
 
-      <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">{busqueda.titulo}</h1>
+      <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900">{busqueda.titulo}</h1>
 
       <div className="mt-4">
         <CabeceraBusqueda busqueda={busqueda} />
       </div>
 
-      <h2 className="mt-6 font-display text-xl font-semibold text-slate-900">
+      <h2 className="mt-6 font-display text-xl font-bold text-slate-900">
         {busqueda.totalPostulaciones === 1
           ? "1 postulación"
           : `${busqueda.totalPostulaciones} postulaciones`}

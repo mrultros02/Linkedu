@@ -26,7 +26,7 @@ export default async function Visitas() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Quién ha visto tu perfil</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Quién ha visto tu perfil</h1>
 
       {resultado.tipo === "sin-premium" ? (
         <Tarjeta className="mt-4 space-y-3 border-brand-600/20 bg-brand-50">

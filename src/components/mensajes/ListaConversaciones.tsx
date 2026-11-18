@@ -26,7 +26,7 @@ export function ListaConversaciones({ conversaciones }: { conversaciones: Resume
         <li key={conversacion.id}>
           <Link
             href={`/mensajes/${conversacion.id}`}
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:bg-slate-50"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition-shadow duration-200 hover:shadow-card-hover hover:bg-slate-50"
           >
             <Avatar
               nombre={conversacion.interlocutor.nombre}

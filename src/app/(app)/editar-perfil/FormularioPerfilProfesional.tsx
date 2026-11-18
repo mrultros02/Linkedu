@@ -72,7 +72,7 @@ export function FormularioPerfilProfesional({ edicion }: { edicion: EdicionProfe
   const montaje = useMontajeTrasAccion(estado);
 
   return (
-    <form key={montaje} action={accion} className="space-y-4" noValidate>
+    <form key={montaje} action={accion} className="space-y-6" noValidate>
       <Tarjeta className="space-y-5">
         <h2 className="font-display text-lg font-semibold text-slate-900">Tu perfil</h2>
 

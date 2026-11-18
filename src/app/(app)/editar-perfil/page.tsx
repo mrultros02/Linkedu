@@ -33,7 +33,7 @@ export default async function EditarPerfil() {
         </Link>
       ) : null}
 
-      <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">Editar perfil</h1>
+      <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900">Editar perfil</h1>
 
       <div className="mt-4">
         {edicion === null ? (

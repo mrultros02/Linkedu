@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 // Botones de la guía visual. `font-display` en los destacados.
+// Solo el primario lleva sombra propia: si la llevaran todos, dejaría de
+// servir para distinguir cuál es la acción principal de la pantalla.
 const VARIANTES = {
-  primario: "bg-brand-700 text-white hover:bg-brand-800",
+  primario: "bg-brand-700 text-white shadow-card hover:bg-brand-800 hover:shadow-card-hover",
   secundario: "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50",
   destructivo: "bg-white text-error-700 border border-error-700/20 hover:bg-error-50",
 } as const;

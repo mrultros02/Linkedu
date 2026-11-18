@@ -40,6 +40,12 @@
 
   --color-info-50: #eef2ff;
   --color-info-600: #4f46e5;
+
+  /* Sombras: profundidad (guía visual, sección 2). Tinte slate-900, no negro
+     puro. No crear una cuarta: shadow-elevated es el único nivel flotante. */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 2px 6px -1px rgb(15 23 42 / 0.09);
+  --shadow-card-hover: 0 2px 4px -1px rgb(15 23 42 / 0.06), 0 10px 20px -6px rgb(15 23 42 / 0.14);
+  --shadow-elevated: 0 4px 8px -2px rgb(15 23 42 / 0.10), 0 16px 32px -12px rgb(15 23 42 / 0.20);
 }
 
 /* Modo oscuro: NO en esta versión (decisión 4 de la guía visual).

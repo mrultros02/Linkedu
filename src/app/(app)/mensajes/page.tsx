@@ -23,7 +23,7 @@ export default async function Mensajes({
   if (visitante.tipo !== "usuario") {
     return (
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Mensajes</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mensajes</h1>
         <Tarjeta className="mt-4 space-y-3">
           <p className="text-slate-600">
             Los mensajes son para quien tiene cuenta: así nadie recibe mensajes de perfiles
@@ -46,7 +46,7 @@ export default async function Mensajes({
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Mensajes</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mensajes</h1>
       <p className="mt-1 text-slate-600">
         {conversaciones.length === 1
           ? "1 conversación"

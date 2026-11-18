@@ -42,7 +42,7 @@ export default async function Buscar({
   return (
     <main className="mx-auto flex max-w-6xl flex-col px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6">
       <div className="order-1 lg:col-span-2">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Buscar formadores</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Buscar formadores</h1>
         <p className="mt-1 text-slate-600">
           En <strong className="font-semibold text-slate-900">{ambito}</strong>
           {filtros.texto ? (

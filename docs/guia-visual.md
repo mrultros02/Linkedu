@@ -68,6 +68,35 @@ Granate (no rojo puro) en Ciberseguridad a propósito: para no confundirse visua
 | Error | `error-700` | `#B91C1C` | `error-50` | `#FEF2F2` | **6.47:1** ✓ |
 | Información | `info-600` | `#4F46E5` | `info-50` | `#EEF2FF` | **6.28:1** ✓ |
 
+### Sombras y niveles de superficie — la profundidad que faltaba (añadido 2026-11-18)
+
+Diagnóstico del problema: con fondo `slate-50` (`#F8FAFC`) y tarjeta `white` + `border-slate-200` + `shadow-sm` (`0 1px 2px 0 rgb(0 0 0 / 0.05)`), la diferencia de luminosidad entre fondo y tarjeta es mínima y la sombra por defecto de Tailwind es casi invisible, sobre todo proyectada con luz ambiente. Además, algún elemento "hundido" dentro de una tarjeta (la mini-tarjeta de curso en el feed) usaba `bg-slate-50`: el mismo tono que el fondo de la página, así que no se distinguía de nada.
+
+La solución no es oscurecer el fondo ni engrosar el borde: es tener una **escala de sombra propia, con más presencia que la de Tailwind por defecto pero sin llegar nunca a `shadow-2xl`**, y un sistema explícito de **niveles de superficie** para que cada elemento sepa si está "encima" o "dentro" de la tarjeta.
+
+**Escala de sombra** (tinte `slate-900`/`#0F172A`, no negro puro — coherente con el resto de la paleta, y se ve menos "sucia" en pantalla y proyector que una sombra con `rgb(0 0 0)`):
+
+| Token | `box-shadow` | Sustituye a | Cuándo se usa |
+|---|---|---|---|
+| `shadow-card` | `0 1px 2px 0 rgb(15 23 42 / 0.04), 0 2px 6px -1px rgb(15 23 42 / 0.09)` | `shadow-sm` | Reposo de **toda** `Tarjeta`: publicación, perfil, panel de filtros, cada bloque de sugerencias. El nivel por defecto, el que hoy falta. |
+| `shadow-card-hover` | `0 2px 4px -1px rgb(15 23 42 / 0.06), 0 10px 20px -6px rgb(15 23 42 / 0.14)` | (no existía: hoy el hover no cambia la sombra) | Hover/`focus-visible` de una tarjeta que **es** un enlace completo (resultado de búsqueda, tarjeta de perfil en una lista). Confirma que se puede pulsar, sin depender solo del cursor. |
+| `shadow-elevated` | `0 4px 8px -2px rgb(15 23 42 / 0.10), 0 16px 32px -12px rgb(15 23 42 / 0.20)` | `shadow-md` / `shadow-xl` | Todo lo que flota **sobre** el contenido: menú del avatar, diálogo de confirmación, aviso flotante. Un único nivel de "flotante" en vez de dos sueltos (`md`/`xl`), para no tener que decidir pantalla a pantalla. |
+
+No son reemplazos sutiles: `shadow-card` tiene casi el doble de opacidad que `shadow-sm` en su capa exterior, a propósito, para que se note en un proyector con luz de sala.
+
+**Única excepción**: el selector de tipo de cuenta del registro (pestañas "Soy profesional / Soy una empresa") mantiene `shadow-sm` en la pestaña activa. No es una tarjeta sino un indicador de 32px dentro de un grupo `bg-slate-100`, y con `shadow-card` se vería desproporcionado. No cambiarlo "por coherencia".
+
+**Niveles de superficie** (qué fondo/borde/sombra le corresponde a cada cosa, para no mezclar "fondo de página" con "hundido dentro de una tarjeta"):
+
+| Nivel | Fondo | Borde | Sombra | Dónde |
+|---|---|---|---|---|
+| 0 — Fondo de página | `bg-slate-50` `#F8FAFC` | — | — | `<body>`, detrás de todas las columnas |
+| 1 — Tarjeta | `bg-white` `#FFFFFF` | `border-slate-200` | `shadow-card` | Toda `Tarjeta` (ver sección 6) |
+| 1h — Hundida (dentro de una tarjeta) | `bg-slate-100` `#F1F5F9` | — | — (o `shadow-inner` si es un campo, ver `Campo` en sección 6) | Mini-tarjeta de curso en el feed, bloque de ayuda dentro de un formulario, campo de formulario |
+| 2 — Flotante | `bg-white` `#FFFFFF` | `border-slate-200` | `shadow-elevated` | Menú del avatar, diálogo de confirmación, aviso flotante |
+
+Dos reglas de esta tabla, no negociables al aplicarla: **nunca usar `bg-slate-50` dentro de una tarjeta** (es el color del fondo de página: cero contraste de profundidad) — para "hundido" siempre `slate-100`. Y **nunca una tarjeta sin su sombra de nivel**: el borde solo no basta para separarla del fondo cuando ambos son casi blancos.
+
 ### Modo oscuro — no se implementa en esta versión
 
 Decisión 4 (ver sección 9): no se construye modo oscuro ahora. Se deja documentado, verificado y listo para activar sin rehacer componentes. Contraste calculado sobre fondo `slate-900` (`#0F172A`):
@@ -128,6 +157,13 @@ Tailwind 4.3.5 no usa `tailwind.config.ts`. Los tokens se declaran en CSS con `@
 
   --color-info-50: #EEF2FF;
   --color-info-600: #4F46E5;
+
+  /* Sombras — profundidad (añadido 2026-11-18, ver sección 2).
+     Tinte slate-900, no negro puro. No crear una cuarta: shadow-elevated
+     es el único nivel para todo lo "flotante". */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 2px 6px -1px rgb(15 23 42 / 0.09);
+  --shadow-card-hover: 0 2px 4px -1px rgb(15 23 42 / 0.06), 0 10px 20px -6px rgb(15 23 42 / 0.14);
+  --shadow-elevated: 0 4px 8px -2px rgb(15 23 42 / 0.10), 0 16px 32px -12px rgb(15 23 42 / 0.20);
 }
 
 /*
@@ -142,7 +178,7 @@ Tailwind 4.3.5 no usa `tailwind.config.ts`. Los tokens se declaran en CSS con `@
 */
 ```
 
-La escala `slate` (neutros) y el resto de utilidades estándar de Tailwind (espaciado, radios base, etc.) se usan tal cual vienen por defecto; no hace falta redeclararlas.
+La escala `slate` (neutros) y el resto de utilidades estándar de Tailwind (espaciado, radios base, etc.) se usan tal cual vienen por defecto; no hace falta redeclararlas. Los tres `--shadow-*` nuevos generan las utilidades `shadow-card`, `shadow-card-hover` y `shadow-elevated` igual que cualquier color genera `bg-x`/`text-x`/`border-x`: no hace falta ningún cambio más allá de este bloque para poder usarlas en los componentes (sección 6). `shadow-inner` no es nueva: ya viene con Tailwind por defecto y se reutiliza para los campos de formulario (sección 6, `Campo`), así que tampoco hace falta declararla aquí.
 
 ---
 
@@ -205,28 +241,78 @@ Escala tipográfica (clases estándar de Tailwind, sin redefinir):
 | `text-2xl` | 24/32 | título de página/perfil |
 | `text-3xl` | 30/36 | titulares (login, landing) |
 
+### Jerarquía de títulos — tabla cerrada (añadido 2026-11-18)
+
+La guía no tenía hasta ahora una tabla única: cada pantalla decidía por su cuenta y el resultado eran varios "h2" distintos sin relación entre sí. Esta tabla es cerrada: cualquier título nuevo tiene que encajar en una de estas filas, no inventar una clase intermedia.
+
+Cambio respecto a lo que había: el **H2 de sección pasa de `font-semibold` a `font-bold`**. Antes H1 y H2 pesaban distinto solo por el tamaño (24px vs 20px) y el mismo `font-semibold` se repetía desde el H2 de sección hasta el título de tarjeta lateral, así que toda la mitad inferior de la jerarquía "pesaba" igual y solo el tamaño distinguía. Con este cambio hay dos escalones de peso, no uno: **bold** (H1, H2 — los dos títulos que marcan "estás en esta pantalla / este bloque") y **semibold** (H3 y título de tarjeta lateral — títulos dentro de una tarjeta ya identificada). El tamaño sigue bajando en cada fila, como ya pasaba.
+
+| Nivel | Clases exactas | Cuándo se usa |
+|---|---|---|
+| H1 de página | `font-display text-2xl font-bold tracking-tight text-slate-900` (añadir `sm:text-3xl` solo en `/entrar` y `/registro`, que no compiten con una barra superior) | Un único `<h1>` por página: nombre de la persona/empresa en `/perfil/[id]` y `/empresa/[id]`, título de pantalla en `/buscar`, `/mensajes`, `/busquedas`, `/busquedas/[id]`, `/mis-postulaciones`, `/visitas`, `/editar-perfil` |
+| H2 de sección | `font-display text-xl font-bold text-slate-900` | Encabezado de un bloque grande dentro de la pantalla: "Resultados" en `/buscar`, "Habilidades" en `/editar-perfil`, cabecera de una columna |
+| H3 / título de tarjeta propia | `font-display text-lg font-semibold text-slate-900` | Título dentro de una tarjeta que es su propio bloque de información: ficha de una búsqueda, cabecera del hilo de un mensaje, "Encajas al 80 %" del indicador de encaje expandido |
+| Título de tarjeta lateral / mini-bloque | `font-display text-base font-semibold text-slate-900` | Cabecera de tarjetas pequeñas: mi perfil en la columna derecha, cada uno de los tres bloques de "Sugerencias" |
+| Subtítulo / metadato bajo un título | `font-sans text-sm font-medium text-slate-600` | Titular bajo el nombre del perfil, texto secundario que acompaña inmediatamente a cualquiera de los títulos anteriores |
+
+`tracking-tight` solo en H1: es el único título grande del `font-display` (Manrope) donde el tracking por defecto se nota suelto; en los demás niveles, a 20px o menos, no aporta nada y se deja el tracking por defecto.
+
 ---
 
 ## 5. Espaciado, bordes, sombras, radios, foco
 
-- Espaciado base: escala por defecto de Tailwind (4px). Padding de tarjeta: `p-4` en móvil, `p-6` en escritorio. Separación entre tarjetas del feed: `space-y-4`.
-- Contenedor de página: `max-w-6xl mx-auto px-4 sm:px-6`.
-- Radios:
+- Espaciado base: escala por defecto de Tailwind (4px).
+- Sombras: ver la escala de la sección 2 (`shadow-card` / `shadow-card-hover` / `shadow-elevated`). No usar `shadow-2xl`: se ve plano y anticuado proyectado. Esta sección ya no repite los valores, para que no haya dos sitios que decir lo mismo.
+- Radios (sin cambios):
   - Botones/inputs: `rounded-lg` (8px)
   - Tarjetas: `rounded-2xl` (16px, deliberadamente más suave que un panel de administración)
   - Avatares/insignias/pills: `rounded-full`
-- Bordes: `border border-slate-200` como recurso principal de separación visual, en vez de sombra pesada.
-- Sombras: minimalistas.
-  - Reposo: `shadow-sm`
-  - Elevado (menú, modal, dropdown): `shadow-md` / `shadow-xl`
-  - No usar `shadow-2xl`: se ve plano y anticuado proyectado.
+- Bordes (sin cambios): `border border-slate-200` como recurso de separación, ahora en conjunto con la sombra de la sección 2, no en su lugar.
 - Foco de teclado (no negociable, en todo elemento interactivo): `focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2`. Nunca `outline-none` sin este sustituto. Implementado también de forma centralizada en `globals.css` (`:focus-visible` dentro de `@layer base`), para que todo elemento lo tenga aunque el componente no repita las clases de Tailwind; no hace falta quitarlo si ya está puesto a mano en algún sitio.
+
+### Espaciado — regla cerrada de dos niveles (añadido 2026-11-18)
+
+Hoy casi toda la aplicación usa `space-y-4` para todo: dentro de la tarjeta, entre tarjetas de la misma lista y entre bloques que no tienen nada que ver entre sí (el compositor y el feed, "mi perfil" y "sugerencias"). Al no haber ningún salto de espaciado, tampoco hay jerarquía visual entre "esto es lo mismo" y "esto es otra cosa". La regla pasa a tener dos niveles, nunca un tercero intermedio:
+
+| Relación | Clase | Dónde |
+|---|---|---|
+| **Dentro de una tarjeta**, entre sus propios bloques internos | `space-y-3` (tarjetas de 2-3 bloques: publicación, ficha de búsqueda) o `space-y-4` (tarjetas con más contenido: perfil completo, formulario de edición) | Contenido interno de cualquier `Tarjeta` |
+| **Entre elementos de la misma lista** (misma naturaleza, se agrupan) | `space-y-4` (16px) | Tarjetas del feed entre sí, conversaciones de la lista de mensajes, resultados de `/buscar`, los tres bloques de "Sugerencias" entre ellos |
+| **Entre bloques de distinta naturaleza**, aunque estén en la misma columna | `space-y-6` (24px) | Compositor → feed; mi tarjeta de perfil → contenedor de "Sugerencias"; título de página (H1/H2) → primer bloque de contenido |
+| **Entre columnas** (ya era así, no cambia) | `lg:gap-6` | Grid de dos columnas de la portada y de `/buscar` |
+| **Márgenes de página** (ya era así, no cambia) | `max-w-6xl mx-auto px-4 sm:px-6`, `py-6` arriba/abajo del `<main>` | Contenedor de cada pantalla |
+
+En código esto implica envolver, por ejemplo, el `<div className="min-w-0 space-y-4">` de la columna izquierda de la portada en dos niveles: un contenedor exterior `space-y-6` con el compositor como primer hijo y el feed (su propio `space-y-4`) como segundo; igual en el `<aside>`, con mi tarjeta de perfil y el contenedor de sugerencias como los dos bloques de `space-y-6`, y dentro de "sugerencias" los tres bloques en `space-y-4` entre ellos.
 
 ---
 
 ## 6. Componentes clave
 
 **Regla de diseño central**: el color se reserva para el **sector**. El tipo de publicación y el nivel de habilidad se distinguen por **icono + etiqueta de texto + estructura**, no por un color propio, para no diluir el único código de color que importa de verdad en el producto.
+
+### Profundidad y jerarquía — resumen de los tres componentes base (añadido 2026-11-18)
+
+Para que quien implemente esto no tenga que ir a buscarlo pantalla a pantalla: estos son los únicos tres cambios en `src/components/ui/`, ya con la clase final.
+
+| Componente | Antes | Después |
+|---|---|---|
+| `Tarjeta` | `rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6` | `rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6` — único cambio: la sombra. Si la tarjeta entera es un enlace (resultado de búsqueda, tarjeta de perfil en una lista), añadir `transition-shadow duration-200 hover:shadow-card-hover focus-within:shadow-card-hover` |
+| `Boton` (variante primario) | `bg-brand-700 text-white hover:bg-brand-800 ...` | añade `shadow-card hover:shadow-card-hover` (secundario y destructivo se quedan sin sombra, a propósito) |
+| `Campo` (input) | `rounded-lg border border-slate-300 bg-white px-3 py-2 text-base ...` | añade `shadow-inner` (ya existe en Tailwind, no es un token nuevo) |
+
+Y, fuera de estos tres componentes pero como consecuencia directa de la tabla de niveles de superficie (sección 2): todo `bg-slate-50` que hoy esté **dentro** de una tarjeta (hoy solo la mini-tarjeta de "Novedad de curso", ver más abajo) pasa a `bg-slate-100`.
+
+### Qué NO cambia
+
+Para no tocar de más al aplicar esto:
+
+- **Ningún color** de marca, sector ni estado. `brand-700` sigue siendo `#047857` y los cuatro colores de sector siguen siendo los únicos que identifican el sector.
+- **Ningún radio**: `rounded-2xl` en tarjetas, `rounded-lg` en botones/inputs, `rounded-full` en avatares/pills, igual que hoy.
+- **El borde `border-slate-200`** de las tarjetas no se quita ni se engrosa: la sombra se añade *además* del borde, no en su lugar.
+- **Ningún tamaño de texto** de la escala tipográfica de la sección 4 cambia de valor (solo cambia el **peso** del H2 de sección, de `semibold` a `bold`, ver esa sección).
+- **El foco de teclado** (`focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2`), el contraste AA, el `text-base` de 16px en campos y los objetivos táctiles de 44px: ninguno se toca, todos seguían ya la guía.
+- **`shadow-2xl` sigue prohibida.** La escala nueva tiene techo en `shadow-elevated`, deliberadamente por debajo de lo que Tailwind llamaría "2xl".
+- **El padding de `Tarjeta`** (`p-4 sm:p-6`) no cambia de valor; lo que cambia es cómo se agrupan varias tarjetas entre sí (sección 5).
 
 ### Tarjeta de publicación (plantilla común + variación por tipo)
 
@@ -249,7 +335,7 @@ Escala tipográfica (clases estándar de Tailwind, sin redefinir):
 - Etiqueta de sector (en cabecera, siempre presente): `inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-sector-ciberseguridad-50 text-sector-ciberseguridad-700` (sustituir `ciberseguridad` por el sector correspondiente).
 - Etiqueta de tipo (solo si no es texto libre): `text-xs font-semibold uppercase tracking-wide text-slate-500` + icono 16px `text-slate-500`.
   - **Texto libre**: sin etiqueta de tipo (caso más común, se queda "neutro").
-  - **Novedad de curso**: mini-tarjeta interior con nombre del curso + modalidad (`bg-slate-50 rounded-xl p-3`).
+  - **Novedad de curso**: mini-tarjeta interior con nombre del curso + modalidad (`bg-slate-100 rounded-xl p-3` — nivel "hundido" de la sección 2; antes era `bg-slate-50`, el mismo tono que el fondo de la página, así que no se distinguía de nada).
   - **Búsqueda de empresa**: indicador de encaje (ver más abajo) + botón "Postularme".
   - **Logro/certificación**: chip tipo diploma con `border-l-4 border-brand-600` (único uso del color de marca fuera de botones/verificación, para marcar "logro destacado").
 
@@ -278,15 +364,15 @@ Icono de escudo con check, `fill-brand-600`, 16px, junto al nombre de la empresa
 
 ### Botones
 
-- Primario: `bg-brand-700 text-white hover:bg-brand-800 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 rounded-lg px-4 py-2 text-sm font-semibold`
-- Secundario: `bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 rounded-lg px-4 py-2 text-sm font-semibold`
+- Primario: `bg-brand-700 text-white shadow-card hover:bg-brand-800 hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 rounded-lg px-4 py-2 text-sm font-semibold` — es la única acción de la pantalla con sombra propia (añadido 2026-11-18): ayuda a que la vista vaya primero a él, coherente con "lo importante se ve primero".
+- Secundario: `bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 rounded-lg px-4 py-2 text-sm font-semibold` (sin sombra, a propósito: si todos los botones tuvieran sombra, deja de servir para distinguir cuál es el principal)
 - Enlace: `text-brand-700 font-medium hover:underline`
 - Destructivo: `bg-white text-error-700 border border-error-50 hover:bg-error-50 rounded-lg px-4 py-2 text-sm font-semibold`
 - Deshabilitado: `bg-slate-100 text-slate-400 cursor-not-allowed`
 
 ### Formularios
 
-- Input: `rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30`
+- Input: `rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30` — `shadow-inner` es de Tailwind por defecto (no hace falta declararla), y da al campo un aspecto ligeramente "hundido" que combina con el nivel 1h de la sección 2: un campo no es una tarjeta ni el fondo de la página, es una ranura donde se escribe.
 - Label: `text-sm font-medium text-slate-700 mb-1`
 - Error: `text-sm text-error-700 mt-1` + input con `border-error-700`
 - Texto de ayuda: `text-xs text-slate-500`
@@ -439,6 +525,7 @@ Misma estructura de columnas que con sesión, según el ancho disponible, con do
 6. **Distinción del tipo de publicación**: icono + etiqueta de texto, sin color propio, para no competir con el color de sector (el diferenciador principal del producto).
 7. **Fondo del avatar de iniciales**: teñido con el color del sector de la persona, para reforzar la identidad de sector incluso sin foto.
 8. **Navegación móvil**: barra inferior de 5 iconos, estilo app social, en vez de un menú superior tipo LinkedIn, para marcar más diferencia y ser más usable con el pulgar.
-11. **Portada a dos columnas** (antes tres): el feed se queda con todo el ancho útil a la izquierda, y mi perfil y las sugerencias se apilan en una sola columna derecha de 300px. Da más sitio a lo que se lee, deja un único punto de corte y quita el riesgo de proyector del corte de 1280px.
 9. **Filtro de sector**: pasa de las pastillas (columna izquierda en escritorio, fila deslizable en móvil) a un buscador global con desplegable de sector (Todos + 4) en la barra superior, que filtra feed y búsqueda a la vez (`docs/producto.md`). Las pastillas de color quedan solo para *elegir* sector en formularios (registro, edición), nunca como filtro, para no tener dos mecanismos de sector en la misma pantalla.
 10. **Invitado**: ninguna acción que pida cuenta se desactiva (gris, candado); todas se sustituyen por un enlace a crear cuenta en el mismo lugar de la pantalla, con un texto que dice qué se gana. Transmite invitación, no restricción.
+11. **Portada a dos columnas** (antes tres): el feed se queda con todo el ancho útil a la izquierda, y mi perfil y las sugerencias se apilan en una sola columna derecha de 300px. Da más sitio a lo que se lee, deja un único punto de corte y quita el riesgo de proyector del corte de 1280px.
+12. **Profundidad y jerarquía** (2026-11-18): la interfaz se veía plana porque fondo de página y tarjeta eran casi del mismo tono y la sombra por defecto de Tailwind (`shadow-sm`) es casi imperceptible sobre ese fondo; además, el espaciado era uniforme (`space-y-4` para todo) y el peso de los títulos no bajaba entre H1 y H2. Se añade una escala de sombra propia con tinte `slate-900` (`shadow-card`/`shadow-card-hover`/`shadow-elevated`, sección 2), un sistema explícito de niveles de superficie (fondo/tarjeta/hundido/flotante), una regla de espaciado de dos niveles (sección 5) y el H2 de sección pasa a `font-bold` (sección 4). Deliberadamente no se toca ningún color, radio ni tamaño de texto: es un ajuste de profundidad, no una nueva dirección visual.

@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 function SoloEmpresas() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Mis búsquedas</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis búsquedas</h1>
       <Tarjeta className="mt-4 space-y-3">
         <p className="text-slate-600">
           Las búsquedas las publican las empresas de formación. Si eres formador o creador de
@@ -45,7 +45,7 @@ export default async function MisBusquedas() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Mis búsquedas</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis búsquedas</h1>
       <p className="mt-1 text-slate-600">
         Quién se ha postulado a cada una, ordenado por encaje.
       </p>
@@ -63,7 +63,7 @@ export default async function MisBusquedas() {
             <li key={busqueda.id}>
               <Link
                 href={`/busquedas/${busqueda.id}`}
-                className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:bg-slate-50 sm:p-6"
+                className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition-shadow duration-200 hover:shadow-card-hover hover:bg-slate-50 sm:p-6"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="font-display text-lg font-semibold text-slate-900">

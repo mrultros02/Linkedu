@@ -27,9 +27,9 @@ export function ResultadosBusqueda({
       : "Ordenados por nombre. Exige alguna habilidad para ordenarlos por encaje.";
 
   return (
-    <section className="space-y-4" aria-labelledby="titulo-resultados">
+    <section className="space-y-6" aria-labelledby="titulo-resultados">
       <div className="space-y-1">
-        <h2 id="titulo-resultados" className="font-display text-xl font-semibold text-slate-900">
+        <h2 id="titulo-resultados" className="font-display text-xl font-bold text-slate-900">
           {resultado.total === 1 ? "1 formador" : `${resultado.total} formadores`}
         </h2>
         <p className="text-sm text-slate-600">{criterio}</p>

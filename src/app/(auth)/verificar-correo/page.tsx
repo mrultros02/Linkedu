@@ -10,7 +10,7 @@ export default async function PaginaVerificarCorreo() {
 
   return (
     <Tarjeta className="space-y-4 text-center">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Confirma tu correo</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Confirma tu correo</h1>
 
       <p className="text-sm text-slate-600">
         Te hemos enviado un enlace de confirmación{usuario ? ` a ${usuario.email}` : ""}. Tienes

@@ -17,7 +17,7 @@ export function Hilo({ conversacion }: { conversacion: Conversacion }) {
   const { interlocutor, mensajes } = conversacion;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Tarjeta className="flex items-center gap-3">
         <Avatar nombre={interlocutor.nombre} foto={interlocutor.foto} sector={interlocutor.sectorCodigo} />
         <div className="min-w-0 flex-1">

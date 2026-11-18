@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 function SoloProfesionales() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Mis postulaciones</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis postulaciones</h1>
       <Tarjeta className="mt-4 space-y-3">
         <p className="text-slate-600">
           A las búsquedas se postulan los formadores y creadores de contenido. Si tienes una cuenta
@@ -48,7 +48,7 @@ export default async function MisPostulaciones() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
-      <h1 className="font-display text-2xl font-bold text-slate-900">Mis postulaciones</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis postulaciones</h1>
       <p className="mt-1 text-slate-600">
         En qué estado está cada una. El porcentaje es tu encaje de ahora, con las habilidades que
         tienes hoy en tu perfil.

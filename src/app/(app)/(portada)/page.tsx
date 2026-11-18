@@ -41,12 +41,17 @@ export default async function Portada({
     <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-6 lg:pb-6">
       <h1 className="sr-only">Portada de FormaLink</h1>
 
-      <div className="min-w-0 space-y-4">
+      {/* Dos niveles de espaciado (guía visual, sección 5): `space-y-6` entre
+          bloques de distinta naturaleza —compositor y feed, mi perfil y las
+          sugerencias— y `space-y-4` dentro de cada uno, entre elementos de la
+          misma lista. Antes todo era `space-y-4` y nada separaba una cosa de
+          otra. */}
+      <div className="min-w-0 space-y-6">
         <Compositor visitante={visitante} />
         <Feed resultado={feed} visitante={visitante} sector={sector} />
       </div>
 
-      <aside className="hidden space-y-4 lg:sticky lg:top-20 lg:block">
+      <aside className="hidden space-y-6 lg:sticky lg:top-20 lg:block">
         <ColumnaPerfilPropio
           visitante={visitante}
           resumen={resumenPerfil}

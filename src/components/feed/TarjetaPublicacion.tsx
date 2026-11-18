@@ -64,7 +64,7 @@ export function TarjetaPublicacion({
   visitante: Visitante;
 }) {
   return (
-    <article className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <article className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
       <header className="flex items-start gap-3">
         {publicacion.autor.rutaPerfil ? (
           <Link href={publicacion.autor.rutaPerfil} className="shrink-0 rounded-full focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
@@ -119,7 +119,7 @@ export function TarjetaPublicacion({
       ) : null}
 
       {publicacion.tipo === "CURSO_NUEVO" && publicacion.curso ? (
-        <div className="rounded-xl bg-slate-50 p-3">
+        <div className="rounded-xl bg-slate-100 p-3">
           <p className="font-display font-semibold text-slate-900">{publicacion.curso.titulo}</p>
           <p className="text-sm text-slate-600">{nombreModalidad(publicacion.curso.modalidad)}</p>
         </div>
