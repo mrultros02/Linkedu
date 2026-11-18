@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { BuscadorGlobal } from "@/components/layout/BuscadorGlobal";
 import { Avatar } from "@/components/ui/Avatar";
-import { IconoSalir } from "@/components/ui/Iconos";
+import { IconoMensaje, IconoSalir } from "@/components/ui/Iconos";
 import { BotonEnlace } from "@/components/ui/Boton";
 import { cerrarSesion } from "@/server/actions/cuentas";
 import type { Visitante } from "@/server/auth/session";
@@ -12,9 +12,11 @@ type Props = {
   visitante: Visitante;
   /** Sector propio, para teñir el avatar. */
   sectorPropio?: string | null;
+  /** Conversaciones con algo sin leer. 0 si no hay o si no hay sesión. */
+  mensajesSinLeer?: number;
 };
 
-export function BarraSuperior({ visitante, sectorPropio }: Props) {
+export function BarraSuperior({ visitante, sectorPropio, mensajesSinLeer = 0 }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
       {/* En móvil el buscador baja a una segunda fila: cinco elementos en una
@@ -32,6 +34,22 @@ export function BarraSuperior({ visitante, sectorPropio }: Props) {
 
         {visitante.tipo === "usuario" ? (
           <div className="flex items-center gap-2">
+            {/* En móvil solo el icono: cinco elementos de texto no caben en
+                390px (ver el comentario de arriba). El número sin leer sí se
+                ve siempre, que es lo que hace volver a la pantalla. */}
+            <Link
+              href="/mensajes"
+              className="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            >
+              <IconoMensaje className="size-5" />
+              <span className="hidden sm:inline">Mensajes</span>
+              {mensajesSinLeer > 0 ? (
+                <span className="rounded-full bg-brand-700 px-1.5 py-0.5 text-xs font-semibold text-white">
+                  {mensajesSinLeer}
+                  <span className="sr-only"> conversaciones sin leer</span>
+                </span>
+              ) : null}
+            </Link>
             <span className="hidden text-sm text-slate-600 sm:inline">
               {visitante.usuario.name}
             </span>

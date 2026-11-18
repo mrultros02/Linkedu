@@ -106,6 +106,19 @@ La prueba de navegador que existía no lo detectó porque solo comprobaba que el
 
 `PRESENCIAL | ONLINE | BOOTCAMP` vive en `Curso` y en `Busqueda`, nunca en `PerfilProfesional`: la modalidad la decide quien pone el curso o publica la búsqueda, no quien lo imparte (`docs/producto.md`). La columna `modalidades` del perfil se eliminó en la migración `20261118120000_quitar_modalidades_del_perfil`. El nombre para la interfaz se saca de `src/lib/modalidades.ts`, que antes estaba copiado en tres componentes.
 
+## Mensajería
+
+- **La regla de "quién puede escribir a quién" es una función pura** (`src/lib/mensajeria-permisos.ts`): recibe los hechos ya consultados y decide. Así la parte delicada se prueba entera sin base de datos y la tabla de `docs/producto.md` está escrita en un solo sitio. Quien reúne los hechos (conexión, seguimiento, postulación, alianza) es `src/server/mensajeria/contacto.ts`.
+- **Las dos reglas que el modelo dejaba al código, ya aplicadas**:
+  - *Una sola conversación por pareja*: `abrirConversacion` busca primero si ya existe y lleva a esa. No hay restricción en la base de datos porque la mensajería está modelada con tabla de participantes, reutilizable para grupos.
+  - *`cuentaParaLimite` se decide al crear y no se recalcula*: lo fija `comprobarContacto` en ese momento.
+- **El límite mensual se comprueba antes de pintar el botón**, no solo al pulsarlo: el perfil de un desconocido enseña "has llegado a tu límite de 15…" en lugar de un botón que iba a fallar. La server action lo vuelve a comprobar igualmente.
+- **El cupo se cuenta por mes natural** (`creadoEn >= date_trunc('month')`), con el índice `(iniciadaPorEmpresaId, creadoEn)` que ya tenía el esquema. **Ojo con las pruebas**: los datos iniciales ya gastan una conversación del cupo de NébulaSec, así que una prueba del límite tiene que *contar lo que ya hay*, no suponer que empieza a cero.
+- **Sin tiempo real** (`docs/producto.md`): el hilo se refresca con un `router.refresh()` cada 5 s desde un componente de cliente mínimo, que se para cuando la pestaña no está visible. No hay WebSocket ni sondeo de API.
+- **El aviso de sin leer se corrige solo.** Al abrir un hilo, el layout (y su número) ya se habían renderizado, así que el aviso sigue marcando lo que acabas de leer. No se puede revalidar durante el render; se arregla solo en cuanto el `router.refresh()` del hilo vuelve a pedir la ruta, que incluye el layout: como mucho 5 segundos, o al navegar.
+- **El número de conversaciones sin leer se cuenta en el layout** (`src/app/(app)/layout.tsx`), no en cada pantalla: la barra superior lo necesita en todas, y así ninguna se olvida de pasarlo.
+- **Una conversación ajena da 404, no 403**: `obtenerConversacion` filtra por participante, así que un id de otra persona ni siquiera revela que esa conversación exista.
+
 ## Reglas que el modelo de datos deja al código (para `backend-dev`)
 
 - **Una sola conversación por pareja**: no hay restricción en la base de datos (la mensajería está modelada con una tabla de participantes, reutilizable para grupos). Antes de crear una conversación hay que buscar si ya existe una con esos dos participantes.

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AccionConCuenta } from "@/components/AccionConCuenta";
+import { BotonEscribir } from "@/components/mensajes/BotonEscribir";
 import { Avatar } from "@/components/ui/Avatar";
 import { Boton } from "@/components/ui/Boton";
 import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
@@ -11,6 +12,7 @@ import { estiloSector } from "@/lib/sectores";
 import { nombreModalidad } from "@/lib/modalidades";
 import type { Visitante } from "@/server/auth/session";
 import { seguirEmpresa } from "@/server/actions/relaciones";
+import type { EstadoContacto } from "@/server/mensajeria/contacto";
 import type { VistaEmpresa } from "@/server/queries/perfil";
 
 function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
@@ -41,7 +43,16 @@ function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Vi
   );
 }
 
-export function EmpresaPantalla({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
+export function EmpresaPantalla({
+  vista,
+  visitante,
+  contacto,
+}: {
+  vista: VistaEmpresa;
+  visitante: Visitante;
+  /** Si quien mira puede escribirle, y si no, por qué no. */
+  contacto: EstadoContacto;
+}) {
   const { empresa } = vista;
   const sectorPrincipal = empresa.sectores[0]?.codigo ?? null;
 
@@ -73,8 +84,15 @@ export function EmpresaPantalla({ vista, visitante }: { vista: VistaEmpresa; vis
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="flex shrink-0 flex-col items-end gap-2">
             <AccionSeguir vista={vista} visitante={visitante} />
+            {vista.propia ? null : (
+              <BotonEscribir
+                visitante={visitante}
+                destinatarioUserId={empresa.userId}
+                estado={contacto}
+              />
+            )}
           </div>
         </div>
 

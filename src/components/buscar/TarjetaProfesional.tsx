@@ -1,20 +1,25 @@
 import Link from "next/link";
 
+import { BotonEscribir } from "@/components/mensajes/BotonEscribir";
 import { Avatar } from "@/components/ui/Avatar";
 import { BotonEnlace } from "@/components/ui/Boton";
 import { EtiquetaHabilidad } from "@/components/ui/EtiquetaHabilidad";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IndicadorEncaje } from "@/components/ui/IndicadorEncaje";
 import { Tarjeta } from "@/components/ui/Tarjeta";
+import type { Visitante } from "@/server/auth/session";
+import type { EstadoContacto } from "@/server/mensajeria/contacto";
 import type { ProfesionalEncontrado } from "@/server/queries/buscar-profesionales";
 
 // Un resultado de la búsqueda. Quien mira es casi siempre una empresa, así que
 // el encaje se escribe en tercera persona ("encaja al 80 %, le falta
 // Terraform"), con el mismo componente y el mismo cálculo que el feed.
 //
-// No hay botón "Escribir": la mensajería todavía no existe como pantalla
-// (docs/estado.md) y un enlace a una pantalla que da 404 es peor que su
-// ausencia. Se añade aquí al construirla.
+// El botón "Escribir" sale solo para una empresa verificada, que es quien
+// puede escribir a cualquier formador sin requisitos previos
+// (docs/producto.md). Para el resto no se pinta nada en la ficha: su permiso
+// depende de la relación con cada persona, y se resuelve al abrir el perfil,
+// donde además hay sitio para explicar qué falta.
 
 // Cuántas habilidades se muestran cuando no se ha exigido ninguna: sin
 // exigencias no hay encaje que contar, así que la ficha enseña con qué cuenta.
@@ -25,7 +30,18 @@ const DISPONIBILIDAD: Record<string, { texto: string; clases: string }> = {
   NO_DISPONIBLE: { texto: "No disponible", clases: "bg-slate-100 text-slate-600" },
 };
 
-export function TarjetaProfesional({ profesional }: { profesional: ProfesionalEncontrado }) {
+/** Una empresa verificada puede escribir a cualquiera: no hay nada que mirar por ficha. */
+const PERMITIDO: EstadoContacto = { puedeEscribir: true, motivo: null, conversacionExistente: null };
+
+export function TarjetaProfesional({
+  profesional,
+  visitante,
+  puedeEscribir,
+}: {
+  profesional: ProfesionalEncontrado;
+  visitante: Visitante;
+  puedeEscribir: boolean;
+}) {
   const ruta = `/perfil/${profesional.id}`;
   const disponibilidad = DISPONIBILIDAD[profesional.disponibilidad];
   const restantes = profesional.habilidades.length - HABILIDADES_VISIBLES;
@@ -81,10 +97,17 @@ export function TarjetaProfesional({ profesional }: { profesional: ProfesionalEn
         </ul>
       ) : null}
 
-      <div className="flex justify-end">
+      <div className="flex flex-wrap justify-end gap-2">
         <BotonEnlace href={ruta} variante="secundario">
           Ver perfil
         </BotonEnlace>
+        {puedeEscribir ? (
+          <BotonEscribir
+            visitante={visitante}
+            destinatarioUserId={profesional.userId}
+            estado={PERMITIDO}
+          />
+        ) : null}
       </div>
     </Tarjeta>
   );

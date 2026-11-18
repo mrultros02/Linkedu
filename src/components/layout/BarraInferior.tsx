@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 // Barra inferior en móvil (docs/guia-visual.md, sección 7): patrón de app
-// social. Inicio (/), Buscar (/buscar) y, ahora que la vista de perfil ya
-// existe, Mi perfil. Mensajes todavía no existe como pantalla
-// (docs/decisiones-tecnicas.md), así que no se enlaza aquí para no dar 404.
+// social. Inicio (/), Buscar (/buscar), Publicar, Mensajes y Mi perfil.
+// El número de mensajes sin leer vive en la barra superior, que también se ve
+// en móvil: dos avisos del mismo dato en la misma pantalla sobran.
 // Objetivos táctiles de al menos 44×44px (accesibilidad, docs/guia-visual.md).
 export function BarraInferior({ rutaPerfilPropio = null }: { rutaPerfilPropio?: string | null }) {
   return (
@@ -41,6 +41,17 @@ export function BarraInferior({ rutaPerfilPropio = null }: { rutaPerfilPropio?: 
           <path d="M12 5v14M5 12h14" strokeLinecap="round" />
         </svg>
         <span className="sr-only">Publicar</span>
+      </Link>
+
+      <Link
+        href="/mensajes"
+        className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+      >
+        <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="size-5">
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <path d="m3.5 7 8.5 6 8.5-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="text-xs font-medium">Mensajes</span>
       </Link>
 
       {rutaPerfilPropio ? (

@@ -7,7 +7,7 @@ import type { FiltrosBusqueda } from "@/lib/filtros-busqueda";
 import type { Visitante } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { resolverHabilidades, type HabilidadExigida } from "@/server/queries/habilidades";
-import { visibilidadesPermitidas } from "@/server/queries/visibilidad";
+import { accesoDelVisitante } from "@/server/queries/visibilidad";
 
 /**
  * Cuántos perfiles se traen para puntuar. El encaje no se puede ordenar en SQL
@@ -24,6 +24,8 @@ export type HabilidadDeResultado = { id: string; nombre: string; nivel: string }
 export type ProfesionalEncontrado = {
   /** Id de PerfilProfesional: es lo que enlaza a /perfil/[id]. */
   id: string;
+  /** Id de la cuenta: es a quien se le escribe (la mensajería va por User). */
+  userId: string;
   nombre: string;
   foto: string | null;
   titular: string;
@@ -45,6 +47,12 @@ export type ResultadoBusquedaProfesionales = {
   descartadosPorEncaje: number;
   /** Se llegó al tope de perfiles puntuados: puede haber más sin mirar. */
   topeAlcanzado: boolean;
+  /**
+   * Si quien busca puede escribir a cualquiera de los resultados sin más
+   * requisitos: solo una empresa verificada (docs/producto.md). Se resuelve
+   * una vez para toda la lista, no una consulta por ficha.
+   */
+  puedeEscribirATodos: boolean;
 };
 
 export async function buscarProfesionales(opciones: {
@@ -53,9 +61,9 @@ export async function buscarProfesionales(opciones: {
 }): Promise<ResultadoBusquedaProfesionales> {
   const { visitante, filtros } = opciones;
 
-  const [habilidadesExigidas, visibilidades] = await Promise.all([
+  const [habilidadesExigidas, acceso] = await Promise.all([
     resolverHabilidades(filtros.habilidades),
-    visibilidadesPermitidas(visitante),
+    accesoDelVisitante(visitante),
   ]);
 
   // Quien busca no se encuentra a sí mismo: en el flujo principal busca una
@@ -64,7 +72,7 @@ export async function buscarProfesionales(opciones: {
 
   const filas = await db.perfilProfesional.findMany({
     where: {
-      visibilidad: { in: visibilidades },
+      visibilidad: { in: acceso.visibilidades },
       ...(filtros.sector ? { sector: { codigo: filtros.sector } } : {}),
       ...(propioUserId ? { userId: { not: propioUserId } } : {}),
       // El texto libre busca por nombre y titular (decisión de producto): las
@@ -82,6 +90,7 @@ export async function buscarProfesionales(opciones: {
     orderBy: { user: { name: "asc" } },
     select: {
       id: true,
+      userId: true,
       titular: true,
       ubicacion: true,
       foto: true,
@@ -99,6 +108,7 @@ export async function buscarProfesionales(opciones: {
 
   const encontrados: ProfesionalEncontrado[] = filas.map((fila) => ({
     id: fila.id,
+    userId: fila.userId,
     nombre: fila.user.name,
     foto: fila.foto ?? fila.user.image,
     titular: fila.titular,
@@ -138,5 +148,6 @@ export async function buscarProfesionales(opciones: {
     habilidadesExigidas,
     descartadosPorEncaje: encontrados.length - filtrados.length,
     topeAlcanzado: filas.length === TOPE_PERFILES,
+    puedeEscribirATodos: acceso.empresaVerificada,
   };
 }

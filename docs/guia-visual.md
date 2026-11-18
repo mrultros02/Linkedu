@@ -350,9 +350,17 @@ Tarjeta con un formulario GET: todo lo que se elige acaba en la URL, así que no
 
 Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente →". Los dos enlaces llevan `min-h-11`: paginar es de lo que más se hace con el pulgar.
 
+### Mensajería
+
+- **Lista de conversaciones**: tarjeta por conversación con avatar, nombre, último mensaje recortado y fecha relativa. Lo no leído se marca con **número en pastilla `bg-brand-700` + texto en negrita**, nunca solo con un punto de color.
+- **Hilo**: mis mensajes a la derecha con fondo `bg-brand-50`, los suyos a la izquierda con `bg-slate-100`. Además de posición y color, **cada burbuja dice quién escribe y cuándo** (`Tú · hace 5 min`): el color no es el único portador de significado.
+- **Botón "Escribir"**: tres estados y ninguno es un botón gris desactivado — invitado (enlace a crear cuenta), sin permiso (una frase con lo que falta: "Conecta con esta persona para poder escribirle") y permitido (botón, que pone "Ver conversación" si ya existe).
+
 ### Barra inferior (móvil)
 
-Patrón de app social (decisión 8 de la sección 9), `fixed inset-x-0 bottom-0`, con objetivos táctiles `min-h-11 min-w-11` ya aplicados correctamente: es la referencia a copiar en cualquier otro botón de la pantalla que no llegue a 44×44px. El botón central de publicar lleva el único fondo `bg-brand-700` de la barra, para marcar la acción principal. Enlaza a Inicio, Buscar y Publicar; Mensajes y Mi perfil se añaden cuando existan esas pantallas (no es una decisión de diseño pendiente, es que las pantallas todavía no están construidas).
+Patrón de app social (decisión 8 de la sección 9), `fixed inset-x-0 bottom-0`, con objetivos táctiles `min-h-11 min-w-11` ya aplicados correctamente: es la referencia a copiar en cualquier otro botón de la pantalla que no llegue a 44×44px. El botón central de publicar lleva el único fondo `bg-brand-700` de la barra, para marcar la acción principal. Enlaza a Inicio, Buscar, Publicar, Mensajes y Mi perfil.
+
+El **número de mensajes sin leer** vive solo en la barra superior, que también se ve en móvil: dos avisos del mismo dato en la misma pantalla sobran.
 
 ---
 

@@ -4,6 +4,7 @@ import { TarjetaProfesional } from "@/components/buscar/TarjetaProfesional";
 import { Paginacion } from "@/components/ui/Paginacion";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { construirUrlBusqueda, type FiltrosBusqueda } from "@/lib/filtros-busqueda";
+import type { Visitante } from "@/server/auth/session";
 import type { ResultadoBusquedaProfesionales } from "@/server/queries/buscar-profesionales";
 
 // Resultados de la búsqueda, con sus estados vacíos. Cada estado vacío dice
@@ -12,9 +13,11 @@ import type { ResultadoBusquedaProfesionales } from "@/server/queries/buscar-pro
 export function ResultadosBusqueda({
   resultado,
   filtros,
+  visitante,
 }: {
   resultado: ResultadoBusquedaProfesionales;
   filtros: FiltrosBusqueda;
+  visitante: Visitante;
 }) {
   const exigidas = resultado.habilidadesExigidas.length;
 
@@ -65,7 +68,12 @@ export function ResultadosBusqueda({
       ) : (
         <div className="space-y-4">
           {resultado.profesionales.map((profesional) => (
-            <TarjetaProfesional key={profesional.id} profesional={profesional} />
+            <TarjetaProfesional
+              key={profesional.id}
+              profesional={profesional}
+              visitante={visitante}
+              puedeEscribir={resultado.puedeEscribirATodos}
+            />
           ))}
           <Paginacion
             pagina={resultado.pagina}

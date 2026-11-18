@@ -101,3 +101,12 @@ export function IconoSalir({ className = "size-4" }: Props) {
     </svg>
   );
 }
+
+export function IconoMensaje({ className = "size-4" }: Props) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m3.5 7 8.5 6 8.5-6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

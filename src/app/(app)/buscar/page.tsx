@@ -70,7 +70,7 @@ export default async function Buscar({
       </div>
 
       <div className="order-2 mt-4 min-w-0 lg:order-3">
-        <ResultadosBusqueda resultado={resultado} filtros={filtros} />
+        <ResultadosBusqueda resultado={resultado} filtros={filtros} visitante={visitante} />
       </div>
 
       <BarraInferior rutaPerfilPropio={rutaPerfilPropio} />

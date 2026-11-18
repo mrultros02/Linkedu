@@ -6,12 +6,15 @@ import { SinAccesoPerfil } from "@/components/perfil/SinAccesoPerfil";
 import { idRutaSchema } from "@/schemas/perfil";
 import { obtenerVisitante } from "@/server/auth/session";
 import { registrarVisitaPerfilProfesional } from "@/server/actions/visitas";
+import { estadoContacto, type EstadoContacto } from "@/server/mensajeria/contacto";
 import { obtenerRutaPerfilPropio, obtenerVistaPerfilProfesional } from "@/server/queries/perfil";
 
 // Vista del perfil de un profesional, sin edición (docs/producto.md): es la
-// pantalla que desbloquea el flujo principal ("la empresa abre su perfil y
-// le escribe"; escribir llega en el siguiente paso).
+// pantalla del flujo principal donde la empresa abre su perfil y le escribe.
 export const dynamic = "force-dynamic";
+
+/** Mi propio perfil, o quien mira sin cuenta: no hay nada que comprobar. */
+const SIN_CONTACTO: EstadoContacto = { puedeEscribir: false, motivo: null, conversacionExistente: null };
 
 export default async function PaginaPerfilProfesional({
   params,
@@ -42,9 +45,14 @@ export default async function PaginaPerfilProfesional({
   // registrarVisitaPerfilProfesional).
   await registrarVisitaPerfilProfesional(visitante, resultado.vista.perfil.id, resultado.vista.perfil.userId);
 
+  const contacto: EstadoContacto =
+    visitante.tipo === "usuario" && !resultado.vista.propio
+      ? await estadoContacto(visitante.usuario, resultado.vista.perfil.userId)
+      : SIN_CONTACTO;
+
   return (
     <>
-      <PerfilProfesionalPantalla vista={resultado.vista} visitante={visitante} />
+      <PerfilProfesionalPantalla vista={resultado.vista} visitante={visitante} contacto={contacto} />
       <BarraInferior rutaPerfilPropio={rutaPerfilPropio} />
     </>
   );

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 import { BarraSuperior } from "@/components/layout/BarraSuperior";
 import { obtenerVisitante } from "@/server/auth/session";
+import { contarConversacionesSinLeer } from "@/server/queries/mensajes";
 import { obtenerSectorDeUsuario } from "@/server/queries/usuarios";
 
 // Armazón de la aplicación. Aquí se aplica la primera decisión de interfaz:
@@ -11,12 +12,23 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
   const visitante = await obtenerVisitante();
   if (visitante.tipo === "anonimo") redirect("/entrar");
 
-  const sectorPropio =
-    visitante.tipo === "usuario" ? await obtenerSectorDeUsuario(visitante.usuario) : null;
+  // Las dos cosas que la barra superior necesita en TODAS las pantallas, en
+  // un solo sitio: así ninguna pantalla se olvida de pasarlas.
+  const [sectorPropio, mensajesSinLeer] =
+    visitante.tipo === "usuario"
+      ? await Promise.all([
+          obtenerSectorDeUsuario(visitante.usuario),
+          contarConversacionesSinLeer(visitante.usuario),
+        ])
+      : [null, 0];
 
   return (
     <div className="min-h-screen">
-      <BarraSuperior visitante={visitante} sectorPropio={sectorPropio} />
+      <BarraSuperior
+        visitante={visitante}
+        sectorPropio={sectorPropio}
+        mensajesSinLeer={mensajesSinLeer}
+      />
       {children}
     </div>
   );

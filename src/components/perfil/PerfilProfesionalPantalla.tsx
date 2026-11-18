@@ -1,4 +1,5 @@
 import { AccionConCuenta } from "@/components/AccionConCuenta";
+import { BotonEscribir } from "@/components/mensajes/BotonEscribir";
 import { Avatar } from "@/components/ui/Avatar";
 import { Boton } from "@/components/ui/Boton";
 import { EtiquetaHabilidad } from "@/components/ui/EtiquetaHabilidad";
@@ -9,6 +10,7 @@ import { estiloSector } from "@/lib/sectores";
 import { nombreModalidad } from "@/lib/modalidades";
 import type { Visitante } from "@/server/auth/session";
 import { enviarSolicitudConexion } from "@/server/actions/relaciones";
+import type { EstadoContacto } from "@/server/mensajeria/contacto";
 import type { CursoProfesionalDetalle, VistaPerfilProfesional } from "@/server/queries/perfil";
 
 function formatearFecha(fecha: Date): string {
@@ -71,9 +73,12 @@ function ListaCursos({ titulo, cursos }: { titulo: string; cursos: CursoProfesio
 export function PerfilProfesionalPantalla({
   vista,
   visitante,
+  contacto,
 }: {
   vista: VistaPerfilProfesional;
   visitante: Visitante;
+  /** Si quien mira puede escribirle, y si no, por qué no. */
+  contacto: EstadoContacto;
 }) {
   const { perfil } = vista;
 
@@ -97,8 +102,15 @@ export function PerfilProfesionalPantalla({
             </div>
           </div>
 
-          <div className="shrink-0">
+          <div className="flex shrink-0 flex-col items-end gap-2">
             <AccionConexion vista={vista} visitante={visitante} />
+            {vista.propio ? null : (
+              <BotonEscribir
+                visitante={visitante}
+                destinatarioUserId={perfil.userId}
+                estado={contacto}
+              />
+            )}
           </div>
         </div>
 

@@ -60,6 +60,19 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 - **Dominio que no coincide con la web**: la empresa **se registra igualmente, pero sin distintivo de verificación**. El distintivo aparece solo cuando confirma un correo cuyo dominio coincide con su web. No se bloquea el registro: una empresa sin verificar puede usar la plataforma, pero no disfruta de lo que depende de estar verificada (escribir a profesionales con los que no tiene conexión).
 - **Contacto**: **mensajería interna** entre usuarios y **postulación** de los profesionales a las búsquedas que publican las empresas.
 - **Permisos de mensajería**: las personas **conectadas** se escriben libremente. Una **empresa verificada** puede escribir a cualquier profesional, con un **límite de conversaciones nuevas al mes**: **15 en el plan gratuito** y **100 en el plan premium**. Las conversaciones con profesionales conectados o que se han postulado a sus búsquedas no cuentan para el límite.
+- **Quién puede escribir a quién** (la tabla completa, decidida al construir la mensajería):
+
+  | Quien escribe | A quién | Cuándo puede |
+  |---|---|---|
+  | Profesional | Profesional | Si hay **conexión aceptada** |
+  | Empresa **verificada** | Profesional | **Siempre**, con el límite mensual |
+  | Empresa **sin verificar** | Profesional | Solo si ese profesional **se ha postulado** a una de sus búsquedas |
+  | Profesional | Empresa | Si **la sigue** o **se ha postulado** a una de sus búsquedas |
+  | Empresa | Empresa | Si hay **alianza aceptada** o **la sigue** |
+  | Cualquiera | Quien ya le escribió | **Responder siempre se puede**, dentro de una conversación que ya existe |
+
+  El **invitado** no escribe ni responde: se le invita a crear cuenta.
+- **Qué cuenta para el límite mensual**: solo las conversaciones **nuevas que inicia una empresa** con un profesional **sin relación previa**. No cuentan las que abre con quien **sigue a la empresa** o **se ha postulado** a una de sus búsquedas (es la lectura de "profesionales conectados" para una empresa: entre empresa y profesional no existe la conexión mutua, que es cosa de dos profesionales). Tampoco cuentan las conversaciones entre dos empresas, que ya exigen alianza o seguimiento. Se cuenta por **mes natural**, y se decide **al crear la conversación**: no se recalcula después.
 - **Modelo de negocio**: **freemium para todos**, con funciones premium similares a las de LinkedIn.
   - **Precio provisional**: **15 €/mes** (cifra orientativa, por revisar con el especialista de modelo de negocio).
   - **Funciones premium decididas**: ver **quién ha visto tu perfil**; para empresas, **100 conversaciones nuevas al mes** en lugar de 15.
