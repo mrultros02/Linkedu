@@ -1,0 +1,219 @@
+// Las búsquedas publicadas por mi empresa y quién se ha postulado a cada una
+// (docs/producto.md: "la empresa ve las postulaciones ordenadas por encaje").
+//
+// El orden y el porcentaje salen de `calcularEncaje` y `compararPorEncaje`,
+// los mismos que el feed y la búsqueda: el encaje no se guarda y no puede
+// decir una cosa aquí y otra allí.
+import { calcularEncaje, compararPorEncaje, type Encaje, type HabilidadBasica } from "@/lib/encaje";
+import type { UsuarioSesion } from "@/server/auth/session";
+import { db } from "@/server/db";
+
+export type BusquedaDeEmpresa = {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  estado: string;
+  modalidad: string | null;
+  creadoEn: Date;
+  sector: { codigo: string; nombre: string };
+  habilidades: HabilidadBasica[];
+  totalPostulaciones: number;
+  /** Postulaciones que la empresa todavía no ha abierto (estado ENVIADA). */
+  sinVer: number;
+};
+
+export type PostulacionDetalle = {
+  id: string;
+  estado: string;
+  mensaje: string | null;
+  creadoEn: Date;
+  profesional: {
+    /** Id de PerfilProfesional, para enlazar a /perfil/[id]. */
+    id: string;
+    /** Id de cuenta, para el botón "Escribir". */
+    userId: string;
+    nombre: string;
+    foto: string | null;
+    titular: string;
+    ubicacion: string | null;
+    disponibilidad: string;
+    sector: { codigo: string; nombre: string };
+  };
+  encaje: Encaje;
+};
+
+export type VistaBusquedaEmpresa = {
+  busqueda: BusquedaDeEmpresa;
+  postulaciones: PostulacionDetalle[];
+};
+
+/** Tope de postulaciones que se traen de una búsqueda. Sin paginación todavía. */
+const TOPE_POSTULACIONES = 100;
+
+/**
+ * Mis búsquedas, las abiertas primero y dentro de cada grupo la más reciente
+ * arriba. `null` si la cuenta no es de empresa o no tiene su fila: quien
+ * llama decide qué enseñar en ese caso.
+ */
+export async function listarBusquedasDeEmpresa(
+  usuario: UsuarioSesion,
+): Promise<BusquedaDeEmpresa[] | null> {
+  if (usuario.tipoCuenta !== "EMPRESA") return null;
+
+  const empresa = await db.empresa.findUnique({
+    where: { userId: usuario.id },
+    select: { id: true },
+  });
+  if (!empresa) return null;
+
+  const filas = await db.busqueda.findMany({
+    where: { empresaId: empresa.id },
+    orderBy: [{ estado: "asc" }, { creadoEn: "desc" }],
+    select: {
+      id: true,
+      titulo: true,
+      descripcion: true,
+      estado: true,
+      modalidad: true,
+      creadoEn: true,
+      sector: { select: { codigo: true, nombre: true } },
+      habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
+      _count: { select: { postulaciones: true } },
+      postulaciones: { where: { estado: "ENVIADA" }, select: { id: true } },
+    },
+  });
+
+  return filas.map((fila) => ({
+    id: fila.id,
+    titulo: fila.titulo,
+    descripcion: fila.descripcion,
+    estado: fila.estado,
+    modalidad: fila.modalidad,
+    creadoEn: fila.creadoEn,
+    sector: fila.sector,
+    habilidades: fila.habilidadesRequeridas.map((h) => h.habilidad),
+    totalPostulaciones: fila._count.postulaciones,
+    sinVer: fila.postulaciones.length,
+  }));
+}
+
+/**
+ * Una búsqueda mía con sus postulaciones, ordenadas por encaje. `null` si la
+ * búsqueda no existe o no es de mi empresa: desde fuera, las dos cosas se ven
+ * igual (404), así que un id ajeno no revela que esa búsqueda exista.
+ *
+ * Aquí no se filtra por la visibilidad del perfil, a diferencia de la
+ * búsqueda y las sugerencias: quien se postula se está presentando a esta
+ * empresa por voluntad propia, así que puede ver quién es aunque su perfil
+ * sea privado para el resto (skill rgpd-privacidad: la persona ha iniciado
+ * el contacto). Lo que no cambia es su perfil completo: ese sigue con su
+ * propia regla de visibilidad.
+ */
+export async function obtenerBusquedaDeEmpresa(
+  id: string,
+  usuario: UsuarioSesion,
+): Promise<VistaBusquedaEmpresa | null> {
+  if (usuario.tipoCuenta !== "EMPRESA") return null;
+
+  const fila = await db.busqueda.findFirst({
+    where: { id, empresa: { userId: usuario.id } },
+    select: {
+      id: true,
+      titulo: true,
+      descripcion: true,
+      estado: true,
+      modalidad: true,
+      creadoEn: true,
+      sector: { select: { codigo: true, nombre: true } },
+      habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
+      postulaciones: {
+        take: TOPE_POSTULACIONES,
+        select: {
+          id: true,
+          estado: true,
+          mensaje: true,
+          creadoEn: true,
+          perfilProfesional: {
+            select: {
+              id: true,
+              userId: true,
+              titular: true,
+              foto: true,
+              ubicacion: true,
+              disponibilidad: true,
+              sector: { select: { codigo: true, nombre: true } },
+              user: { select: { name: true, image: true } },
+              // Todas sus habilidades: el encaje las compara todas, acotarlas
+              // daría un porcentaje falso.
+              habilidades: { select: { habilidad: { select: { id: true, nombre: true } } } },
+            },
+          },
+        },
+      },
+    },
+  });
+  if (!fila) return null;
+
+  const exigidas = fila.habilidadesRequeridas.map((h) => h.habilidad);
+
+  const postulaciones: PostulacionDetalle[] = fila.postulaciones
+    .map((postulacion) => {
+      const p = postulacion.perfilProfesional;
+      return {
+        id: postulacion.id,
+        estado: postulacion.estado,
+        mensaje: postulacion.mensaje,
+        creadoEn: postulacion.creadoEn,
+        profesional: {
+          id: p.id,
+          userId: p.userId,
+          nombre: p.user.name,
+          foto: p.foto ?? p.user.image,
+          titular: p.titular,
+          ubicacion: p.ubicacion,
+          disponibilidad: p.disponibilidad,
+          sector: p.sector,
+        },
+        encaje: calcularEncaje(
+          exigidas,
+          p.habilidades.map((h) => h.habilidad),
+        ),
+      };
+    })
+    .sort((a, b) =>
+      compararPorEncaje(
+        { encaje: a.encaje, nombre: a.profesional.nombre },
+        { encaje: b.encaje, nombre: b.profesional.nombre },
+      ),
+    );
+
+  const sinVer = postulaciones.filter((p) => p.estado === "ENVIADA").length;
+
+  return {
+    busqueda: {
+      id: fila.id,
+      titulo: fila.titulo,
+      descripcion: fila.descripcion,
+      estado: fila.estado,
+      modalidad: fila.modalidad,
+      creadoEn: fila.creadoEn,
+      sector: fila.sector,
+      habilidades: exigidas,
+      totalPostulaciones: postulaciones.length,
+      sinVer,
+    },
+    postulaciones,
+  };
+}
+
+/**
+ * Abrir la lista es verlas: las que seguían en ENVIADA pasan a VISTA, igual
+ * que los mensajes se marcan como leídos al abrir el hilo. No se tocan las
+ * que ya estén ACEPTADA o RECHAZADA.
+ */
+export async function marcarPostulacionesVistas(busquedaId: string): Promise<void> {
+  await db.postulacion.updateMany({
+    where: { busquedaId, estado: "ENVIADA" },
+    data: { estado: "VISTA" },
+  });
+}

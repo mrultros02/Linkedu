@@ -119,6 +119,13 @@ La prueba de navegador que existía no lo detectó porque solo comprobaba que el
 - **El número de conversaciones sin leer se cuenta en el layout** (`src/app/(app)/layout.tsx`), no en cada pantalla: la barra superior lo necesita en todas, y así ninguna se olvida de pasarlo.
 - **Una conversación ajena da 404, no 403**: `obtenerConversacion` filtra por participante, así que un id de otra persona ni siquiera revela que esa conversación exista.
 
+## Postulaciones de la empresa
+
+- **La visibilidad del perfil no se aplica aquí**, a diferencia de la búsqueda y las sugerencias: quien se postula se está presentando a esa empresa por voluntad propia, así que la empresa ve quién es aunque su perfil sea privado para el resto (skill `rgpd-privacidad`: el contacto lo inicia la persona). Lo que no cambia es su **perfil completo**, que sigue con su propia regla de visibilidad.
+- **Una búsqueda de otra empresa responde 404**, no 403: la consulta filtra por `empresa.userId`, así que desde fuera no se distingue de una que no existe. Mismo criterio que una conversación ajena.
+- **Abrir la lista marca las postulaciones como VISTA**, igual que abrir un hilo marca los mensajes como leídos. Por eso la ficha **no** pinta una etiqueta "nueva": duraría un refresco. El aviso de "sin ver" vive en la lista de búsquedas, que es donde sirve.
+- El orden sale de `compararPorEncaje` y el porcentaje de `calcularEncaje`, los mismos que el feed, la búsqueda y las sugerencias.
+
 ## Reglas que el modelo de datos deja al código (para `backend-dev`)
 
 - **Una sola conversación por pareja**: no hay restricción en la base de datos (la mensajería está modelada con una tabla de participantes, reutilizable para grupos). Antes de crear una conversación hay que buscar si ya existe una con esos dos participantes.

@@ -97,6 +97,9 @@ export function ColumnaPerfilPropio({
         </p>
       ) : null}
       <VerMiPerfil ruta={rutaPerfilPropio} />
+      <BotonEnlace href="/busquedas" variante="secundario" className="w-full">
+        Mis búsquedas
+      </BotonEnlace>
     </Tarjeta>
   );
 }

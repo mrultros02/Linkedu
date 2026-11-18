@@ -124,6 +124,16 @@ export function EmpresaPantalla({
                     ))}
                   </ul>
                 ) : null}
+                {vista.propia ? (
+                  <p className="pt-2">
+                    <Link
+                      href={`/busquedas/${busqueda.id}`}
+                      className="inline-flex min-h-11 items-center text-sm font-medium text-brand-700 hover:underline"
+                    >
+                      Ver postulaciones →
+                    </Link>
+                  </p>
+                ) : null}
                 {busqueda.encajePorcentaje !== null ? (
                   <div className="mt-2">
                     <BarraEncaje porcentaje={busqueda.encajePorcentaje} tamano="fino" />

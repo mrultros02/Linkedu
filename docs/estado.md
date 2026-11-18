@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 95 pruebas unitarias |
-| `npm run test:e2e` | 41 pruebas de navegador |
+| `npm run test:e2e` | 48 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -49,6 +49,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 - **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
 - **Vista de perfil** de profesional y de empresa, enlazada desde el feed y las sugerencias.
 - **Encaje y orden del feed** como funciones puras con pruebas: mismo cálculo para el feed y para la búsqueda, para que no puedan contradecirse.
+- **Postulaciones de la empresa** (`/busquedas`): mis búsquedas publicadas con cuántas personas se han postulado a cada una, y la lista de cada una **ordenada por encaje**, con qué coincide y qué falta, y botón para escribirle. Abrir la lista marca las postulaciones como vistas.
 - **Mensajería** (`/mensajes`): conversaciones uno a uno con la tabla completa de permisos, límite mensual de 15/100 conversaciones nuevas, mensajes sin leer en la barra superior y botón "Escribir" en los perfiles y en los resultados de la búsqueda. Sin tiempo real: el hilo se refresca solo cada 5 segundos.
 - **Búsqueda con encaje** (`/buscar`): formadores por sector, texto (nombre y titular) y habilidades de la taxonomía, ordenados por encaje, con filtro opcional de encaje mínimo. Los filtros viven en la URL, respeta la visibilidad de cada perfil y explica cada porcentaje ("encaja al 67 %, le falta Terraform").
 
@@ -58,13 +59,14 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 2. ✅ Busca un formador por sector y habilidades
 3. ✅ Abre su perfil y le escribe
 4. ✅ El formador ve la búsqueda publicada y se postula
-5. ⏳ La empresa ve la postulación — **falta su pantalla**
+5. ✅ La empresa ve la postulación, ordenada por encaje
+
+**El flujo principal funciona entero.** Falta la prueba de navegador que lo recorra de principio a fin.
 
 ## Lo que queda, en orden
 
-1. **Pantalla de postulaciones de la empresa**: las postulaciones a cada búsqueda, ordenadas por encaje.
-2. **Edición de perfil**, con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, habilidades con nivel) y empresa (nombre, descripción, web, sectores). Al construirla, añadir **"Editar perfil"** en la tarjeta de la portada y en el propio perfil, junto a "Ver mi perfil".
-3. **Prueba de navegador del flujo principal completo**, de los 5 pasos de principio a fin.
+1. **Edición de perfil**, con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, habilidades con nivel) y empresa (nombre, descripción, web, sectores). Al construirla, añadir **"Editar perfil"** en la tarjeta de la portada y en el propio perfil, junto a "Ver mi perfil".
+2. **Prueba de navegador del flujo principal completo**, de los 5 pasos de principio a fin.
 
 Si sobra tiempo, en este orden: **alianzas editables** (proponer y aceptar) y **"quién ha visto tu perfil" en pantalla** (las visitas ya se registran).
 
@@ -73,6 +75,8 @@ Si sobra tiempo, en este orden: **alianzas editables** (proponer y aceptar) y **
 - **La búsqueda es solo de profesionales**: el buscador de la barra ya no promete empresas. Si algún día las incluye, serán un bloque aparte (`docs/producto.md`): una empresa no tiene encaje porque no se le exigen habilidades.
 - **Tope de 200 perfiles por búsqueda**: el encaje se calcula en memoria porque no está guardado, así que la consulta tiene techo. Con 12 profesionales no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
+- **Aceptar o rechazar una postulación**: los cuatro estados existen en los datos y el seed ya usa ACEPTADA y RECHAZADA, pero desde la pantalla solo se pasa de ENVIADA a VISTA. `docs/producto.md` no pide más que "ver las postulaciones ordenadas por encaje". **Decisión de producto pendiente.**
+- **Postulaciones sin paginar**: se traen hasta 100 de cada búsqueda, y las búsquedas de una empresa, todas. De sobra con los datos iniciales.
 - **Mensajería sin "ver mensajes antiguos"**: un hilo trae los 100 últimos mensajes y una lista, 50 conversaciones. De sobra con los datos iniciales.
 - **Seguir entre empresas**: una empresa ve "Empresas de tu sector" en las sugerencias, pero sin botón: `seguirEmpresa` es solo para profesionales y no hay acción equivalente entre empresas. La tabla `seguimientos_entre_empresas` ya existe.
 - **Sugerencias para el invitado**: la columna derecha se oculta. Se eligió por simplicidad; se puede cambiar a una invitación.

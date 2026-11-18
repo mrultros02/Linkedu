@@ -135,8 +135,18 @@ export function TarjetaPublicacion({
 
           {publicacion.busqueda.estado !== "ABIERTA" ? (
             <p className="text-sm text-slate-500">Esta búsqueda ya está cerrada.</p>
-          ) : visitante.tipo === "usuario" && visitante.usuario.tipoCuenta === "EMPRESA" ? null : publicacion.busqueda
-              .yaPostulado ? (
+          ) : visitante.tipo === "usuario" && visitante.usuario.tipoCuenta === "EMPRESA" ? (
+            // Una empresa no se postula. Si la búsqueda es suya, se le ofrece
+            // lo que sí hace aquí: ver quién se ha postulado.
+            visitante.usuario.id === publicacion.autor.id ? (
+              <Link
+                href={`/busquedas/${publicacion.busqueda.id}`}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-brand-700 hover:underline"
+              >
+                Ver postulaciones →
+              </Link>
+            ) : null
+          ) : publicacion.busqueda.yaPostulado ? (
             <p className="text-sm font-medium text-success-700">Ya te has postulado.</p>
           ) : visitante.tipo === "usuario" ? (
             <form action={postularse}>
