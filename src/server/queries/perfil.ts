@@ -1,7 +1,9 @@
-// Tarjeta de "mi perfil" en la columna izquierda de la portada, y las
-// consultas de la vista de perfil completa (profesional y empresa).
-// Las visitas solo se cuentan y se devuelven si el plan es PREMIUM
-// (docs/producto.md): Mateo (gratuito) no debe verlas, Lucía (premium) sí.
+// Tarjeta de "mi perfil" en la columna derecha de la portada, y las consultas
+// de la vista de perfil completa (profesional y empresa).
+//
+// El **recuento** de visitas lo ve cualquiera, también una cuenta gratuita; lo
+// que es premium es la **lista** de quién ha entrado, y eso lo decide
+// `/visitas` (docs/producto.md).
 import { calcularEncaje, type HabilidadBasica } from "@/lib/encaje";
 import type { Visitante, UsuarioSesion } from "@/server/auth/session";
 import { puedeVerContacto } from "@/server/auth/session";
@@ -15,7 +17,7 @@ export type ResumenPerfilPropio =
       foto: string | null;
       sectorCodigo: string;
       conexiones: number;
-      visitas: number | null;
+      visitas: number;
     }
   | {
       tipo: "EMPRESA";
@@ -24,7 +26,13 @@ export type ResumenPerfilPropio =
       foto: string | null;
       sectores: { codigo: string; nombre: string }[];
       verificada: boolean;
-      visitas: number | null;
+      visitas: number;
+      /**
+       * Gente esperando respuesta en sus búsquedas abiertas: postulaciones
+       * sin decidir (ENVIADA o VISTA). Haberlas abierto no es haberlas
+       * resuelto, así que el número solo baja al aceptar o descartar.
+       */
+      postulacionesPendientes: number;
     };
 
 export async function obtenerResumenPerfilPropio(
@@ -40,10 +48,7 @@ export async function obtenerResumenPerfilPropio(
     const conexiones = await db.conexion.count({
       where: { estado: "ACEPTADA", OR: [{ solicitanteId: perfil.id }, { receptorId: perfil.id }] },
     });
-    const visitas =
-      usuario.plan === "PREMIUM"
-        ? await db.visitaPerfil.count({ where: { perfilProfesionalId: perfil.id } })
-        : null;
+    const visitas = await db.visitaPerfil.count({ where: { perfilProfesionalId: perfil.id } });
 
     return {
       tipo: "PROFESIONAL",
@@ -69,8 +74,15 @@ export async function obtenerResumenPerfilPropio(
   });
   if (!empresa) return null;
 
-  const visitas =
-    usuario.plan === "PREMIUM" ? await db.visitaPerfil.count({ where: { empresaId: empresa.id } }) : null;
+  const [visitas, postulacionesPendientes] = await Promise.all([
+    db.visitaPerfil.count({ where: { empresaId: empresa.id } }),
+    db.postulacion.count({
+      where: {
+        estado: { in: ["ENVIADA", "VISTA"] },
+        busqueda: { empresaId: empresa.id, estado: "ABIERTA" },
+      },
+    }),
+  ]);
 
   return {
     tipo: "EMPRESA",
@@ -80,6 +92,7 @@ export async function obtenerResumenPerfilPropio(
     sectores: empresa.sectores.map((s) => s.sector),
     verificada: empresa.verificada,
     visitas,
+    postulacionesPendientes,
   };
 }
 

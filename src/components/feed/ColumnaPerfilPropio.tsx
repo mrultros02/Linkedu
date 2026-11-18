@@ -62,17 +62,12 @@ export function ColumnaPerfilPropio({
             <dt className="text-slate-600">Conexiones</dt>
             <dd className="font-medium text-slate-900">{resumen.conexiones}</dd>
           </div>
-          {resumen.visitas !== null ? (
-            <div className="flex justify-between">
-              <dt className="text-slate-600">Visitas a tu perfil</dt>
-              <dd className="font-medium text-slate-900">
-                <Link href="/visitas" className="text-brand-700 hover:underline">
-                  {resumen.visitas}
-                  <span className="sr-only"> — ver quién ha visto tu perfil</span>
-                </Link>
-              </dd>
-            </div>
-          ) : null}
+          <FilaResumen
+            etiqueta="Visitas a tu perfil"
+            valor={resumen.visitas}
+            ruta="/visitas"
+            descripcionEnlace="ver quién ha visto tu perfil"
+          />
         </dl>
         <VerMiPerfil ruta={rutaPerfilPropio} />
         <BotonEnlace href="/mis-postulaciones" variante="secundario" className="w-full">
@@ -99,20 +94,71 @@ export function ColumnaPerfilPropio({
           <EtiquetaSector key={sector.codigo} codigo={sector.codigo} nombre={sector.nombre} />
         ))}
       </div>
-      {resumen.visitas !== null ? (
-        <p className="border-t border-slate-100 pt-3 text-sm">
-          <span className="text-slate-600">Visitas a tu perfil: </span>
-          <Link href="/visitas" className="font-medium text-brand-700 hover:underline">
-            {resumen.visitas}
-            <span className="sr-only"> — ver quién ha visto tu perfil</span>
-          </Link>
-        </p>
-      ) : null}
+      {/* Resumen de la empresa: lo que ha pasado en su perfil y lo que tiene
+          esperando respuesta, cada cosa con su pantalla a un toque. */}
+      <dl className="space-y-1 border-t border-slate-100 pt-3 text-sm">
+        <FilaResumen
+          etiqueta="Visitas a tu perfil"
+          valor={resumen.visitas}
+          ruta="/visitas"
+          descripcionEnlace="ver quién ha visto tu perfil"
+        />
+        <FilaResumen
+          etiqueta="Postulaciones recibidas"
+          valor={resumen.postulacionesPendientes}
+          ruta="/busquedas"
+          descripcionEnlace="ver las postulaciones de tus búsquedas"
+          destacar={resumen.postulacionesPendientes > 0}
+        />
+      </dl>
       <VerMiPerfil ruta={rutaPerfilPropio} />
       <BotonEnlace href="/busquedas" variante="secundario" className="w-full">
         Mis búsquedas
       </BotonEnlace>
     </Tarjeta>
+  );
+}
+
+/**
+ * Una fila del resumen de la tarjeta: etiqueta a la izquierda, número a la
+ * derecha, y toda la fila es el enlace. `min-h-11` porque es un objetivo
+ * táctil de pleno derecho (docs/guia-visual.md), aunque parezca una línea de
+ * texto. Con `destacar`, el número sale en pastilla de marca: es el mismo
+ * aviso de "hay algo esperándote" que el de mensajes sin leer.
+ */
+function FilaResumen({
+  etiqueta,
+  valor,
+  ruta,
+  descripcionEnlace,
+  destacar = false,
+}: {
+  etiqueta: string;
+  valor: number;
+  ruta: string;
+  /** Lo que se añade al enlace para quien usa lector de pantalla. */
+  descripcionEnlace: string;
+  destacar?: boolean;
+}) {
+  return (
+    <div>
+      <Link
+        href={ruta}
+        className="flex min-h-11 items-center justify-between gap-2 rounded-lg hover:underline"
+      >
+        <dt className="text-slate-600">{etiqueta}</dt>
+        <dd className={destacar ? "" : "font-medium text-slate-900"}>
+          {destacar ? (
+            <span className="rounded-full bg-brand-700 px-2 py-0.5 text-xs font-semibold text-white">
+              {valor}
+            </span>
+          ) : (
+            valor
+          )}
+          <span className="sr-only"> — {descripcionEnlace}</span>
+        </dd>
+      </Link>
+    </div>
   );
 }
 

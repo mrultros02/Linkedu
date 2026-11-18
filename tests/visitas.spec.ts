@@ -40,16 +40,23 @@ test.describe("Quién ha visto tu perfil", () => {
     }
   });
 
-  test("la cuenta gratuita no ve la lista: se le explica que es premium", async ({ page }) => {
+  test("la cuenta gratuita ve el número pero no la lista: se le explica que es premium", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await entrar(page, MATEO_GRATUITO);
 
-    // Ni siquiera tiene el enlace en la portada.
-    await expect(
-      page.locator("main > aside").getByRole("link", { name: /ver quién ha visto tu perfil/ }),
-    ).toHaveCount(0);
+    // El recuento sí lo ve, y el enlace también: lo premium es la lista de
+    // quién ha entrado, no el número (docs/producto.md).
+    const fila = page.locator("main > aside").getByRole("link", { name: /Visitas a tu perfil/ });
+    await expect(fila).toBeVisible();
 
-    await page.goto("/visitas");
+    const visitas = consultar(`
+      SELECT count(*) FROM visitas_perfil v
+      JOIN perfiles_profesionales pp ON pp.id = v."perfilProfesionalId"
+      JOIN "user" u ON u.id = pp."userId" WHERE u.email = '${MATEO_GRATUITO}'
+    `);
+    await expect(fila).toContainText(visitas);
+
+    await fila.click();
     await expect(page.getByText("Es una función del plan premium")).toBeVisible();
 
     // Y no se le escapa ningún nombre de visitante.

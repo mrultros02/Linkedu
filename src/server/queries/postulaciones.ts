@@ -19,8 +19,12 @@ export type BusquedaDeEmpresa = {
   sector: { codigo: string; nombre: string };
   habilidades: HabilidadBasica[];
   totalPostulaciones: number;
-  /** Postulaciones que la empresa todavía no ha abierto (estado ENVIADA). */
-  sinVer: number;
+  /**
+   * Postulaciones sin decidir (ENVIADA o VISTA): gente esperando respuesta.
+   * No es lo mismo que "sin abrir": abrir la lista las marca como vistas,
+   * pero eso no las resuelve. El número solo baja al aceptar o descartar.
+   */
+  pendientes: number;
 };
 
 export type PostulacionDetalle = {
@@ -82,7 +86,7 @@ export async function listarBusquedasDeEmpresa(
       sector: { select: { codigo: true, nombre: true } },
       habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
       _count: { select: { postulaciones: true } },
-      postulaciones: { where: { estado: "ENVIADA" }, select: { id: true } },
+      postulaciones: { where: { estado: { in: ["ENVIADA", "VISTA"] } }, select: { id: true } },
     },
   });
 
@@ -96,7 +100,7 @@ export async function listarBusquedasDeEmpresa(
     sector: fila.sector,
     habilidades: fila.habilidadesRequeridas.map((h) => h.habilidad),
     totalPostulaciones: fila._count.postulaciones,
-    sinVer: fila.postulaciones.length,
+    pendientes: fila.postulaciones.length,
   }));
 }
 
@@ -198,7 +202,7 @@ export async function obtenerBusquedaDeEmpresa(
       ),
     );
 
-  const sinVer = postulaciones.filter((p) => p.estado === "ENVIADA").length;
+  const pendientes = postulaciones.filter((p) => p.estado === "ENVIADA" || p.estado === "VISTA").length;
 
   return {
     busqueda: {
@@ -211,7 +215,7 @@ export async function obtenerBusquedaDeEmpresa(
       sector: fila.sector,
       habilidades: exigidas,
       totalPostulaciones: postulaciones.length,
-      sinVer,
+      pendientes,
     },
     postulaciones,
   };

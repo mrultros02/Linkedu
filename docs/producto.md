@@ -90,7 +90,8 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - **Precio provisional**: **15 €/mes** (cifra orientativa, por revisar con el especialista de modelo de negocio).
   - **Funciones premium decididas**: ver **quién ha visto tu perfil**; para empresas, **100 conversaciones nuevas al mes** en lugar de 15.
   - Otras funciones premium al estilo de LinkedIn: por proponer (especialista de modelo de negocio).
-- **"Quién ha visto tu perfil"**: la cuenta premium ve la **lista** de quién ha entrado y cuándo, y el recuento en su tarjeta de la portada. A una cuenta gratuita **no se le enseña ni el número**: enseñarlo sería usar el dato de otra persona como reclamo para vender el plan. Las visitas de quien entra como invitado no se registran, porque no hay nombre que guardar.
+- **"Quién ha visto tu perfil"**: **el número de visitas lo ve cualquier cuenta** en su tarjeta de la portada; lo que es premium es la **lista** de quién ha entrado y cuándo. Al pulsar el número, una cuenta gratuita llega a la pantalla que le explica qué se gana con premium. Las visitas de quien entra como invitado no se registran, porque no hay nombre que guardar.
+- **Resumen de la tarjeta de una empresa**: bajo sus sectores, dos filas con lo que ha pasado en su perfil y lo que tiene esperando respuesta — **visitas a tu perfil** (lleva a la lista) y **postulaciones recibidas** (lleva a sus búsquedas). **Pendiente** es quien espera respuesta: una postulación cuenta como pendiente hasta que se acepta o se descarta, aunque la empresa ya la haya abierto. Si hay pendientes, el número destaca.
 - **Mercado inicial**: **España, en español**. Conviene preparar el código para varios idiomas desde el principio.
 - **Stack técnico**: Next.js + TypeScript + Tailwind + PostgreSQL + Prisma.
 

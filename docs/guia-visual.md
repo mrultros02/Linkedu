@@ -443,6 +443,14 @@ Versión condensada de la "Tarjeta de perfil" de más arriba, pensada para la co
 - **La foto y el nombre son un enlace al perfil público propio** (`group` + `group-hover:underline` en el nombre), y debajo de todo hay un **botón secundario a ancho completo "Ver mi perfil"**: el enlace de la cabecera lo encuentra quien lo intuye, el botón lo ve todo el mundo.
 - Invitado: no hay mini-tarjeta de perfil — se sustituye por una invitación a registrarse con el mismo patrón que el resto de la pantalla (beneficio concreto + botón primario "Crear cuenta"), nunca un hueco vacío ni un bloqueo.
 
+### Resumen de la tarjeta de perfil propio
+
+Bajo los datos de identidad, un `<dl>` de filas "etiqueta a la izquierda, número a la derecha". **Toda la fila es el enlace**, con `min-h-11`: parece una línea de texto, pero es un objetivo táctil de pleno derecho.
+
+- Profesional: conexiones y visitas a su perfil.
+- Empresa: visitas a su perfil y postulaciones recibidas.
+- Cuando hay algo esperando respuesta (postulaciones pendientes), el número va en **pastilla de marca** (`rounded-full bg-brand-700 text-white`), el mismo aviso que los mensajes sin leer. Con cero, número normal y sin pastilla: una pastilla con un cero llama la atención sobre nada.
+
 ### Sugerencias (debajo de mi perfil, en la columna derecha)
 
 Hasta tres bloques, siempre en este orden porque el primero es el diferenciador del producto:

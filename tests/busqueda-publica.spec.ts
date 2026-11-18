@@ -33,6 +33,10 @@ test.describe("Búsqueda abierta desde el perfil de la empresa", () => {
           SELECT pp.id FROM perfiles_profesionales pp JOIN "user" u ON u.id = pp."userId"
           WHERE u.email = '${RUBEN}')
     `);
+    // Abrir la búsqueda como su dueña marca como vistas las que estaban sin
+    // abrir: se devuelve al estado del seed para no arrastrarlo a la
+    // siguiente ejecución.
+    consultar(`UPDATE postulaciones SET estado = 'ENVIADA' WHERE id = 'post-diego-k8s'`);
   });
 
   test("un formador abre la búsqueda desde el perfil de la empresa y se postula", async ({ page }) => {

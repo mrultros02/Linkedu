@@ -47,7 +47,8 @@ export default async function MisBusquedas() {
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
       <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis búsquedas</h1>
       <p className="mt-1 text-slate-600">
-        Quién se ha postulado a cada una, ordenado por encaje.
+        Quién se ha postulado a cada una, ordenado por encaje. Pendiente es quien espera respuesta:
+        hasta que la aceptas o la descartas.
       </p>
 
       {busquedas.length === 0 ? (
@@ -69,10 +70,10 @@ export default async function MisBusquedas() {
                   <h2 className="font-display text-lg font-semibold text-slate-900">
                     {busqueda.titulo}
                   </h2>
-                  {busqueda.sinVer > 0 ? (
+                  {busqueda.pendientes > 0 ? (
                     <span className="shrink-0 rounded-full bg-brand-700 px-2 py-0.5 text-xs font-semibold text-white">
-                      {busqueda.sinVer}
-                      <span className="sr-only"> postulaciones sin ver</span>
+                      {busqueda.pendientes}
+                      <span className="sr-only"> postulaciones pendientes de decidir</span>
                     </span>
                   ) : null}
                 </div>
@@ -95,6 +96,14 @@ export default async function MisBusquedas() {
                   {busqueda.totalPostulaciones === 1
                     ? "1 postulación"
                     : `${busqueda.totalPostulaciones} postulaciones`}
+                  {busqueda.pendientes > 0 ? (
+                    <span className="font-semibold text-brand-700">
+                      {" · "}
+                      {busqueda.pendientes === 1
+                        ? "1 pendiente de decidir"
+                        : `${busqueda.pendientes} pendientes de decidir`}
+                    </span>
+                  ) : null}
                 </p>
               </Link>
             </li>
