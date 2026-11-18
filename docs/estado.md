@@ -45,7 +45,7 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 - **Proyecto base**: Next 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, Prisma 7.10.1, PostgreSQL 18.6 en Docker. Versiones fijas a propósito; ver `docs/decisiones-tecnicas.md` antes de actualizar nada.
 - **Cuentas** con Better Auth: registro de profesional y de empresa, inicio de sesión, confirmación de correo (el enlace se imprime en la consola del servidor) y verificación de empresa por dominio.
 - **Modelo de datos completo** (29 tablas) y datos iniciales idempotentes.
-- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada. En el feed, la **franja verde** dice que lo publica una empresa y el **fondo verde** que esa búsqueda encaja contigo (umbral del 50 %, `ENCAJE_DESTACADO`); por debajo, tarjeta normal, nunca roja ni ámbar.
+- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. **Toda la interfaz trata de tú**, también a las empresas (sección 1 de la guía, con el `grep` que lo comprueba). Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada. En el feed, la **franja verde** dice que lo publica una empresa y el **fondo verde** que esa búsqueda encaja contigo (umbral del 50 %, `ENCAJE_DESTACADO`); por debajo, tarjeta normal, nunca roja ni ámbar.
 - **Armazón**: sin sesión la primera pantalla es `/entrar`; modo invitado por cookie; buscador global con desplegable de sector que viaja en la URL (`?sector=`) y filtra feed y búsqueda a la vez.
 - **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. La tarjeta de una búsqueda abierta enseña el título de lo que se busca y lleva a su pantalla. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
 - **Vista de perfil** de profesional y de empresa, enlazada desde el feed y las sugerencias.
@@ -77,9 +77,22 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 
 Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pendientes de la primera versión.
 
+## Revisado de punta a punta (2026-11-18)
+
+Repaso final de textos, enlaces, pantallas vacías y consola, leyendo el código y recorriendo la aplicación con las cuentas de prueba:
+
+- **Cero errores y avisos de consola** en ~35 pantallas con 6 tipos de cuenta (incluido el invitado).
+- **Los 32 enlaces internos que se pintan resuelven**, también los dinámicos; ninguna ancla huérfana.
+- **Textos**: sin mezclas de inglés y sin el mismo concepto con dos nombres. El trato de "vosotros" que quedaba en el registro y en la edición de empresa está unificado a tú.
+- **Estados vacíos**: todos los alcanzables dicen qué pasa y qué hacer después.
+
+Quedó sin tocar, por decisión: que los bloques opcionales de un perfil (cursos, alianzas, habilidades, certificaciones) desaparezcan en vez de anunciar que están vacíos.
+
 ## A medias o pendiente de decidir
 
 - **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
+- **Tres estados vacíos no se pueden ver con los datos del seed**: `/visitas` sin visitas, `/busquedas` sin búsquedas y el perfil de una empresa sin búsquedas abiertas (las cuatro tienen alguna). Es código que nadie ve funcionar y que ninguna prueba cubre; el tercero se comprobó a mano, cerrando una búsqueda y devolviéndola a su sitio.
+- **Bloques opcionales que desaparecen en vez de decir que están vacíos**: cursos y alianzas en el perfil de empresa, habilidades, certificaciones y cursos en el de profesional. Señalado en la revisión final y dejado así a propósito: son bloques secundarios, no lo que la persona fue a buscar.
 - **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **7 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 5 siguen con iniciales** (Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva. La imagen se lee siempre de donde vive —`Empresa.logo` o `PerfilProfesional.foto`—, **nunca de `User.image`**, que el registro no rellena.
 - **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
