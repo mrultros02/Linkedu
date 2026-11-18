@@ -40,6 +40,8 @@ export type PublicacionFeed = {
         id: string;
         titulo: string;
         estado: string;
+        /** La pone la empresa al publicar la búsqueda; puede no indicarla. */
+        modalidad: string | null;
         habilidades: HabilidadBasica[];
         encaje: Encaje | null;
         yaPostulado: boolean;
@@ -178,6 +180,7 @@ export async function obtenerFeed(opciones: {
             id: true,
             titulo: true,
             estado: true,
+            modalidad: true,
             habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
             postulaciones: { select: { perfilProfesionalId: true } },
           },
@@ -253,6 +256,7 @@ export async function obtenerFeed(opciones: {
             id: fila.busqueda.id,
             titulo: fila.busqueda.titulo,
             estado: fila.busqueda.estado,
+            modalidad: fila.busqueda.modalidad,
             habilidades: fila.busqueda.habilidadesRequeridas.map((h) => h.habilidad),
             encaje,
             yaPostulado:

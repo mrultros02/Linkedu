@@ -44,6 +44,8 @@ enum NivelHabilidad {
   EXPERTO
 }
 
+/// La modalidad la decide quien pone el curso o la búsqueda, no el formador:
+/// vive en `Curso` y en `Busqueda`, nunca en `PerfilProfesional`.
 enum Modalidad {
   PRESENCIAL
   ONLINE
@@ -113,7 +115,6 @@ model PerfilProfesional {
   foto      String?
 
   disponibilidad Disponibilidad    @default(DISPONIBLE)
-  modalidades    Modalidad[]
   /// Control de visibilidad del perfil (skill rgpd-privacidad): quién puede verlo.
   visibilidad    VisibilidadPerfil @default(PUBLICO)
 

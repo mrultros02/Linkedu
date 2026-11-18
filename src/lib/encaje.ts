@@ -43,3 +43,18 @@ export function resumenEncaje(encaje: Encaje): string | null {
   const falta = nombres.length === 1 ? `te falta ${nombres[0]}` : `te faltan ${nombres.join(", ")}`;
   return `${base}, ${falta}`;
 }
+
+/**
+ * Orden de la búsqueda: "primero quien más encaja" (docs/producto.md). Vive
+ * aquí, junto al cálculo, para que no haya dos criterios de orden distintos.
+ * Sin habilidades exigidas no hay encaje y manda el alfabético, así la lista
+ * no cambia de un refresco a otro.
+ */
+export function compararPorEncaje(
+  a: { encaje: Encaje; nombre: string },
+  b: { encaje: Encaje; nombre: string },
+): number {
+  const diferencia = (b.encaje.porcentaje ?? 0) - (a.encaje.porcentaje ?? 0);
+  if (diferencia !== 0) return diferencia;
+  return a.nombre.localeCompare(b.nombre, "es");
+}

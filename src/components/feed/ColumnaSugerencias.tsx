@@ -9,9 +9,13 @@ import { Tarjeta } from "@/components/ui/Tarjeta";
 import type { Sugerencias } from "@/server/queries/sugerencias";
 import { enviarSolicitudConexion, seguirEmpresa } from "@/server/actions/relaciones";
 
-// Columna derecha: sugerencias del sector propio (docs/producto.md). El
-// bloque 1 (búsquedas en las que encajo) es el diferenciador del producto y
-// va primero; los otros dos se dejan como listas sencillas.
+// Parte baja de la columna derecha: sugerencias del sector propio
+// (docs/producto.md). El bloque 1 (búsquedas en las que encajo) es el
+// diferenciador del producto y va primero; los otros dos son listas sencillas.
+//
+// Una cuenta de empresa ve las mismas listas SIN botones (`conAcciones`):
+// conectar y seguir son acciones de profesional. Su acción natural sobre un
+// formador —escribirle— llega con la mensajería.
 export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }) {
   const sinSugerencias =
     sugerencias.busquedas.length === 0 && sugerencias.formadores.length === 0 && sugerencias.empresas.length === 0;
@@ -19,8 +23,9 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
   if (sinSugerencias) {
     return (
       <Tarjeta>
-        <p className="text-sm text-slate-500">
-          Las sugerencias de tu sector aparecen aquí para las cuentas de profesional.
+        <p className="text-sm text-slate-600">
+          Todavía no hay nadie más de tu sector que sugerirte. Aparecerán aquí en cuanto se
+          registren.
         </p>
       </Tarjeta>
     );
@@ -61,12 +66,14 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
                     <p className="truncate text-xs text-slate-500">{formador.titular}</p>
                   </div>
                 </Link>
-                <form action={enviarSolicitudConexion}>
-                  <input type="hidden" name="perfilProfesionalId" value={formador.perfilProfesionalId} />
-                  <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
-                    Conectar
-                  </Boton>
-                </form>
+                {sugerencias.conAcciones ? (
+                  <form action={enviarSolicitudConexion}>
+                    <input type="hidden" name="perfilProfesionalId" value={formador.perfilProfesionalId} />
+                    <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
+                      Conectar
+                    </Boton>
+                  </form>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -92,12 +99,14 @@ export function ColumnaSugerencias({ sugerencias }: { sugerencias: Sugerencias }
                     {empresa.sectorCodigo ? <EtiquetaSector codigo={empresa.sectorCodigo} /> : null}
                   </div>
                 </Link>
-                <form action={seguirEmpresa}>
-                  <input type="hidden" name="empresaId" value={empresa.id} />
-                  <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
-                    Seguir
-                  </Boton>
-                </form>
+                {sugerencias.conAcciones ? (
+                  <form action={seguirEmpresa}>
+                    <input type="hidden" name="empresaId" value={empresa.id} />
+                    <Boton type="submit" variante="secundario" className="px-2.5 py-1 text-xs">
+                      Seguir
+                    </Boton>
+                  </form>
+                ) : null}
               </li>
             ))}
           </ul>

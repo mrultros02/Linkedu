@@ -1,9 +1,13 @@
 // Columna derecha de la portada: sugerencias del sector propio.
-// El diferenciador del producto es el bloque 1 (búsquedas en las que encajo,
-// con su porcentaje): se calcula siempre con `calcularEncaje`, nunca a mano.
+// Para un profesional, el bloque 1 (búsquedas en las que encajo, con su
+// porcentaje) es el diferenciador del producto y va primero; se calcula
+// siempre con `calcularEncaje`, nunca a mano.
+// Para una empresa no hay bloque de encaje —a una empresa no se le exigen
+// habilidades—, pero sí lo que vino a buscar: formadores de su sector.
 import { calcularEncaje, type HabilidadBasica } from "@/lib/encaje";
 import type { UsuarioSesion } from "@/server/auth/session";
 import { db } from "@/server/db";
+import { visibilidadesPermitidas } from "@/server/queries/visibilidad";
 
 export type BusquedaSugerida = {
   id: string;
@@ -33,19 +37,28 @@ export type Sugerencias = {
   busquedas: BusquedaSugerida[];
   formadores: FormadorSugerido[];
   empresas: EmpresaSugerida[];
+  /**
+   * Si quien mira puede conectar y seguir desde aquí. Solo las cuentas de
+   * profesional: conectar es entre profesionales y seguir empresas es cosa
+   * suya (`src/server/actions/relaciones.ts`). Una empresa ve las mismas
+   * listas sin botones; su acción natural, escribir, llega con la mensajería.
+   */
+  conAcciones: boolean;
 };
 
-const VACIAS: Sugerencias = { busquedas: [], formadores: [], empresas: [] };
+const VACIAS: Sugerencias = { busquedas: [], formadores: [], empresas: [], conAcciones: false };
 
-/**
- * Sugerencias para la cuenta del visitante. El bloque de encaje solo tiene
- * sentido para cuentas de profesional (es a quien se le exigen habilidades);
- * una cuenta de empresa recibe listas vacías por ahora: es una simplificación
- * consciente para priorizar el bloque 1, que es el diferenciador del producto.
- */
+/** Cuántas se sugieren de cada cosa: es una columna lateral, no un listado. */
+const POR_BLOQUE = 5;
+
 export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise<Sugerencias> {
-  if (!usuario || usuario.tipoCuenta !== "PROFESIONAL") return VACIAS;
+  if (!usuario) return VACIAS;
+  return usuario.tipoCuenta === "PROFESIONAL"
+    ? sugerenciasDeProfesional(usuario)
+    : sugerenciasDeEmpresa(usuario);
+}
 
+async function sugerenciasDeProfesional(usuario: UsuarioSesion): Promise<Sugerencias> {
   const perfil = await db.perfilProfesional.findUnique({
     where: { userId: usuario.id },
     select: {
@@ -66,6 +79,7 @@ export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise
     ...perfil.conexionesRecibidas.map((c) => c.solicitanteId),
   ];
   const seguidasIds = perfil.empresasSeguidas.map((s) => s.empresaId);
+  const visibilidades = await visibilidadesPermitidas({ tipo: "usuario", usuario });
 
   const [busquedasAbiertas, formadoresRaw, empresasRaw] = await Promise.all([
     db.busqueda.findMany({
@@ -80,7 +94,11 @@ export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise
       take: 20,
     }),
     db.perfilProfesional.findMany({
-      where: { sectorId: perfil.sectorId, id: { notIn: relacionadosIds } },
+      where: {
+        sectorId: perfil.sectorId,
+        id: { notIn: relacionadosIds },
+        visibilidad: { in: visibilidades },
+      },
       select: {
         id: true,
         titular: true,
@@ -88,7 +106,7 @@ export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise
         sector: { select: { codigo: true } },
         user: { select: { name: true, image: true } },
       },
-      take: 5,
+      take: POR_BLOQUE,
     }),
     db.empresa.findMany({
       where: { id: { notIn: seguidasIds }, sectores: { some: { sectorId: perfil.sectorId } } },
@@ -100,7 +118,7 @@ export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise
         sectores: { select: { sector: { select: { codigo: true } } }, take: 1 },
         user: { select: { image: true } },
       },
-      take: 5,
+      take: POR_BLOQUE,
     }),
   ]);
 
@@ -116,23 +134,103 @@ export async function obtenerSugerencias(usuario: UsuarioSesion | null): Promise
       ).porcentaje,
     }))
     .sort((a, b) => (b.porcentaje ?? 0) - (a.porcentaje ?? 0))
-    .slice(0, 5);
+    .slice(0, POR_BLOQUE);
 
-  const formadores: FormadorSugerido[] = formadoresRaw.map((f) => ({
-    perfilProfesionalId: f.id,
-    nombre: f.user.name,
-    titular: f.titular,
-    foto: f.foto ?? f.user.image,
-    sectorCodigo: f.sector.codigo,
-  }));
+  return {
+    busquedas,
+    formadores: formadoresRaw.map(mapearFormador),
+    empresas: empresasRaw.map(mapearEmpresa),
+    conAcciones: true,
+  };
+}
 
-  const empresas: EmpresaSugerida[] = empresasRaw.map((e) => ({
-    id: e.id,
-    nombre: e.nombre,
-    foto: e.logo ?? e.user.image,
-    verificada: e.verificada,
-    sectorCodigo: e.sectores[0]?.sector.codigo ?? null,
-  }));
+/**
+ * Una empresa ve formadores de sus sectores (es a lo que viene) y otras
+ * empresas de su sector a las que todavía no sigue. Sin bloque de encaje:
+ * el encaje mide cuánto cumple un profesional lo que pide una empresa, así
+ * que no tiene sentido aplicado a la empresa misma.
+ */
+async function sugerenciasDeEmpresa(usuario: UsuarioSesion): Promise<Sugerencias> {
+  const empresa = await db.empresa.findUnique({
+    where: { userId: usuario.id },
+    select: {
+      id: true,
+      sectores: { select: { sectorId: true } },
+      siguiendo: { select: { seguidaId: true } },
+    },
+  });
+  if (!empresa) return VACIAS;
 
-  return { busquedas, formadores, empresas };
+  const sectorIds = empresa.sectores.map((s) => s.sectorId);
+  if (sectorIds.length === 0) return VACIAS;
+
+  const yaSeguidas = [empresa.id, ...empresa.siguiendo.map((s) => s.seguidaId)];
+  const visibilidades = await visibilidadesPermitidas({ tipo: "usuario", usuario });
+
+  const [formadoresRaw, empresasRaw] = await Promise.all([
+    db.perfilProfesional.findMany({
+      where: { sectorId: { in: sectorIds }, visibilidad: { in: visibilidades } },
+      select: {
+        id: true,
+        titular: true,
+        foto: true,
+        sector: { select: { codigo: true } },
+        user: { select: { name: true, image: true } },
+      },
+      orderBy: { user: { name: "asc" } },
+      take: POR_BLOQUE,
+    }),
+    db.empresa.findMany({
+      where: { id: { notIn: yaSeguidas }, sectores: { some: { sectorId: { in: sectorIds } } } },
+      select: {
+        id: true,
+        nombre: true,
+        logo: true,
+        verificada: true,
+        sectores: { select: { sector: { select: { codigo: true } } }, take: 1 },
+        user: { select: { image: true } },
+      },
+      take: POR_BLOQUE,
+    }),
+  ]);
+
+  return {
+    busquedas: [],
+    formadores: formadoresRaw.map(mapearFormador),
+    empresas: empresasRaw.map(mapearEmpresa),
+    conAcciones: false,
+  };
+}
+
+function mapearFormador(fila: {
+  id: string;
+  titular: string;
+  foto: string | null;
+  sector: { codigo: string };
+  user: { name: string; image: string | null };
+}): FormadorSugerido {
+  return {
+    perfilProfesionalId: fila.id,
+    nombre: fila.user.name,
+    titular: fila.titular,
+    foto: fila.foto ?? fila.user.image,
+    sectorCodigo: fila.sector.codigo,
+  };
+}
+
+function mapearEmpresa(fila: {
+  id: string;
+  nombre: string;
+  logo: string | null;
+  verificada: boolean;
+  sectores: { sector: { codigo: string } }[];
+  user: { image: string | null };
+}): EmpresaSugerida {
+  return {
+    id: fila.id,
+    nombre: fila.nombre,
+    foto: fila.logo ?? fila.user.image,
+    verificada: fila.verificada,
+    sectorCodigo: fila.sectores[0]?.sector.codigo ?? null,
+  };
 }

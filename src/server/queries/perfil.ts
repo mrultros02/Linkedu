@@ -129,7 +129,6 @@ export type PerfilProfesionalDetalle = {
   ubicacion: string | null;
   sector: { codigo: string; nombre: string };
   disponibilidad: string;
-  modalidades: string[];
   habilidades: HabilidadConNivel[];
   certificaciones: CertificacionDetalle[];
   cursosImpartidos: CursoProfesionalDetalle[];
@@ -213,7 +212,6 @@ async function cargarDetallePerfilProfesional(id: string) {
       ubicacion: true,
       foto: true,
       disponibilidad: true,
-      modalidades: true,
       sector: { select: { codigo: true, nombre: true } },
       user: { select: { name: true, image: true } },
       habilidades: {
@@ -314,7 +312,6 @@ export async function obtenerVistaPerfilProfesional(
     ubicacion: fila.ubicacion,
     sector: fila.sector,
     disponibilidad: fila.disponibilidad,
-    modalidades: fila.modalidades,
     habilidades: fila.habilidades.map((h) => ({ id: h.habilidad.id, nombre: h.habilidad.nombre, nivel: h.nivel })),
     certificaciones: fila.certificaciones,
     cursosImpartidos: mapearCursosProfesional(fila.cursos, "IMPARTIDO"),

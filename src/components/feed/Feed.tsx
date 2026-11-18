@@ -1,6 +1,7 @@
-import { Paginacion } from "@/components/feed/Paginacion";
 import { TarjetaPublicacion } from "@/components/feed/TarjetaPublicacion";
+import { Paginacion } from "@/components/ui/Paginacion";
 import { Tarjeta } from "@/components/ui/Tarjeta";
+import { PARAM_PAGINA, PARAM_SECTOR } from "@/lib/filtro-sector";
 import type { CodigoSector } from "@/lib/sectores";
 import type { ResultadoFeed } from "@/server/queries/feed";
 import type { Visitante } from "@/server/auth/session";
@@ -28,12 +29,25 @@ export function Feed({
     );
   }
 
+  // Al cambiar de página se conserva el sector elegido en la barra superior.
+  function href(numero: number): string {
+    const params = new URLSearchParams();
+    if (sector) params.set(PARAM_SECTOR, sector);
+    params.set(PARAM_PAGINA, String(numero));
+    return `/?${params.toString()}`;
+  }
+
   return (
     <div className="space-y-4">
       {resultado.publicaciones.map((publicacion) => (
         <TarjetaPublicacion key={publicacion.id} publicacion={publicacion} visitante={visitante} />
       ))}
-      <Paginacion pagina={resultado.pagina} totalPaginas={resultado.totalPaginas} sector={sector} />
+      <Paginacion
+        pagina={resultado.pagina}
+        totalPaginas={resultado.totalPaginas}
+        href={href}
+        etiqueta="Paginación del feed"
+      />
     </div>
   );
 }

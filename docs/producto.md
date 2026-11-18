@@ -1,6 +1,6 @@
 # FormaLink — Documento de producto
 
-Última actualización: 2026-11-17
+Última actualización: 2026-11-18
 
 Este documento es la **única fuente de verdad** del producto. Si algo no está aquí, no está decidido.
 
@@ -13,7 +13,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 ## Diferenciadores
 
 1. **El sector es el eje**: cada empresa y profesional tiene sector, con color o icono propio; el feed y la búsqueda se filtran por él.
-2. **Perfil de formador, no de empleado**: cursos impartidos y creados, modalidades (presencial, online, bootcamp), certificaciones y disponibilidad.
+2. **Perfil de formador, no de empleado**: cursos impartidos y creados, certificaciones y disponibilidad. La **modalidad** (presencial, online, bootcamp) **no es un dato del formador**: la decide quien pone el curso o la búsqueda, así que vive en los cursos de empresa y en las búsquedas publicadas.
 3. **Empresas verificadas y alianzas** entre empresas, visibles en los perfiles.
 4. **Indicador de encaje**: cada profesional recibe una puntuación según cuánto cumple lo que pide una empresa ("4 de 5 habilidades, le falta Terraform"), visible para la empresa y para el profesional.
 
@@ -47,6 +47,8 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 - **Primera pantalla sin sesión**: el **inicio de sesión**, con un enlace **"Entrar como invitado"** debajo.
 - **Modo invitado**: puede **ver** el feed, los **perfiles públicos** y las búsquedas. **No puede** dar me gusta, comentar, conectar, seguir, escribir ni postularse: al intentarlo se le invita a crear cuenta. **No ve datos de contacto** (correo, teléfono ni web de contacto directo).
 - **Buscador global** en la barra superior, con un **desplegable de sector** (Todos + los 4 sectores). El sector elegido **filtra el feed y la búsqueda** a la vez. Las pastillas de color como forma de *elegir* sector se quedan solo en el registro; el sector sigue identificando con color, icono y nombre a cada publicación y cada perfil.
+- **Qué busca el buscador**: **solo profesionales** (formadores y creadores de contenido). Las empresas se encuentran desde el feed, las sugerencias y los perfiles, no desde el buscador. El texto libre busca por **nombre y titular** del profesional; las **habilidades se piden con casillas** de la taxonomía en `/buscar`, porque son las que alimentan el encaje. Si más adelante la búsqueda incluye empresas, serán un bloque aparte: a una empresa no se le exigen habilidades, así que no tiene encaje.
+- **Orden y filtros de la búsqueda**: primero quien más encaja y, a igual encaje, por orden alfabético (así la lista no cambia de un refresco a otro). El **encaje mínimo** es opcional y solo tiene efecto si se ha exigido alguna habilidad: sin exigencias no hay porcentaje que comparar. Un perfil **no aparece en la búsqueda de su propio dueño**.
 - **La portada es el feed social**: publicaciones de profesionales y empresas **mezcladas**, con los 4 tipos (publicaciones libres, logros, novedades de curso y búsquedas) y el orden mixto acordado. Las **búsquedas son un tipo más**, no el contenido principal.
 - **Portada en tres columnas**:
   - **izquierda**: tarjeta de mi perfil — foto o iniciales, nombre, titular, sector, número de conexiones y, si soy premium, las visitas a mi perfil. Para el invitado, esta columna **invita a registrarse**;
@@ -74,7 +76,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Área | Qué incluye |
 |---|---|
 | Cuentas | Registro e inicio de sesión con email y contraseña; tipo de cuenta: profesional o empresa |
-| Perfil de profesional | Ver y editar: titular, sector, habilidades con nivel, certificaciones, cursos impartidos y creados, modalidades, disponibilidad |
+| Perfil de profesional | Ver y editar: titular, sector, habilidades con nivel, certificaciones, cursos impartidos y creados, disponibilidad |
 | Perfil de empresa | Ver y editar: descripción, sectores, cursos, distintivo de verificación, alianzas, búsquedas abiertas |
 | Feed | Es la **portada**. Crear y ver los 4 tipos de publicación mezclados; me gusta y comentarios; orden mixto (cronológico, relevancia y habilidades); filtro por sector desde el buscador de la barra superior |
 | Portada | Tres columnas: mi perfil, compositor y feed, sugerencias de mi sector. Una columna y barra inferior en móvil |

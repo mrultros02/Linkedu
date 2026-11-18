@@ -8,15 +8,10 @@ import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { BarraEncaje } from "@/components/ui/IndicadorEncaje";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { estiloSector } from "@/lib/sectores";
+import { nombreModalidad } from "@/lib/modalidades";
 import type { Visitante } from "@/server/auth/session";
 import { seguirEmpresa } from "@/server/actions/relaciones";
 import type { VistaEmpresa } from "@/server/queries/perfil";
-
-const MODALIDADES: Record<string, string> = {
-  PRESENCIAL: "Presencial",
-  ONLINE: "Online",
-  BOOTCAMP: "Bootcamp",
-};
 
 function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
   if (vista.propia) return null;
@@ -93,6 +88,11 @@ export function EmpresaPantalla({ vista, visitante }: { vista: VistaEmpresa; vis
             {empresa.busquedasAbiertas.map((busqueda) => (
               <li key={busqueda.id} className="rounded-xl border border-slate-200 p-3">
                 <p className="font-medium text-slate-900">{busqueda.titulo}</p>
+                {busqueda.modalidad ? (
+                  <p className="text-xs font-medium uppercase tracking-wide text-slate-600">
+                    {nombreModalidad(busqueda.modalidad)}
+                  </p>
+                ) : null}
                 <p className="text-sm text-slate-600">{busqueda.descripcion}</p>
                 {busqueda.habilidades.length > 0 ? (
                   <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -124,7 +124,7 @@ export function EmpresaPantalla({ vista, visitante }: { vista: VistaEmpresa; vis
             {empresa.cursos.map((curso) => (
               <li key={curso.id} className="rounded-xl bg-slate-50 p-3">
                 <p className="font-medium text-slate-900">{curso.titulo}</p>
-                <p className="text-sm text-slate-600">{MODALIDADES[curso.modalidad] ?? curso.modalidad}</p>
+                <p className="text-sm text-slate-600">{nombreModalidad(curso.modalidad)}</p>
                 {curso.descripcion ? <p className="mt-1 text-sm text-slate-600">{curso.descripcion}</p> : null}
               </li>
             ))}

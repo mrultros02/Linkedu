@@ -78,3 +78,69 @@ test.describe("Accesibilidad de la portada en móvil", () => {
     }
   });
 });
+
+// La búsqueda es la segunda pantalla con formulario propio: repite aquí las
+// mismas medidas, porque romper el móvil sin darse cuenta ya ha pasado
+// (docs/estado.md). Se mira con habilidades exigidas puestas, que es el
+// estado con más controles en pantalla.
+test.describe("Accesibilidad de la búsqueda en móvil", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const RUTA = "/buscar?sector=cloud-devops&habilidad=kubernetes&habilidad=docker";
+
+  async function irABuscar(page: Page) {
+    await entrar(page);
+    await page.goto(RUTA);
+    await expect(page.getByRole("heading", { level: 1, name: "Buscar formadores" })).toBeVisible();
+  }
+
+  test("no desborda a lo ancho con los 300px de filtros y las fichas", async ({ page }) => {
+    await irABuscar(page);
+
+    const desborda = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(desborda, "la página no debe desplazarse en horizontal").toBe(false);
+  });
+
+  test("las casillas de habilidad, los chips y el desplegable llegan a 44px", async ({ page }) => {
+    await irABuscar(page);
+
+    const casilla = await page.getByRole("checkbox", { name: "Terraform" }).boundingBox();
+    // Lo táctil es la etiqueta entera (pastilla), no el cuadradito del navegador.
+    const pastilla = await page
+      .getByRole("checkbox", { name: "Terraform" })
+      .locator("..")
+      .boundingBox();
+    expect(casilla, "no se encontró la casilla de Terraform").not.toBeNull();
+    expect.soft(pastilla!.height, "alto de la pastilla de habilidad").toBeGreaterThanOrEqual(
+      MINIMO_TACTIL,
+    );
+
+    const chip = await page
+      .getByRole("link", { name: /Kubernetes[\s\S]*quitar de la búsqueda/ })
+      .boundingBox();
+    expect.soft(chip!.height, "alto del chip de habilidad exigida").toBeGreaterThanOrEqual(
+      MINIMO_TACTIL,
+    );
+
+    const minimo = await page.getByLabel("Encaje mínimo").boundingBox();
+    expect.soft(minimo!.height, "alto del desplegable de encaje mínimo").toBeGreaterThanOrEqual(
+      MINIMO_TACTIL,
+    );
+
+    const aplicar = await page.getByRole("button", { name: "Aplicar filtros" }).boundingBox();
+    expect.soft(aplicar!.height, "alto de 'Aplicar filtros'").toBeGreaterThanOrEqual(MINIMO_TACTIL);
+  });
+
+  test("el desplegable de encaje mínimo mide 16px: por debajo, el móvil hace zoom", async ({
+    page,
+  }) => {
+    await irABuscar(page);
+
+    const px = await page
+      .getByLabel("Encaje mínimo")
+      .evaluate((campo) => Number.parseFloat(getComputedStyle(campo).fontSize));
+    expect(px).toBeGreaterThanOrEqual(16);
+  });
+});

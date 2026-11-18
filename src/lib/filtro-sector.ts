@@ -16,12 +16,18 @@ export function sectorDeParametros(
   return esCodigoSector(codigo) ? codigo : null;
 }
 
+/**
+ * Tope del texto buscado. Nadie busca a una persona por 200 caracteres, y así
+ * una URL con un texto enorme no llega al `contains` de la consulta.
+ */
+export const MAXIMO_TEXTO = 100;
+
 export function textoDeParametros(
   params: Record<string, string | string[] | undefined> | undefined,
 ): string {
   const valor = params?.[PARAM_BUSQUEDA];
   const texto = Array.isArray(valor) ? valor[0] : valor;
-  return (texto ?? "").trim();
+  return (texto ?? "").trim().slice(0, MAXIMO_TEXTO);
 }
 
 /** Construye una URL conservando el sector elegido. */

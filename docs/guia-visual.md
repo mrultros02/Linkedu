@@ -1,6 +1,6 @@
 # Guía visual de FormaLink
 
-Última actualización: 2026-11-17
+Última actualización: 2026-11-18
 
 Esta guía define cómo se ve FormaLink. Es la fuente para `frontend-dev` a la hora de construir pantallas: aplica los tokens y componentes de aquí sin necesidad de volver a preguntar. Si algo no está aquí, se consulta a `especialista-diseno` antes de inventarlo.
 
@@ -318,21 +318,37 @@ Toda acción que pide cuenta — me gusta, comentar, conectar, seguir, publicar,
 
 Para la columna izquierda del invitado (ver más abajo) y para la tarjeta del compositor, la invitación sube de categoría a botón primario (`Boton`), porque ahí es la llamada a la acción principal de la pantalla, no una acción secundaria dentro de una publicación.
 
-### Tarjeta de perfil propio (columna izquierda, versión mini)
+### Tarjeta de perfil propio (arriba de la columna derecha, versión mini)
 
-Versión condensada de la "Tarjeta de perfil" de más arriba, pensada para la columna lateral de 240px de la portada:
+Versión condensada de la "Tarjeta de perfil" de más arriba, pensada para la columna lateral de 300px de la portada:
 
 - Con sesión: franja de sector `h-2` a sangre (se cancela el padding de `Tarjeta` con `-m-4 sm:-m-6` para que la franja llegue al borde) + avatar 64px (`tamano="lg"`) + nombre + titular + pill de sector + conexiones; en cuenta premium, además, visitas al perfil.
+- **La foto y el nombre son un enlace al perfil público propio** (`group` + `group-hover:underline` en el nombre), y debajo de todo hay un **botón secundario a ancho completo "Ver mi perfil"**: el enlace de la cabecera lo encuentra quien lo intuye, el botón lo ve todo el mundo.
 - Invitado: no hay mini-tarjeta de perfil — se sustituye por una invitación a registrarse con el mismo patrón que el resto de la pantalla (beneficio concreto + botón primario "Crear cuenta"), nunca un hueco vacío ni un bloqueo.
 
-### Columna de sugerencias (columna derecha)
+### Sugerencias (debajo de mi perfil, en la columna derecha)
 
-Tres bloques, siempre en este orden porque el primero es el diferenciador del producto:
+Hasta tres bloques, siempre en este orden porque el primero es el diferenciador del producto:
 1. "Búsquedas en las que encajas", con el indicador de encaje.
 2. "Formadores de tu sector", con botón "Conectar".
 3. "Empresas de tu sector", con botón "Seguir".
 
 Cada bloque es una `Tarjeta` independiente con su propio `<h2 class="font-display text-base font-semibold text-slate-900">`. Solo se muestra a quien tiene cuenta.
+
+**Cuenta de empresa**: ve los bloques 2 y 3 **sin botones**. El bloque 1 no aplica (el encaje mide cuánto cumple un profesional lo que pide una empresa, no al revés), y conectar y seguir son acciones de profesional; la acción de una empresa sobre un formador es escribirle, y llega con la mensajería.
+
+### Panel de filtros (búsqueda)
+
+Tarjeta con un formulario GET: todo lo que se elige acaba en la URL, así que no hay estado oculto ni botón de "limpiar" que haga magia.
+
+- **Habilidades ya exigidas**: pastilla `rounded-full border-2 border-slate-500 bg-slate-50 font-mono font-semibold text-slate-900` con una **✕** que es un enlace a la misma búsqueda sin esa habilidad. El borde grueso y el texto fuerte son lo que distingue "aplicado" de "sin marcar", igual que en `SelectorSector`: el color sigue reservado al sector, y dos grises no se distinguen a distancia de proyector.
+- **Lista de habilidades para añadir**: `<details>` con `<fieldset>` de casillas reales visibles (`accent-brand-700`), cada una en una pastilla de `min-h-11`. Abierto cuando hay un sector elegido (6 o 7 habilidades) o ya hay alguna exigida; la lista va acotada con `max-h-72 overflow-y-auto`, porque sin sector son 26.
+- **Encaje mínimo**: `<select>` como cualquier campo (`text-base`, `min-h-11`), con "Cualquiera" como primera opción.
+- Los enlaces de escape ("Quitar filtros", "Quitar el encaje mínimo") son enlaces de texto, pero con `inline-flex min-h-11 items-center` para cumplir el objetivo táctil.
+
+### Paginación
+
+Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente →". Los dos enlaces llevan `min-h-11`: paginar es de lo que más se hace con el pulgar.
 
 ### Barra inferior (móvil)
 
@@ -348,12 +364,13 @@ La portada (feed social, `docs/producto.md`) es la pantalla de referencia de est
 
 Fija (`sticky top-0`): logo, buscador global con desplegable de sector integrado (ver sección 6) y, a la derecha, el estado de la cuenta — avatar + nombre + "Cerrar sesión" con sesión, o "Estás como invitado" + botón "Crear cuenta" sin ella.
 
-### Escritorio: hasta 3 columnas, en dos puntos de corte distintos
+### Escritorio: 2 columnas, en un solo punto de corte
 
-- **A partir de 1024px** (`lg:`): aparece la **columna izquierda** (240px, fija/sticky) con la tarjeta de mi perfil, o la invitación a registrarse si soy invitado.
-- **A partir de 1280px** (`xl:`): aparece además la **columna derecha** (300px, fija/sticky) con las sugerencias de mi sector.
-- **Columna central** (ancho flexible entre las otras dos, dentro de un contenedor `max-w-6xl`): compositor + feed con los 4 tipos de publicación mezclados, paginado de 20 en 20.
-- **Aviso para la presentación en proyector**: la columna derecha (sugerencias, con el indicador de encaje) solo aparece a partir de 1280px *de viewport*, y un proyector a 1280×720 con cualquier barra de navegador o scrollbar ya baja de esos 1280px — esa columna podría no verse en directo aunque se vea perfectamente en el portátil de quien presenta. Antes de la presentación: maximizar la ventana en una pantalla de al menos 1366px de ancho, o comprobar con las herramientas de desarrollo a qué ancho exacto aparece. Ver lista de arreglos para una propuesta de punto de corte más seguro.
+- **A partir de 1024px** (`lg:`) y en adelante: `grid-cols-[minmax(0,1fr)_300px]` dentro de un contenedor `max-w-6xl`.
+  - **Izquierda, ancha**: compositor + feed con los 4 tipos de publicación mezclados, paginado de 20 en 20.
+  - **Derecha, 300px, fija/sticky**: arriba la tarjeta de mi perfil (o la invitación a registrarse si soy invitado) y debajo las sugerencias de mi sector.
+- **Un solo punto de corte, y nombrado**: no se mezclan `lg:` y `min-[1180px]:` sobre la misma propiedad. Antes la portada lo hacía y la columna derecha no llegaba a su sitio **en ningún ancho** (ver `docs/decisiones-tecnicas.md`, "Trampa de Tailwind 4").
+- **Proyector**: con el corte en 1024px, un proyector a 1280×720 mantiene las dos columnas con margen de sobra. Ya no hace falta el aviso de maximizar la ventana que había con el corte de 1280px.
 
 ### Móvil (por debajo de 1024px): columna única
 
@@ -361,6 +378,12 @@ Fija (`sticky top-0`): logo, buscador global con desplegable de sector integrado
 - Compositor y feed en una sola columna; el compositor **no** se colapsa en una barra breve: se muestra siempre completo, encima del feed.
 - La columna de sugerencias no se muestra en móvil (todavía no tiene una pantalla propia a la que mover ese contenido).
 - **Barra inferior fija** (ver sección 6), con los objetivos táctiles de 44×44px aplicados.
+
+### Búsqueda: dos columnas, con los resultados primero en móvil
+
+`/buscar` no copia la retícula de la portada: tiene **filtros (300px, fijos/sticky) + resultados**, en un solo punto de corte (`lg:`, 1024px). No usa el corte de 1280px de la portada, así que no corre el riesgo de proyector de aquella.
+
+En **móvil** el orden del DOM cambia a propósito (contenedor `flex flex-col` con `order-*`, que vuelve a rejilla en `lg:`): **título → resultados → filtros**. El panel de filtros es alto, y dejarlo delante obliga a recorrerlo entero antes de ver si hay o no formadores, que es a lo que se viene. Para compensar, bajo el título hay un enlace "Ir a los filtros" visible solo en móvil, que dice cuántas habilidades hay exigidas.
 
 ### Invitado
 
@@ -391,5 +414,6 @@ Misma estructura de columnas que con sesión, según el ancho disponible, con do
 6. **Distinción del tipo de publicación**: icono + etiqueta de texto, sin color propio, para no competir con el color de sector (el diferenciador principal del producto).
 7. **Fondo del avatar de iniciales**: teñido con el color del sector de la persona, para reforzar la identidad de sector incluso sin foto.
 8. **Navegación móvil**: barra inferior de 5 iconos, estilo app social, en vez de un menú superior tipo LinkedIn, para marcar más diferencia y ser más usable con el pulgar.
+11. **Portada a dos columnas** (antes tres): el feed se queda con todo el ancho útil a la izquierda, y mi perfil y las sugerencias se apilan en una sola columna derecha de 300px. Da más sitio a lo que se lee, deja un único punto de corte y quita el riesgo de proyector del corte de 1280px.
 9. **Filtro de sector**: pasa de las pastillas (columna izquierda en escritorio, fila deslizable en móvil) a un buscador global con desplegable de sector (Todos + 4) en la barra superior, que filtra feed y búsqueda a la vez (`docs/producto.md`). Las pastillas de color quedan solo para *elegir* sector en formularios (registro, edición), nunca como filtro, para no tener dos mecanismos de sector en la misma pantalla.
 10. **Invitado**: ninguna acción que pida cuenta se desactiva (gris, candado); todas se sustituyen por un enlace a crear cuenta en el mismo lugar de la pantalla, con un texto que dice qué se gana. Transmite invitación, no restricción.

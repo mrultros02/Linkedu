@@ -6,15 +6,10 @@ import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IconoAviso, IconoCheck } from "@/components/ui/Iconos";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { estiloSector } from "@/lib/sectores";
+import { nombreModalidad } from "@/lib/modalidades";
 import type { Visitante } from "@/server/auth/session";
 import { enviarSolicitudConexion } from "@/server/actions/relaciones";
 import type { CursoProfesionalDetalle, VistaPerfilProfesional } from "@/server/queries/perfil";
-
-const MODALIDADES: Record<string, string> = {
-  PRESENCIAL: "Presencial",
-  ONLINE: "Online",
-  BOOTCAMP: "Bootcamp",
-};
 
 function formatearFecha(fecha: Date): string {
   return new Intl.DateTimeFormat("es-ES", { year: "numeric", month: "long" }).format(fecha);
@@ -64,7 +59,7 @@ function ListaCursos({ titulo, cursos }: { titulo: string; cursos: CursoProfesio
           <li key={curso.id} className="rounded-xl bg-slate-50 p-3">
             <p className="font-medium text-slate-900">{curso.titulo}</p>
             <p className="text-sm text-slate-600">
-              {curso.empresaNombre} · {MODALIDADES[curso.modalidad] ?? curso.modalidad}
+              {curso.empresaNombre} · {nombreModalidad(curso.modalidad)}
             </p>
           </li>
         ))}
@@ -127,14 +122,6 @@ export function PerfilProfesionalPantalla({
               <span className="font-medium text-slate-900">{perfil.conexionesAceptadas}</span> conexiones
             </dd>
           </div>
-          {perfil.modalidades.length > 0 ? (
-            <div className="sm:col-span-2">
-              <dt className="text-xs text-slate-500">Modalidades</dt>
-              <dd className="text-slate-700">
-                {perfil.modalidades.map((m) => MODALIDADES[m] ?? m).join(", ")}
-              </dd>
-            </div>
-          ) : null}
         </dl>
 
         {perfil.correo ? (

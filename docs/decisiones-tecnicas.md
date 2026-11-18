@@ -1,6 +1,6 @@
 # Decisiones técnicas
 
-Última actualización: 2026-11-17
+Última actualización: 2026-11-18
 
 Decisiones del proyecto base de la primera versión. Las de producto están en `docs/producto.md`; las visuales, en `docs/guia-visual.md`.
 
@@ -72,7 +72,39 @@ Los tres pesos viven en un solo archivo para poder ajustarlos probando con los d
 ## Trampas de Prisma 7 encontradas al construir
 
 - **`prisma migrate dev` ya NO regenera el cliente.** Esto provocó que Better Auth diera "faltan las tablas user, session, account, verification" cuando sí existían. Por eso `npm run db:migrate` encadena `prisma generate`, `db:reset` también, y hay un `postinstall` que lo hace al instalar. Si alguna vez vuelve a aparecer un error de "tabla que falta" y la tabla está en la base de datos, el cliente generado está obsoleto: `npx prisma generate`.
+- **Tras una migración hay que reiniciar `npm run dev`.** El servidor que ya estaba en marcha se queda con el cliente de Prisma viejo cargado en memoria, aunque el archivo generado ya esté al día: recompilar al guardar no lo recarga. Pasó al quitar `modalidades`: el registro de profesional fallaba contra el servidor antiguo y pasaba contra uno recién arrancado. Si una prueba de navegador falla por algo que acabas de migrar, reinicia el servidor antes de buscar el error en el código.
 - **El seed se ejecuta con `tsx` y las importaciones se evalúan antes que `dotenv`.** `npm run db:seed` funciona porque `prisma7.config.ts` carga el entorno antes; ejecutando `tsx prisma/seed.ts` a pelo hay que pasar `DATABASE_URL` por delante del comando.
+
+## Búsqueda con encaje (`/buscar`)
+
+- **Los filtros viven en la URL, no en estado de cliente**: `?sector=&q=&habilidad=…&habilidad=…&encajeMin=&pagina=`. El panel de filtros es un **formulario GET** normal, así que funciona sin JavaScript, el servidor lee los filtros de una vez, el enlace se puede compartir y la paginación los conserva sola. Las habilidades viajan como **parámetro repetido** con su `codigo` (estable y legible), no con su id.
+- **El encaje se calcula en memoria, no en SQL**, porque no está guardado (ver más abajo): se traen hasta **200 perfiles** que cumplen los filtros duros (visibilidad, sector, texto), se puntúan y se ordenan. Es el mismo planteamiento que `VENTANA.maximo` en el feed. Con los datos iniciales (12 profesionales) no se roza; si algún día se rozara, el resultado lo dice con `topeAlcanzado` y la pantalla avisa en vez de mentir.
+- **Las habilidades del profesional se traen todas, sin `take`.** Acotarlas daría un porcentaje falso, que es justo lo que no puede pasar: el encaje compara contra todas.
+- **Los códigos de habilidad de la URL se resuelven contra la taxonomía** (`resolverHabilidades`) antes de calcular nada. Sin eso, un `?habilidad=inventada` entraría en el denominador y hundiría el encaje de todo el mundo. El `encajeMin` solo acepta las opciones del desplegable: un `?encajeMin=37` se ignora, igual que un sector inventado.
+- **Visibilidad del perfil en los resultados** (skill `rgpd-privacidad`): `PUBLICO` lo ve cualquiera; `SOLO_EMPRESAS_VERIFICADAS`, solo una cuenta de empresa con el distintivo; **`PRIVADO` no aparece nunca, ni para su dueño** (a su propio perfil llega por "Mi perfil"). La consulta tampoco selecciona el correo: en la búsqueda no hay datos de contacto que ocultar porque no se piden.
+- **Quien busca no se encuentra a sí mismo.** En el flujo principal busca una empresa, y a un profesional su propia ficha solo le estorba.
+- **Las fichas de resultado no llevan botón "Escribir"**, por lo mismo que la vista de perfil: la mensajería todavía no existe y un enlace que da 404 es peor que su ausencia.
+- Dos componentes se han generalizado al aparecer el segundo caso de uso, en vez de duplicarlos:
+  - **`Paginacion`** pasa de `components/feed/` a `components/ui/` y recibe una función `href`: el feed arrastra el sector, la búsqueda arrastra además texto, habilidades y encaje mínimo.
+  - **`IndicadorEncaje`** gana una prop `voz`: en el feed el encaje es del propio lector ("encajas al 80 %, te falta Terraform") y en la búsqueda es de otra persona ("encaja al 80 %, le falta Terraform"). Mismo cálculo y mismo componente; solo cambia el texto.
+
+## Trampa de Tailwind 4: variante nombrada contra variante arbitraria
+
+La portada declaraba las columnas con **dos variantes sobre la misma propiedad**:
+
+```
+lg:grid-cols-[240px_minmax(0,1fr)]  min-[1180px]:grid-cols-[240px_minmax(0,1fr)_300px]
+```
+
+Tailwind 4 **genera las variantes nombradas (`lg:`) después de las arbitrarias (`min-[1180px]:`)**, así que a cualquier ancho ≥1180px ganaba la de dos columnas por orden del CSS, no por especificidad. Resultado: la tercera columna no existía nunca; sus tarjetas caían a la fila siguiente, a 240px de ancho, **ni siquiera en una pantalla de 1900px**. Se descubrió midiendo con el navegador, no leyendo el CSS.
+
+Regla: **una sola variante por propiedad en un mismo elemento**, y preferir las nombradas. Si hace falta un ancho que no existe (`min-[1180px]`), no mezclarlo con `lg:` en la misma propiedad.
+
+La prueba de navegador que existía no lo detectó porque solo comprobaba que el texto de la columna *se viera*. Las pruebas de maquetación ahora comprueban **posición y ancho** (`boundingBox`), no visibilidad.
+
+## La modalidad no es un dato del formador
+
+`PRESENCIAL | ONLINE | BOOTCAMP` vive en `Curso` y en `Busqueda`, nunca en `PerfilProfesional`: la modalidad la decide quien pone el curso o publica la búsqueda, no quien lo imparte (`docs/producto.md`). La columna `modalidades` del perfil se eliminó en la migración `20261118120000_quitar_modalidades_del_perfil`. El nombre para la interfaz se saca de `src/lib/modalidades.ts`, que antes estaba copiado en tres componentes.
 
 ## Reglas que el modelo de datos deja al código (para `backend-dev`)
 

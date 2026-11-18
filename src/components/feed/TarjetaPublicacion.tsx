@@ -8,16 +8,11 @@ import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IconoBusqueda, IconoCurso, IconoLogro } from "@/components/ui/Iconos";
 import { IndicadorEncaje } from "@/components/ui/IndicadorEncaje";
+import { nombreModalidad } from "@/lib/modalidades";
 import { fechaRelativa } from "@/lib/fecha-relativa";
 import type { PublicacionFeed } from "@/server/queries/feed";
 import type { Visitante } from "@/server/auth/session";
 import { postularse } from "@/server/actions/busquedas";
-
-const MODALIDADES: Record<string, string> = {
-  PRESENCIAL: "Presencial",
-  ONLINE: "Online",
-  BOOTCAMP: "Bootcamp",
-};
 
 function EtiquetaTipo({ tipo }: { tipo: PublicacionFeed["tipo"] }) {
   const config = {
@@ -102,7 +97,7 @@ export function TarjetaPublicacion({
       {publicacion.tipo === "CURSO_NUEVO" && publicacion.curso ? (
         <div className="rounded-xl bg-slate-50 p-3">
           <p className="font-display font-semibold text-slate-900">{publicacion.curso.titulo}</p>
-          <p className="text-sm text-slate-600">{MODALIDADES[publicacion.curso.modalidad] ?? publicacion.curso.modalidad}</p>
+          <p className="text-sm text-slate-600">{nombreModalidad(publicacion.curso.modalidad)}</p>
         </div>
       ) : null}
 
@@ -115,6 +110,12 @@ export function TarjetaPublicacion({
 
       {publicacion.tipo === "BUSQUEDA_PUBLICADA" && publicacion.busqueda ? (
         <div className="space-y-3">
+          {publicacion.busqueda.modalidad ? (
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-600">
+              {nombreModalidad(publicacion.busqueda.modalidad)}
+            </p>
+          ) : null}
+
           {publicacion.busqueda.habilidades.length > 0 ? (
             <ul className="flex flex-wrap gap-1.5">
               {publicacion.busqueda.habilidades.map((h) => (

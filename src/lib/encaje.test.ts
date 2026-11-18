@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcularEncaje, resumenEncaje } from "@/lib/encaje";
+import { calcularEncaje, compararPorEncaje, resumenEncaje } from "@/lib/encaje";
 
 const h = (id: string, nombre: string) => ({ id, nombre });
 
@@ -63,5 +63,42 @@ describe("resumenEncaje", () => {
 
   it("sin habilidades exigidas no hay frase", () => {
     expect(resumenEncaje(calcularEncaje([], []))).toBeNull();
+  });
+});
+
+describe("compararPorEncaje", () => {
+  const exigidas = [h("1", "Kubernetes"), h("2", "Terraform")];
+  const conEncaje = (nombre: string, propias: { id: string; nombre: string }[]) => ({
+    nombre,
+    encaje: calcularEncaje(exigidas, propias),
+  });
+
+  it("ordena de más a menos encaje", () => {
+    const lista = [
+      conEncaje("Ninguna", []),
+      conEncaje("Las dos", exigidas),
+      conEncaje("Una", [h("1", "Kubernetes")]),
+    ];
+
+    lista.sort(compararPorEncaje);
+
+    expect(lista.map((x) => x.nombre)).toEqual(["Las dos", "Una", "Ninguna"]);
+  });
+
+  it("a igual encaje, orden alfabético: la lista no baila entre refrescos", () => {
+    const lista = [conEncaje("Zoe", exigidas), conEncaje("Ana", exigidas)];
+
+    lista.sort(compararPorEncaje);
+
+    expect(lista.map((x) => x.nombre)).toEqual(["Ana", "Zoe"]);
+  });
+
+  it("sin habilidades exigidas manda el alfabético, con la ñ en su sitio", () => {
+    const sinEncaje = (nombre: string) => ({ nombre, encaje: calcularEncaje([], []) });
+    const lista = [sinEncaje("Núñez"), sinEncaje("Nuñez"), sinEncaje("Mateo")];
+
+    lista.sort(compararPorEncaje);
+
+    expect(lista.map((x) => x.nombre)).toEqual(["Mateo", "Nuñez", "Núñez"]);
   });
 });

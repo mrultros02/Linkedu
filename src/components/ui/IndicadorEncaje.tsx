@@ -33,12 +33,27 @@ export function BarraEncaje({
   );
 }
 
+/**
+ * A quién se le habla. En el feed el encaje es el del propio lector ("encajas
+ * al 80 %, te falta Terraform"); en la búsqueda, quien mira es la empresa y el
+ * encaje es de otra persona ("encaja al 80 %, le falta Terraform"). Es el
+ * mismo cálculo y el mismo componente: solo cambia la voz del texto.
+ */
+export type VozEncaje = "segunda" | "tercera";
+
+const TEXTOS: Record<VozEncaje, { titulo: (p: number) => string; falta: string; faltan: string }> = {
+  segunda: { titulo: (p) => `Encajas al ${p} %`, falta: "Te falta", faltan: "Te faltan" },
+  tercera: { titulo: (p) => `Encaja al ${p} %`, falta: "Le falta", faltan: "Le faltan" },
+};
+
 export function IndicadorEncaje({
   encaje,
   variante = "compacto",
+  voz = "segunda",
 }: {
   encaje: Encaje;
   variante?: "compacto" | "expandido";
+  voz?: VozEncaje;
 }) {
   if (encaje.porcentaje === null) return null;
 
@@ -46,10 +61,12 @@ export function IndicadorEncaje({
     return <BarraEncaje porcentaje={encaje.porcentaje} />;
   }
 
+  const textos = TEXTOS[voz];
+
   return (
     <div className="space-y-2 rounded-xl border border-brand-600/20 bg-brand-50 p-3">
       <p className="font-display text-lg font-semibold text-slate-900">
-        Encajas al {encaje.porcentaje} %
+        {textos.titulo(encaje.porcentaje)}
       </p>
 
       <BarraEncaje porcentaje={encaje.porcentaje} />
@@ -65,7 +82,7 @@ export function IndicadorEncaje({
         <p className="flex items-start gap-1.5 text-sm text-warning-700">
           <IconoAviso className="mt-0.5 size-4 shrink-0" />
           <span>
-            {encaje.faltan.length === 1 ? "Te falta" : "Te faltan"}:{" "}
+            {encaje.faltan.length === 1 ? textos.falta : textos.faltan}:{" "}
             {encaje.faltan.map((h) => h.nombre).join(", ")}
           </span>
         </p>

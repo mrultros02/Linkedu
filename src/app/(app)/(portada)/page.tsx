@@ -1,6 +1,6 @@
-// Portada: el feed social en tres columnas (docs/producto.md).
-// Izquierda: mi perfil (o invitación a registrarse). Centro: compositor y
-// feed con los 4 tipos de publicación. Derecha: sugerencias de mi sector.
+// Portada: el feed social en dos columnas (docs/producto.md).
+// Izquierda, ancha: compositor y feed. Derecha: mi perfil arriba (o la
+// invitación a registrarse si soy invitado) y las sugerencias debajo.
 // Una sola columna y barra inferior en móvil.
 import { BarraInferior } from "@/components/layout/BarraInferior";
 import { ColumnaPerfilPropio } from "@/components/feed/ColumnaPerfilPropio";
@@ -33,21 +33,25 @@ export default async function Portada({
   ]);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 min-[1180px]:grid-cols-[240px_minmax(0,1fr)_300px]">
+    // Un solo punto de corte (`lg:`, 1024px) para las dos columnas. Antes
+    // había dos (`lg:` y `min-[1180px]:`) sobre la misma propiedad y, como
+    // Tailwind 4 genera la variante nombrada DESPUÉS de la arbitraria, la de
+    // dos columnas ganaba siempre: la columna derecha nunca llegaba a su
+    // sitio ni en una pantalla de 1900px. Ver docs/decisiones-tecnicas.md.
+    <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-6 lg:pb-6">
       <h1 className="sr-only">Portada de FormaLink</h1>
-
-      <aside className="hidden lg:sticky lg:top-20 lg:block">
-        <ColumnaPerfilPropio visitante={visitante} resumen={resumenPerfil} />
-      </aside>
 
       <div className="min-w-0 space-y-4">
         <Compositor visitante={visitante} />
         <Feed resultado={feed} visitante={visitante} sector={sector} />
       </div>
 
-      {/* 1180px y no xl (1280px): un proyector de 1280x720 con la barra del
-          navegador cae por debajo, y aquí vive el indicador de encaje. */}
-      <aside className="hidden min-[1180px]:sticky min-[1180px]:top-20 min-[1180px]:block">
+      <aside className="hidden space-y-4 lg:sticky lg:top-20 lg:block">
+        <ColumnaPerfilPropio
+          visitante={visitante}
+          resumen={resumenPerfil}
+          rutaPerfilPropio={rutaPerfilPropio}
+        />
         {visitante.tipo === "usuario" ? <ColumnaSugerencias sugerencias={sugerencias} /> : null}
       </aside>
 

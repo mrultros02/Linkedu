@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Avatar } from "@/components/ui/Avatar";
 import { BotonEnlace } from "@/components/ui/Boton";
 import { DistintivoVerificado } from "@/components/ui/DistintivoVerificado";
@@ -7,14 +9,20 @@ import { estiloSector } from "@/lib/sectores";
 import type { ResumenPerfilPropio } from "@/server/queries/perfil";
 import type { Visitante } from "@/server/auth/session";
 
-// Columna izquierda de la portada (docs/producto.md): tarjeta de mi perfil.
+// Parte alta de la columna derecha de la portada (docs/producto.md): tarjeta
+// de mi perfil. La foto y el nombre llevan a mi perfil público, y debajo hay
+// un botón explícito "Ver mi perfil": lo primero lo descubre quien lo intuye,
+// lo segundo lo ve todo el mundo.
 // Para el invitado, invita a registrarse explicando qué gana.
 export function ColumnaPerfilPropio({
   visitante,
   resumen,
+  rutaPerfilPropio = null,
 }: {
   visitante: Visitante;
   resumen: ResumenPerfilPropio | null;
+  /** Null solo si la cuenta todavía no tiene fila de perfil o de empresa. */
+  rutaPerfilPropio?: string | null;
 }) {
   if (visitante.tipo !== "usuario" || !resumen) {
     return (
@@ -38,13 +46,15 @@ export function ColumnaPerfilPropio({
           className={`-m-4 mb-0 h-2 rounded-t-2xl sm:-m-6 sm:mb-0 ${estiloSector(resumen.sectorCodigo).franja}`}
           aria-hidden
         />
-        <div className="flex items-center gap-3">
+        <Cabecera ruta={rutaPerfilPropio}>
           <Avatar nombre={resumen.nombre} foto={resumen.foto} sector={resumen.sectorCodigo} tamano="lg" />
           <div className="min-w-0">
-            <p className="font-display font-semibold text-slate-900">{resumen.nombre}</p>
+            <p className="font-display font-semibold text-slate-900 group-hover:underline">
+              {resumen.nombre}
+            </p>
             <p className="text-sm text-slate-600">{resumen.titular}</p>
           </div>
-        </div>
+        </Cabecera>
         <EtiquetaSector codigo={resumen.sectorCodigo} />
         <dl className="space-y-1 border-t border-slate-100 pt-3 text-sm">
           <div className="flex justify-between">
@@ -58,21 +68,22 @@ export function ColumnaPerfilPropio({
             </div>
           ) : null}
         </dl>
+        <VerMiPerfil ruta={rutaPerfilPropio} />
       </Tarjeta>
     );
   }
 
   return (
     <Tarjeta className="space-y-3">
-      <div className="flex items-center gap-3">
+      <Cabecera ruta={rutaPerfilPropio}>
         <Avatar nombre={resumen.nombre} foto={resumen.foto} sector={resumen.sectores[0]?.codigo} tamano="lg" />
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 font-display font-semibold text-slate-900">
+          <p className="flex items-center gap-1.5 font-display font-semibold text-slate-900 group-hover:underline">
             {resumen.nombre}
             {resumen.verificada ? <DistintivoVerificado /> : null}
           </p>
         </div>
-      </div>
+      </Cabecera>
       {resumen.descripcion ? <p className="text-sm text-slate-600">{resumen.descripcion}</p> : null}
       <div className="flex flex-wrap gap-1.5">
         {resumen.sectores.map((sector) => (
@@ -85,6 +96,31 @@ export function ColumnaPerfilPropio({
           <span className="font-medium text-slate-900">{resumen.visitas}</span>
         </p>
       ) : null}
+      <VerMiPerfil ruta={rutaPerfilPropio} />
     </Tarjeta>
+  );
+}
+
+/** Foto y nombre llevan al perfil público propio; sin ruta, no son enlace. */
+function Cabecera({ ruta, children }: { ruta: string | null; children: React.ReactNode }) {
+  if (!ruta) return <div className="flex items-center gap-3">{children}</div>;
+
+  return (
+    <Link
+      href={ruta}
+      className="group flex items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+    >
+      {children}
+    </Link>
+  );
+}
+
+function VerMiPerfil({ ruta }: { ruta: string | null }) {
+  if (!ruta) return null;
+
+  return (
+    <BotonEnlace href={ruta} variante="secundario" className="w-full">
+      Ver mi perfil
+    </BotonEnlace>
   );
 }

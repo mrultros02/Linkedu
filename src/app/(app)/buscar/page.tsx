@@ -1,10 +1,19 @@
-import { Tarjeta } from "@/components/ui/Tarjeta";
-import { sectorDeParametros, textoDeParametros } from "@/lib/filtro-sector";
+// Búsqueda con encaje (docs/producto.md): profesionales por sector y
+// habilidades, ordenados por encaje, con filtro opcional de encaje mínimo.
+// Es el paso 2 del flujo principal: la empresa busca un formador.
+//
+// El cálculo del encaje no se repite aquí: lo hace `buscarProfesionales` con
+// `calcularEncaje`, el mismo que el feed y las sugerencias.
+import { FiltrosBusqueda } from "@/components/buscar/FiltrosBusqueda";
+import { ResultadosBusqueda } from "@/components/buscar/ResultadosBusqueda";
+import { BarraInferior } from "@/components/layout/BarraInferior";
+import { filtrosDeParametros } from "@/lib/filtros-busqueda";
 import { estiloSector } from "@/lib/sectores";
+import { obtenerVisitante } from "@/server/auth/session";
+import { buscarProfesionales } from "@/server/queries/buscar-profesionales";
+import { listarHabilidades } from "@/server/queries/habilidades";
+import { obtenerRutaPerfilPropio } from "@/server/queries/perfil";
 
-// Pantalla provisional: recoge lo que se busca desde la barra superior para que
-// el buscador funcione de punta a punta. La búsqueda real (profesionales por
-// sector y habilidades, ordenados por encaje) es el paso siguiente.
 export const dynamic = "force-dynamic";
 
 export default async function Buscar({
@@ -12,22 +21,59 @@ export default async function Buscar({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
-  const sector = sectorDeParametros(params);
-  const texto = textoDeParametros(params);
+  const [visitante, params] = await Promise.all([obtenerVisitante(), searchParams]);
+  const filtros = filtrosDeParametros(params);
 
+  const [resultado, habilidadesDisponibles, rutaPerfilPropio] = await Promise.all([
+    buscarProfesionales({ visitante, filtros }),
+    listarHabilidades(filtros.sector),
+    visitante.tipo === "usuario"
+      ? obtenerRutaPerfilPropio(visitante.usuario)
+      : Promise.resolve(null),
+  ]);
+
+  const ambito = filtros.sector ? estiloSector(filtros.sector).nombre : "todos los sectores";
+  const exigidas = resultado.habilidadesExigidas.length;
+
+  // En móvil (columna flexible) el orden es: título, resultados, filtros. El
+  // panel de filtros es alto, y dejarlo delante obligaría a recorrerlo entero
+  // antes de ver si hay o no formadores, que es a lo que se viene. En
+  // escritorio (rejilla) vuelve a su sitio, a la izquierda.
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <h1 className="font-display text-2xl font-bold">Búsqueda</h1>
-      <Tarjeta className="mt-4 space-y-2">
-        <p className="text-slate-700">
-          Buscando{texto ? ` «${texto}»` : " sin texto"} en{" "}
-          <strong>{sector ? estiloSector(sector).nombre : "todos los sectores"}</strong>.
+    <main className="mx-auto flex max-w-6xl flex-col px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6">
+      <div className="order-1 lg:col-span-2">
+        <h1 className="font-display text-2xl font-bold text-slate-900">Buscar formadores</h1>
+        <p className="mt-1 text-slate-600">
+          En <strong className="font-semibold text-slate-900">{ambito}</strong>
+          {filtros.texto ? (
+            <>
+              , con el texto <strong className="font-semibold text-slate-900">«{filtros.texto}»</strong>
+            </>
+          ) : null}
+          . El sector se cambia en la barra de arriba.
         </p>
-        <p className="text-sm text-slate-500">
-          Los resultados de profesionales ordenados por encaje llegan en el paso siguiente.
-        </p>
-      </Tarjeta>
+        <a
+          href="#filtros"
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-brand-700 hover:underline lg:hidden"
+        >
+          Ir a los filtros
+          {exigidas > 0 ? ` (${exigidas} ${exigidas === 1 ? "habilidad" : "habilidades"})` : null}
+        </a>
+      </div>
+
+      <div id="filtros" className="order-3 mt-6 scroll-mt-20 lg:order-2 lg:mt-4 lg:sticky lg:top-20">
+        <FiltrosBusqueda
+          filtros={filtros}
+          habilidadesDisponibles={habilidadesDisponibles}
+          habilidadesExigidas={resultado.habilidadesExigidas}
+        />
+      </div>
+
+      <div className="order-2 mt-4 min-w-0 lg:order-3">
+        <ResultadosBusqueda resultado={resultado} filtros={filtros} />
+      </div>
+
+      <BarraInferior rutaPerfilPropio={rutaPerfilPropio} />
     </main>
   );
 }

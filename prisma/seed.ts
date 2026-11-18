@@ -148,7 +148,6 @@ type DatosProfesional = {
   resumen: string;
   ubicacion: string;
   disponibilidad: Disponibilidad;
-  modalidades: Modalidad[];
   habilidades: { codigo: string; nivel: NivelHabilidad }[];
   plan?: "GRATUITO" | "PREMIUM";
 };
@@ -165,7 +164,6 @@ const PROFESIONALES: DatosProfesional[] = [
       "Más de 8 años auditando aplicaciones web y redes corporativas. Imparte el curso de Pentesting Web Avanzado.",
     ubicacion: "Madrid, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE, Modalidad.PRESENCIAL],
     habilidades: [
       { codigo: "pentesting-web", nivel: NivelHabilidad.EXPERTO },
       { codigo: "pentesting-redes", nivel: NivelHabilidad.AVANZADO },
@@ -183,7 +181,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Forma equipos de SOC en detección y contención de incidentes de seguridad.",
     ubicacion: "Sevilla, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.BOOTCAMP, Modalidad.ONLINE],
     habilidades: [
       { codigo: "respuesta-incidentes", nivel: NivelHabilidad.EXPERTO },
       { codigo: "analisis-malware", nivel: NivelHabilidad.AVANZADO },
@@ -199,7 +196,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Diseña retos de CTF y materiales didácticos para academias de ciberseguridad.",
     ubicacion: "A Coruña, España",
     disponibilidad: Disponibilidad.NO_DISPONIBLE,
-    modalidades: [Modalidad.ONLINE],
     habilidades: [
       { codigo: "hacking-etico", nivel: NivelHabilidad.AVANZADO },
       { codigo: "pentesting-web", nivel: NivelHabilidad.INTERMEDIO },
@@ -216,7 +212,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Ayuda a equipos a migrar a Kubernetes sin tiempos de caída.",
     ubicacion: "Barcelona, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE, Modalidad.BOOTCAMP],
     habilidades: [
       { codigo: "kubernetes", nivel: NivelHabilidad.EXPERTO },
       { codigo: "docker", nivel: NivelHabilidad.EXPERTO },
@@ -233,7 +228,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Enseña infraestructura como código a equipos que empiezan en la nube.",
     ubicacion: "Zaragoza, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.PRESENCIAL, Modalidad.ONLINE],
     habilidades: [
       { codigo: "terraform", nivel: NivelHabilidad.EXPERTO },
       { codigo: "aws", nivel: NivelHabilidad.AVANZADO },
@@ -250,7 +244,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Diseña arquitecturas en AWS y Azure para despliegues críticos.",
     ubicacion: "Valencia, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE],
     habilidades: [
       { codigo: "aws", nivel: NivelHabilidad.EXPERTO },
       { codigo: "azure", nivel: NivelHabilidad.AVANZADO },
@@ -267,7 +260,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Especializada en formar equipos junior en desarrollo web moderno.",
     ubicacion: "Madrid, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE, Modalidad.BOOTCAMP],
     habilidades: [
       { codigo: "react", nivel: NivelHabilidad.EXPERTO },
       { codigo: "nodejs", nivel: NivelHabilidad.AVANZADO },
@@ -283,7 +275,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Autor de materiales de formación backend para bootcamps.",
     ubicacion: "Bilbao, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.BOOTCAMP],
     habilidades: [
       { codigo: "java-spring", nivel: NivelHabilidad.EXPERTO },
       { codigo: "testing-automatizado", nivel: NivelHabilidad.AVANZADO },
@@ -299,7 +290,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Forma a equipos en apps nativas con Kotlin y Swift.",
     ubicacion: "Málaga, España",
     disponibilidad: Disponibilidad.NO_DISPONIBLE,
-    modalidades: [Modalidad.ONLINE],
     habilidades: [
       { codigo: "kotlin", nivel: NivelHabilidad.EXPERTO },
       { codigo: "swift", nivel: NivelHabilidad.AVANZADO },
@@ -316,7 +306,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Enseña machine learning aplicado a casos reales de negocio.",
     ubicacion: "Madrid, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE],
     habilidades: [
       { codigo: "python", nivel: NivelHabilidad.EXPERTO },
       { codigo: "machine-learning", nivel: NivelHabilidad.EXPERTO },
@@ -332,7 +321,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Autora de cursos sobre poner modelos de IA en producción.",
     ubicacion: "Palma de Mallorca, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.ONLINE, Modalidad.PRESENCIAL],
     habilidades: [
       { codigo: "mlops", nivel: NivelHabilidad.EXPERTO },
       { codigo: "python", nivel: NivelHabilidad.AVANZADO },
@@ -348,7 +336,6 @@ const PROFESIONALES: DatosProfesional[] = [
     resumen: "Forma equipos en modelado de datos y cuadros de mando.",
     ubicacion: "Alicante, España",
     disponibilidad: Disponibilidad.DISPONIBLE,
-    modalidades: [Modalidad.PRESENCIAL],
     habilidades: [
       { codigo: "sql", nivel: NivelHabilidad.EXPERTO },
       { codigo: "powerbi", nivel: NivelHabilidad.AVANZADO },
@@ -1055,7 +1042,6 @@ async function main() {
         sectorId: sectorIdPorCodigo.get(p.sector)!,
         ubicacion: p.ubicacion,
         disponibilidad: p.disponibilidad,
-        modalidades: p.modalidades,
       },
       create: {
         userId: usuario.id,
@@ -1065,7 +1051,6 @@ async function main() {
         ubicacion: p.ubicacion,
         foto: null,
         disponibilidad: p.disponibilidad,
-        modalidades: p.modalidades,
       },
     });
     perfilIdPorClave.set(p.clave, perfil.id);
