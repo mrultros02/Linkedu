@@ -1,0 +1,8 @@
+<!-- Logotipo ficticio de NébulaSec Academy (datos iniciales de FormaLink).
+     Escudo, por ciberseguridad. Colores del sector: docs/guia-visual.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NébulaSec Academy">
+  <rect width="64" height="64" fill="#FFF1F2"/>
+  <path d="M32 11 52 18.5V33c0 12.6-8.3 19.4-20 23.5C20.3 52.4 12 45.6 12 33V18.5Z" fill="#9D174D"/>
+  <path d="m24.5 32.5 5.5 5.5 11-11" fill="none" stroke="#FFF1F2" stroke-width="5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

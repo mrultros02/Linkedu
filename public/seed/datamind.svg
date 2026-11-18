@@ -1,0 +1,16 @@
+<!-- Logotipo ficticio de DataMind Academy (datos iniciales de FormaLink).
+     Red de nodos, por datos e IA. Colores del sector: docs/guia-visual.md.
+     Un nodo central y tres radios: a 32px una malla de más nodos se
+     convierte en una mancha, y esto se sigue leyendo como una red. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DataMind Academy">
+  <rect width="64" height="64" fill="#F5F3FF"/>
+  <g stroke="#7C3AED" stroke-width="4" stroke-linecap="round">
+    <path d="M32 31 19 19M32 31l13-12M32 31v18"/>
+  </g>
+  <g fill="#7C3AED">
+    <circle cx="32" cy="31" r="9"/>
+    <circle cx="19" cy="19" r="6"/>
+    <circle cx="45" cy="19" r="6"/>
+    <circle cx="32" cy="49" r="6"/>
+  </g>
+</svg>

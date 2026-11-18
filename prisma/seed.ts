@@ -87,6 +87,11 @@ const HABILIDADES: { codigo: string; nombre: string; sectores: string[] }[] = [
 // ─────────────────────────────────────────────────────────────────────────
 // Empresas (4), una por sector. CodeCrafters se registra con un correo que
 // no coincide con su web: por eso queda sin distintivo de verificación.
+//
+// Los logotipos son SVG hechos a mano en `public/seed/`, uno por empresa y
+// con el color de su sector (docs/producto.md: logotipos para las empresas,
+// guardados en el proyecto). Son dibujos geométricos sencillos, no marcas
+// de nadie: estas cuatro empresas no existen.
 // ─────────────────────────────────────────────────────────────────────────
 
 const EMPRESAS = [
@@ -96,6 +101,7 @@ const EMPRESAS = [
     descripcion:
       "Academia especializada en ciberseguridad ofensiva y defensiva: pentesting, respuesta a incidentes y hacking ético.",
     web: "https://www.nebulasec-academy.test",
+    logo: "/seed/nebulasec.svg",
     email: "admin@nebulasec-academy.test",
     sectores: ["ciberseguridad"],
     verificada: true,
@@ -107,6 +113,7 @@ const EMPRESAS = [
     descripcion:
       "Formación práctica en cloud, contenedores y automatización de infraestructura para equipos DevOps.",
     web: "https://www.cloudforge-training.test",
+    logo: "/seed/cloudforge.svg",
     email: "hola@cloudforge-training.test",
     sectores: ["cloud-devops"],
     verificada: true,
@@ -117,6 +124,7 @@ const EMPRESAS = [
     nombre: "CodeCrafters School",
     descripcion: "Escuela de desarrollo de software full-stack, con bootcamps y cursos online.",
     web: "https://www.codecrafters-school.test",
+    logo: "/seed/codecrafters.svg",
     // Dominio de correo distinto al de la web: se registra, pero sin distintivo.
     email: "admin.codecrafters@correo-personal.test",
     sectores: ["desarrollo-software"],
@@ -128,6 +136,7 @@ const EMPRESAS = [
     nombre: "DataMind Academy",
     descripcion: "Formación en ciencia de datos, machine learning y MLOps para equipos técnicos.",
     web: "https://www.datamind-academy.test",
+    logo: "/seed/datamind.svg",
     email: "contacto@datamind-academy.test",
     sectores: ["datos-ia"],
     verificada: true,
@@ -996,6 +1005,7 @@ async function main() {
         nombre: e.nombre,
         descripcion: e.descripcion,
         web: e.web,
+        logo: e.logo,
         verificada: e.verificada,
         dominioVerificado: e.dominioVerificado,
       },
@@ -1004,7 +1014,7 @@ async function main() {
         nombre: e.nombre,
         descripcion: e.descripcion,
         web: e.web,
-        logo: null,
+        logo: e.logo,
         verificada: e.verificada,
         dominioVerificado: e.dominioVerificado,
       },

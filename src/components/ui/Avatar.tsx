@@ -37,10 +37,15 @@ export function Avatar({ nombre, foto, sector, tamano = "md", tipo = "persona" }
 
   if (foto) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- las fotos son archivos locales de public/
+      // eslint-disable-next-line @next/next/no-img-element -- las fotos y logotipos son archivos locales de public/
       <img
         src={foto}
-        alt={nombre}
+        // Decorativa, igual que las iniciales: en todas las pantallas el
+        // nombre va escrito justo al lado, y con `alt={nombre}` un lector de
+        // pantalla lo decía dos veces seguidas ("NébulaSec Academy NébulaSec
+        // Academy"). Se notó al añadir los logotipos de los datos iniciales.
+        alt=""
+        aria-hidden
         className={`${TAMANOS[tamano]} ${radio} shrink-0 object-cover`}
       />
     );

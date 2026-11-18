@@ -37,7 +37,7 @@ Contraseña para todas: **`formalink123`**
 
 También hay **modo invitado**: en `/entrar`, "Entrar como invitado".
 
-Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 profesionales, 3 por sector), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
+Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar a propósito, y 12 profesionales, 3 por sector), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
 
 ## Hecho
 
@@ -75,6 +75,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 
 - **La búsqueda es solo de profesionales**: el buscador de la barra ya no promete empresas. Si algún día las incluye, serán un bloque aparte (`docs/producto.md`): una empresa no tiene encaje porque no se le exigen habilidades.
 - **Tope de 200 perfiles por búsqueda**: el encaje se calcula en memoria porque no está guardado, así que la consulta tiene techo. Con 12 profesionales no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
+- **Las 4 empresas ya tienen logotipo** (SVG a mano en `public/seed/`), pero **los 12 profesionales siguen con sus iniciales**: `docs/producto.md` pide fotos generadas de personas que no existen, y eso queda pendiente. Mientras tanto, las iniciales teñidas con el color del sector cumplen.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
 - **Edición avanzada de perfiles**: certificaciones, cursos impartidos y creados, alianzas y búsquedas publicadas se ven pero no se editan (`docs/producto.md`, recorte 4). Publicar una búsqueda nueva tampoco: las cinco vienen de los datos iniciales.
 - **Aceptar no hace nada más**: no abre la conversación ni cierra la búsqueda. Son pasos aparte que decide la empresa (`docs/producto.md`). Tampoco hay aviso al profesional: lo ve al entrar, no le llega nada.

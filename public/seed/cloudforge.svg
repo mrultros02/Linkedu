@@ -1,0 +1,11 @@
+<!-- Logotipo ficticio de CloudForge Training (datos iniciales de FormaLink).
+     Nube, por cloud y DevOps. Colores del sector: docs/guia-visual.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CloudForge Training">
+  <rect width="64" height="64" fill="#F0F9FF"/>
+  <g fill="#0369A1">
+    <circle cx="25" cy="33" r="10"/>
+    <circle cx="40" cy="31" r="12"/>
+    <circle cx="33" cy="25" r="10"/>
+    <rect x="15" y="33" width="35" height="11" rx="5.5"/>
+  </g>
+</svg>

@@ -387,7 +387,11 @@ Fondo `bg-sector-{sector}-50` y texto `text-sector-{sector}-700` (en vez de un g
 | **Persona** (formador, creador de contenido) | círculo | `rounded-full` en los tres tamaños |
 | **Empresa** (de formación) | cuadrado de esquinas redondeadas, como un logotipo | `rounded-md` (32px) · `rounded-lg` (48px) · `rounded-xl` (80px) |
 
-El radio sube con el tamaño para que la esquina se vea igual de redondeada en un logotipo pequeño y en uno grande. Lo decide la prop `tipo` de `Avatar` (`"persona"` por defecto): **cualquier sitio donde el avatar pueda ser de una empresa tiene que pasarla** — feed, mensajería, sugerencias, visitas, postulaciones, barra superior y las dos pantallas de perfil.
+El radio sube con el tamaño para que la esquina se vea igual de redondeada en un logotipo pequeño y en uno grande.
+
+**Logotipos de los datos iniciales**: SVG cuadrados en `public/seed/`, uno por empresa, con el **fondo en el tono 50 de su sector y el dibujo en el 700** (600 en Datos e IA) — los mismos colores que el avatar de iniciales, así que la identidad de sector no cambia al aparecer el logotipo. Dibujos geométricos sencillos, legibles a 32px: ahí una malla de nodos o un texto fino se convierten en una mancha. Nada de tipografía dentro del SVG, para que no dependan de ninguna fuente.
+
+La imagen del avatar es **decorativa** (`alt=""` y `aria-hidden`), igual que las iniciales: en todas las pantallas el nombre va escrito al lado, y con `alt={nombre}` un lector de pantalla lo decía dos veces seguidas. Lo decide la prop `tipo` de `Avatar` (`"persona"` por defecto): **cualquier sitio donde el avatar pueda ser de una empresa tiene que pasarla** — feed, mensajería, sugerencias, visitas, postulaciones, barra superior y las dos pantallas de perfil.
 
 ### Botones
 
