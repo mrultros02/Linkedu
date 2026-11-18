@@ -15,6 +15,30 @@ import { seguirEmpresa } from "@/server/actions/relaciones";
 import type { EstadoContacto } from "@/server/mensajeria/contacto";
 import type { VistaEmpresa } from "@/server/queries/perfil";
 
+/**
+ * Un estado ("Ya estáis conectados") ocupa la misma caja que un botón:
+ * mismo alto mínimo y mismo padding lateral. Si no, el texto se pega al
+ * borde de arriba de la tarjeta y queda desalineado con el botón que tiene
+ * debajo, aunque los dos estén alineados a la derecha.
+ */
+function EstadoDeRelacion({
+  children,
+  tono = "exito",
+}: {
+  children: React.ReactNode;
+  tono?: "exito" | "neutro";
+}) {
+  return (
+    <p
+      className={`inline-flex min-h-11 items-center px-4 text-sm font-medium ${
+        tono === "exito" ? "text-success-700" : "text-slate-600"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
+
 function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Visitante }) {
   if (vista.propia) return null;
 
@@ -32,7 +56,7 @@ function AccionSeguir({ vista, visitante }: { vista: VistaEmpresa; visitante: Vi
   }
 
   if (vista.siguiendo) {
-    return <p className="text-sm font-medium text-success-700">Ya sigues a esta empresa</p>;
+    return <EstadoDeRelacion>Ya sigues a esta empresa</EstadoDeRelacion>;
   }
 
   return (
@@ -64,7 +88,9 @@ export function EmpresaPantalla({
           aria-hidden
         />
 
-        <div className="flex flex-wrap items-start gap-4">
+        {/* Mismo respiro que en el perfil de profesional: la franja de color
+            llega a sangre y el nombre no puede quedar pegado a ella. */}
+        <div className="flex flex-wrap items-start gap-4 pt-2">
           <Avatar nombre={empresa.nombre} foto={empresa.foto} sector={sectorPrincipal} tamano="lg" tipo="empresa" />
 
           <div className="min-w-0 flex-1 space-y-1.5">

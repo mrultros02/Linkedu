@@ -455,6 +455,13 @@ Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente �
 - **Hilo**: mis mensajes a la derecha con fondo `bg-brand-50`, los suyos a la izquierda con `bg-slate-100`. Además de posición y color, **cada burbuja dice quién escribe y cuándo** (`Tú · hace 5 min`): el color no es el único portador de significado.
 - **Botón "Escribir"**: tres estados y ninguno es un botón gris desactivado — invitado (enlace a crear cuenta), sin permiso (una frase con lo que falta: "Conecta con esta persona para poder escribirle") y permitido (botón, que pone "Ver conversación" si ya existe).
 
+### Franja de sector y columna de acciones (añadido 2026-11-18)
+
+Dos márgenes que estaban mal en las tres tarjetas con franja de color (mi perfil en la portada, perfil de profesional, perfil de empresa):
+
+- **Bajo la franja**: la franja llega a sangre hasta el borde de la tarjeta (se cancela el padding con `-m-4 sm:-m-6`), y con solo los 12px de `space-y-3` el nombre quedaba pegado a ella. El bloque que sigue a la franja lleva `pt-2`, que **suma** a ese espaciado en vez de competir con él.
+- **Columna de acciones a la derecha**: un texto de estado ("Ya estáis conectados", "Ya sigues a esta empresa") ocupa la **misma caja que un botón** — `inline-flex min-h-11 items-center px-4 text-sm font-medium` —, no un `<p>` suelto. Si no, el texto se pega al borde superior de la tarjeta y su margen derecho no coincide con el del texto del botón que tiene debajo. Con la misma caja, estado y botón se leen como una columna alineada.
+
 ### Pantalla de una búsqueda abierta
 
 Misma identidad que su tarjeta en el feed —`border-l-4 border-l-brand-600 bg-brand-50`— para que se reconozca como la misma cosa al llegar desde el feed o desde el perfil de la empresa. Dentro, el indicador de encaje en blanco y las pastillas de habilidad con borde `border-brand-600/20`, igual que en la tarjeta.

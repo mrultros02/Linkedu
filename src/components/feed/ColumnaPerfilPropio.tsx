@@ -46,7 +46,8 @@ export function ColumnaPerfilPropio({
           className={`-m-4 mb-0 h-2 rounded-t-2xl sm:-m-6 sm:mb-0 ${estiloSector(resumen.sectorCodigo).franja}`}
           aria-hidden
         />
-        <Cabecera ruta={rutaPerfilPropio}>
+        {/* Respiro bajo la franja de sector, que llega a sangre. */}
+        <Cabecera ruta={rutaPerfilPropio} className="pt-2">
           <Avatar nombre={resumen.nombre} foto={resumen.foto} sector={resumen.sectorCodigo} tamano="lg" />
           <div className="min-w-0">
             <p className="font-display font-semibold text-slate-900 group-hover:underline">
@@ -116,13 +117,21 @@ export function ColumnaPerfilPropio({
 }
 
 /** Foto y nombre llevan al perfil público propio; sin ruta, no son enlace. */
-function Cabecera({ ruta, children }: { ruta: string | null; children: React.ReactNode }) {
-  if (!ruta) return <div className="flex items-center gap-3">{children}</div>;
+function Cabecera({
+  ruta,
+  className = "",
+  children,
+}: {
+  ruta: string | null;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  if (!ruta) return <div className={`flex items-center gap-3 ${className}`}>{children}</div>;
 
   return (
     <Link
       href={ruta}
-      className="group flex items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+      className={`group flex items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 ${className}`}
     >
       {children}
     </Link>

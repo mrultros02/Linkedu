@@ -17,6 +17,30 @@ function formatearFecha(fecha: Date): string {
   return new Intl.DateTimeFormat("es-ES", { year: "numeric", month: "long" }).format(fecha);
 }
 
+/**
+ * Un estado ("Ya estáis conectados") ocupa la misma caja que un botón:
+ * mismo alto mínimo y mismo padding lateral. Si no, el texto se pega al
+ * borde de arriba de la tarjeta y queda desalineado con el botón que tiene
+ * debajo, aunque los dos estén alineados a la derecha.
+ */
+function EstadoDeRelacion({
+  children,
+  tono = "exito",
+}: {
+  children: React.ReactNode;
+  tono?: "exito" | "neutro";
+}) {
+  return (
+    <p
+      className={`inline-flex min-h-11 items-center px-4 text-sm font-medium ${
+        tono === "exito" ? "text-success-700" : "text-slate-600"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
+
 function AccionConexion({ vista, visitante }: { vista: VistaPerfilProfesional; visitante: Visitante }) {
   if (vista.propio) return null;
 
@@ -35,11 +59,11 @@ function AccionConexion({ vista, visitante }: { vista: VistaPerfilProfesional; v
   }
 
   if (vista.estadoConexion === "ACEPTADA") {
-    return <p className="text-sm font-medium text-success-700">Ya estáis conectados</p>;
+    return <EstadoDeRelacion>Ya estáis conectados</EstadoDeRelacion>;
   }
 
   if (vista.estadoConexion === "PENDIENTE") {
-    return <p className="text-sm text-slate-500">Solicitud de conexión pendiente</p>;
+    return <EstadoDeRelacion tono="neutro">Solicitud de conexión pendiente</EstadoDeRelacion>;
   }
 
   return (
@@ -90,7 +114,10 @@ export function PerfilProfesionalPantalla({
           aria-hidden
         />
 
-        <div className="flex flex-wrap items-start gap-4">
+        {/* pt-2 sobre los 12px de `space-y-3`: la franja de color llega a
+            sangre hasta el borde y sin este respiro el nombre queda pegado a
+            ella (docs/guia-visual.md). */}
+        <div className="flex flex-wrap items-start gap-4 pt-2">
           <Avatar nombre={perfil.nombre} foto={perfil.foto} sector={perfil.sector.codigo} tamano="lg" />
 
           <div className="min-w-0 flex-1 space-y-1.5">

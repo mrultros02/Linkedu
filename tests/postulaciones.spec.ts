@@ -82,7 +82,10 @@ test.describe("Postulaciones de la empresa", () => {
     await expect(page).toHaveURL(/\/mensajes\/.+/);
   });
 
-  test("la búsqueda de otra empresa responde 404", async ({ page }) => {
+  test("de la búsqueda de otra empresa se ve la búsqueda, nunca sus postulaciones", async ({ page }) => {
+    // Desde que cada búsqueda tiene pantalla pública, una ajena ya no da 404:
+    // se ve lo que pide, como en el feed. Lo que no sale nunca de la empresa
+    // que la publicó es quién se ha postulado, que es lo que aquí se prueba.
     const ajena = consultar(`
       SELECT b.id FROM busquedas b
       JOIN empresas e ON e.id = b."empresaId"
@@ -92,8 +95,11 @@ test.describe("Postulaciones de la empresa", () => {
     expect(ajena).not.toBe("");
 
     await entrar(page, NEBULASEC);
-    const respuesta = await page.goto(`/busquedas/${ajena}`);
-    expect(respuesta?.status()).toBe(404);
+    await page.goto(`/busquedas/${ajena}`);
+
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("[data-postulacion]")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2, name: /postulaciones/ })).toHaveCount(0);
   });
 
   test("a un profesional se le explica que esta pantalla es de empresas", async ({ page }) => {
