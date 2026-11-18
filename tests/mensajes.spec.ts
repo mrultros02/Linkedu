@@ -7,6 +7,11 @@ import { consultar } from "./ayudas";
 const NEBULASEC = "admin@nebulasec-academy.test";
 const CODECRAFTERS = "admin.codecrafters@correo-personal.test";
 const MATEO = "mateo.herrera@correo-demo.test";
+// El límite mensual se prueba con CloudForge, no con NébulaSec: NébulaSec es
+// la cuenta de empresa PREMIUM del seed y su tope son 100 conversaciones, no
+// 15. CloudForge es gratuita y está verificada, que es lo que hace falta.
+const CLOUDFORGE = "hola@cloudforge-training.test";
+const LUCIA = "lucia.fernandez@correo-demo.test";
 
 async function entrar(page: Page, email: string) {
   await page.goto("/entrar");
@@ -225,17 +230,17 @@ test.describe("Límite mensual de conversaciones nuevas", () => {
       DELETE FROM conversaciones c
       WHERE c.id NOT LIKE 'conv-%'
         AND EXISTS (SELECT 1 FROM participantes_conversacion p
-                    WHERE p."conversacionId" = c.id AND p."usuarioId" = '${idUsuario(NEBULASEC)}')
+                    WHERE p."conversacionId" = c.id AND p."usuarioId" = '${idUsuario(CLOUDFORGE)}')
     `);
   });
 
   test("con el cupo lleno, el perfil de un desconocido explica el límite en vez de ofrecer el botón", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    const desconocido = perfilSinRelacionCon(NEBULASEC);
+    const desconocido = perfilSinRelacionCon(CLOUDFORGE);
     expect(desconocido).not.toBe("");
-    dejarCupoEn(NEBULASEC, 15);
+    dejarCupoEn(CLOUDFORGE, 15);
 
-    await entrar(page, NEBULASEC);
+    await entrar(page, CLOUDFORGE);
     await page.goto(`/perfil/${desconocido}`);
 
     // El límite se comprueba antes de pintar: no se ofrece un botón que iba a
@@ -246,10 +251,10 @@ test.describe("Límite mensual de conversaciones nuevas", () => {
 
   test("con 14 gastadas todavía queda una, y esa sí se abre", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    const desconocido = perfilSinRelacionCon(NEBULASEC);
-    dejarCupoEn(NEBULASEC, 14);
+    const desconocido = perfilSinRelacionCon(CLOUDFORGE);
+    dejarCupoEn(CLOUDFORGE, 14);
 
-    await entrar(page, NEBULASEC);
+    await entrar(page, CLOUDFORGE);
     await page.goto(`/perfil/${desconocido}`);
     await page.getByRole("button", { name: "Escribir" }).click();
 
@@ -258,12 +263,12 @@ test.describe("Límite mensual de conversaciones nuevas", () => {
 
   test("el cupo lleno no impide escribir a quien ya sigue a la empresa o se ha postulado", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    dejarCupoEn(NEBULASEC, 15);
+    dejarCupoEn(CLOUDFORGE, 15);
 
-    // Mateo sigue a NébulaSec y se ha postulado a una de sus búsquedas: esa
-    // conversación no consume cupo (docs/producto.md).
-    await entrar(page, NEBULASEC);
-    await page.goto(`/perfil/${idPerfil(MATEO)}`);
+    // Lucía sigue a CloudForge: esa conversación no consume cupo
+    // (docs/producto.md).
+    await entrar(page, CLOUDFORGE);
+    await page.goto(`/perfil/${idPerfil(LUCIA)}`);
     await page.getByRole("button", { name: "Escribir" }).click();
 
     await expect(page).toHaveURL(/\/mensajes\/.+/);
@@ -271,7 +276,7 @@ test.describe("Límite mensual de conversaciones nuevas", () => {
       SELECT c."cuentaParaLimite" FROM conversaciones c
       WHERE c.id NOT LIKE 'conv-%' AND c.id NOT LIKE '${PREFIJO}%'
         AND EXISTS (SELECT 1 FROM participantes_conversacion p
-                    WHERE p."conversacionId" = c.id AND p."usuarioId" = '${idUsuario(MATEO)}')
+                    WHERE p."conversacionId" = c.id AND p."usuarioId" = '${idUsuario(LUCIA)}')
     `);
     expect(cuenta).toBe("f");
   });

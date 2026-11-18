@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 113 pruebas unitarias |
-| `npm run test:e2e` | 87 pruebas de navegador |
+| `npm run test:e2e` | 88 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -31,13 +31,14 @@ Contraseña para todas: **`formalink123`**
 
 | Correo | Tipo |
 |---|---|
-| `admin@nebulasec-academy.test` | empresa verificada |
+| `admin@nebulasec-academy.test` | empresa verificada y **premium** (ve las visitas a su perfil) |
 | `mateo.herrera@correo-demo.test` | profesional, plan gratuito |
 | `lucia.fernandez@correo-demo.test` | profesional, **premium** (ve las visitas a su perfil) |
+| `hola@cloudforge-training.test` | empresa verificada, plan gratuito (el límite de 15 conversaciones) |
 
 También hay **modo invitado**: en `/entrar`, "Entrar como invitado".
 
-Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar a propósito, y 12 profesionales, 3 por sector, 6 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
+Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una premium a propósito, y 12 profesionales, 3 por sector, 6 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
 
 ## Hecho
 

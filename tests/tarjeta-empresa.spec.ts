@@ -5,6 +5,8 @@ import { consultar } from "./ayudas";
 // Bloque de resumen de la tarjeta de perfil de una empresa, en la columna
 // derecha de la portada: visitas recibidas y postulaciones pendientes.
 const NEBULASEC = "admin@nebulasec-academy.test";
+// NébulaSec es la empresa premium del seed; CloudForge, una de las gratuitas.
+const CLOUDFORGE = "hola@cloudforge-training.test";
 const MATEO = "mateo.herrera@correo-demo.test";
 const MINIMO_TACTIL = 44;
 
@@ -92,12 +94,11 @@ test.describe("Resumen de la tarjeta de empresa", () => {
     await expect(fila.locator("span.bg-brand-700")).toHaveCount(0);
   });
 
-  test("una cuenta gratuita ve el número de visitas, y la lista sigue siendo premium", async ({ page }) => {
+  test("una empresa gratuita ve el número de visitas, y la lista sigue siendo premium", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 950 });
-    // NébulaSec es de plan gratuito, como las cuatro empresas del seed.
-    expect(consultar(`SELECT plan FROM "user" WHERE email = '${NEBULASEC}'`)).toBe("GRATUITO");
+    expect(consultar(`SELECT plan FROM "user" WHERE email = '${CLOUDFORGE}'`)).toBe("GRATUITO");
 
-    await entrar(page, NEBULASEC);
+    await entrar(page, CLOUDFORGE);
     await columna(page).getByRole("link", { name: /Visitas a tu perfil/ }).click();
 
     await expect(page).toHaveURL("/visitas");

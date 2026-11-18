@@ -6,6 +6,9 @@ import { consultar } from "./ayudas";
 // Lucía es la cuenta premium de los datos iniciales; Mateo, la gratuita.
 const LUCIA_PREMIUM = "lucia.fernandez@correo-demo.test";
 const MATEO_GRATUITO = "mateo.herrera@correo-demo.test";
+// Y en cuentas de empresa: NébulaSec es la premium del seed, CloudForge no.
+const NEBULASEC_PREMIUM = "admin@nebulasec-academy.test";
+const CLOUDFORGE_GRATUITA = "hola@cloudforge-training.test";
 
 async function entrar(page: Page, email: string) {
   await page.goto("/entrar");
@@ -70,6 +73,35 @@ test.describe("Quién ha visto tu perfil", () => {
     if (visitante !== "") {
       await expect(page.getByText(visitante.trim())).toHaveCount(0);
     }
+  });
+
+  test("una empresa premium ve quién ha visitado su perfil; una gratuita, el reclamo", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // La premium ve la lista, con cada visitante por su nombre.
+    await entrar(page, NEBULASEC_PREMIUM);
+    await page.goto("/visitas");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Quién ha visto tu perfil");
+
+    const visitantes = consultar(`
+      SELECT DISTINCT u.name FROM visitas_perfil v
+      JOIN "user" u ON u.id = v."visitanteId"
+      JOIN empresas e ON e.id = v."empresaId"
+      JOIN "user" dueno ON dueno.id = e."userId"
+      WHERE dueno.email = '${NEBULASEC_PREMIUM}'
+    `).split("\n").filter(Boolean);
+
+    expect(visitantes.length).toBeGreaterThan(0);
+    for (const nombre of visitantes) {
+      await expect(page.getByRole("link", { name: nombre.trim() }).first()).toBeVisible();
+    }
+    await expect(page.getByText("Es una función del plan premium")).toHaveCount(0);
+
+    // La gratuita, no: se le explica qué gana.
+    await page.context().clearCookies();
+    await entrar(page, CLOUDFORGE_GRATUITA);
+    await page.goto("/visitas");
+    await expect(page.getByText("Es una función del plan premium")).toBeVisible();
   });
 
   test("visitar un perfil deja rastro en la lista de su dueño premium", async ({ page }) => {

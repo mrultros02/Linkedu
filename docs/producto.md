@@ -138,7 +138,11 @@ La base de datos se rellena con un script (`prisma/seed.ts`) para que la platafo
 - unas 4 empresas, 12 profesionales, 20 publicaciones, 5 búsquedas publicadas, y algunas conexiones, alianzas y conversaciones;
 - repartidos en los 4 sectores y coherentes entre sí;
 - todo **ficticio**: ni personas ni empresas reales. Las tecnologías y certificaciones sí pueden ser reales (Kubernetes, OSCP…);
-- con **cuentas de prueba** (al menos una de empresa y una de profesional, y al menos una premium) documentadas en el README;
+- con **cuentas de prueba** documentadas en `docs/estado.md`, una de cada caso que haya que poder enseñar:
+  - **NébulaSec Academy**: empresa **verificada y premium** — ve la lista de quién ha visto su perfil y tiene 100 conversaciones nuevas al mes;
+  - **CloudForge Training** y **DataMind Academy**: empresas verificadas y **gratuitas** — ven el número de visitas pero no la lista, y tienen 15 conversaciones al mes;
+  - **CodeCrafters School**: empresa **sin verificar**, para el caso de la que no luce distintivo;
+  - **Lucía Fernández Prada**: profesional **premium**; **Mateo Herrera Solís**: profesional **gratuito**;
 - con **fotos de perfil generadas con IA** para todos los profesionales y logotipos generados para las empresas, guardadas en el proyecto (`public/`). Deben ser de personas que no existen, con licencia que permita usarlas, y coherentes con la diversidad de los perfiles;
 - con visitas al perfil de ejemplo, para que la lista de "quién ha visto tu perfil" no esté vacía.
 

@@ -88,6 +88,11 @@ const HABILIDADES: { codigo: string; nombre: string; sectores: string[] }[] = [
 // Empresas (4), una por sector. CodeCrafters se registra con un correo que
 // no coincide con su web: por eso queda sin distintivo de verificación.
 //
+// NébulaSec es la única **premium**, para poder enseñar desde una cuenta de
+// empresa lo que desbloquea el plan: la lista de quién ha visto tu perfil y
+// las 100 conversaciones nuevas al mes en vez de 15. Las otras tres son
+// gratuitas, que es lo que verá la mayoría.
+//
 // Los logotipos son SVG hechos a mano en `public/seed/`, uno por empresa y
 // con el color de su sector (docs/producto.md: logotipos para las empresas,
 // guardados en el proyecto). Son dibujos geométricos sencillos, no marcas
@@ -103,6 +108,7 @@ const EMPRESAS = [
     web: "https://www.nebulasec-academy.test",
     logo: "/seed/nebulasec.svg",
     email: "admin@nebulasec-academy.test",
+    plan: "PREMIUM",
     sectores: ["ciberseguridad"],
     verificada: true,
     dominioVerificado: "nebulasec-academy.test",
@@ -115,6 +121,7 @@ const EMPRESAS = [
     web: "https://www.cloudforge-training.test",
     logo: "/seed/cloudforge.svg",
     email: "hola@cloudforge-training.test",
+    plan: "GRATUITO",
     sectores: ["cloud-devops"],
     verificada: true,
     dominioVerificado: "cloudforge-training.test",
@@ -127,6 +134,7 @@ const EMPRESAS = [
     logo: "/seed/codecrafters.svg",
     // Dominio de correo distinto al de la web: se registra, pero sin distintivo.
     email: "admin.codecrafters@correo-personal.test",
+    plan: "GRATUITO",
     sectores: ["desarrollo-software"],
     verificada: false,
     dominioVerificado: null as string | null,
@@ -138,6 +146,7 @@ const EMPRESAS = [
     web: "https://www.datamind-academy.test",
     logo: "/seed/datamind.svg",
     email: "contacto@datamind-academy.test",
+    plan: "GRATUITO",
     sectores: ["datos-ia"],
     verificada: true,
     dominioVerificado: "datamind-academy.test",
@@ -1011,6 +1020,7 @@ async function main() {
       nombre: e.nombre,
       email: e.email,
       tipoCuenta: "EMPRESA",
+      plan: e.plan,
     });
     const empresa = await db.empresa.upsert({
       where: { userId: usuario.id },
