@@ -1,43 +1,64 @@
-// Las postulaciones a una búsqueda mía, ordenadas por encaje
-// (docs/producto.md). Cierra el paso 5 del flujo principal.
+// Una búsqueda publicada, con dos lecturas de la misma dirección:
 //
-// Una búsqueda que no es de mi empresa responde 404, igual que una
-// conversación ajena: desde fuera no se distingue de una que no existe.
+//  - la empresa que la publicó ve **sus postulaciones**, ordenadas por encaje
+//    (docs/producto.md): es el paso 5 del flujo principal;
+//  - cualquier otra persona ve **la búsqueda entera** con su encaje y el
+//    botón de postularse.
+//
+// Es la misma URL a propósito: una búsqueda es una sola cosa, y así el enlace
+// que comparte una empresa funciona para quien lo reciba. Lo que no sale
+// nunca fuera de la empresa es quién se ha postulado.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BusquedaPublicaPantalla } from "@/components/busquedas/BusquedaPublicaPantalla";
 import { CabeceraBusqueda } from "@/components/busquedas/CabeceraBusqueda";
 import { TarjetaPostulacion } from "@/components/busquedas/TarjetaPostulacion";
 import { BarraInferior } from "@/components/layout/BarraInferior";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { idRutaSchema } from "@/schemas/perfil";
-import { exigirUsuario } from "@/server/auth/session";
+import { obtenerVisitante } from "@/server/auth/session";
 import {
   marcarPostulacionesVistas,
   obtenerBusquedaDeEmpresa,
+  obtenerBusquedaPublica,
 } from "@/server/queries/postulaciones";
 import { obtenerRutaPerfilPropio } from "@/server/queries/perfil";
 
 export const dynamic = "force-dynamic";
 
-export default async function PostulacionesDeBusqueda({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const usuario = await exigirUsuario();
-  const { id } = await params;
+export default async function PaginaBusqueda({ params }: { params: Promise<{ id: string }> }) {
+  const [visitante, { id }] = await Promise.all([obtenerVisitante(), params]);
 
   const analisis = idRutaSchema.safeParse(id);
   if (!analisis.success) notFound();
 
-  const vista = await obtenerBusquedaDeEmpresa(analisis.data, usuario);
-  if (!vista) notFound();
+  const usuario = visitante.tipo === "usuario" ? visitante.usuario : null;
+  const rutaPerfilPropio = usuario ? await obtenerRutaPerfilPropio(usuario) : null;
+
+  // Primero, ¿es mía? Solo la empresa que la publicó ve las postulaciones.
+  const vista = usuario ? await obtenerBusquedaDeEmpresa(analisis.data, usuario) : null;
+
+  if (!vista) {
+    const publica = await obtenerBusquedaPublica(analisis.data, visitante);
+    if (!publica) notFound();
+
+    return (
+      <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          {publica.titulo}
+        </h1>
+        <div className="mt-4">
+          <BusquedaPublicaPantalla busqueda={publica} visitante={visitante} />
+        </div>
+        <BarraInferior rutaPerfilPropio={rutaPerfilPropio} />
+      </main>
+    );
+  }
 
   // Abrir la lista es verlas (ver el comentario de marcarPostulacionesVistas).
   await marcarPostulacionesVistas(vista.busqueda.id);
 
-  const rutaPerfilPropio = await obtenerRutaPerfilPropio(usuario);
   const { busqueda, postulaciones } = vista;
 
   return (
@@ -79,7 +100,7 @@ export default async function PostulacionesDeBusqueda({
             <TarjetaPostulacion
               key={postulacion.id}
               postulacion={postulacion}
-              visitante={{ tipo: "usuario", usuario }}
+              visitante={visitante}
             />
           ))}
         </div>

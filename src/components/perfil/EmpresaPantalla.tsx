@@ -109,41 +109,43 @@ export function EmpresaPantalla({
           <h2 className="font-display text-base font-semibold text-slate-900">Búsquedas abiertas</h2>
           <ul className="space-y-3">
             {empresa.busquedasAbiertas.map((busqueda) => (
-              <li key={busqueda.id} className="rounded-xl border border-slate-200 p-3">
-                <p className="font-medium text-slate-900">{busqueda.titulo}</p>
-                {busqueda.modalidad ? (
-                  <p className="text-xs font-medium uppercase tracking-wide text-slate-600">
-                    {nombreModalidad(busqueda.modalidad)}
+              // Toda la ficha es un enlace a la búsqueda completa, donde está
+              // el botón de postularse (y, si la búsqueda es tuya, sus
+              // postulaciones). Antes solo había un enlace para la empresa
+              // dueña y el resto se quedaba sin salida.
+              <li key={busqueda.id}>
+                <Link
+                  href={`/busquedas/${busqueda.id}`}
+                  className="block rounded-xl border border-l-4 border-slate-200 border-l-brand-600 bg-brand-50 p-3 transition-shadow duration-200 hover:shadow-card-hover"
+                >
+                  <p className="font-display font-semibold text-slate-900">{busqueda.titulo}</p>
+                  {busqueda.modalidad ? (
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-600">
+                      {nombreModalidad(busqueda.modalidad)}
+                    </p>
+                  ) : null}
+                  <p className="text-sm text-slate-600">{busqueda.descripcion}</p>
+                  {busqueda.habilidades.length > 0 ? (
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {busqueda.habilidades.map((h) => (
+                        <li
+                          key={h.id}
+                          className="rounded-full border border-brand-600/20 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
+                        >
+                          {h.nombre}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {busqueda.encajePorcentaje !== null ? (
+                    <div className="mt-2">
+                      <BarraEncaje porcentaje={busqueda.encajePorcentaje} tamano="fino" />
+                    </div>
+                  ) : null}
+                  <p className="pt-2 text-sm font-medium text-brand-700">
+                    {vista.propia ? "Ver postulaciones →" : "Ver la búsqueda →"}
                   </p>
-                ) : null}
-                <p className="text-sm text-slate-600">{busqueda.descripcion}</p>
-                {busqueda.habilidades.length > 0 ? (
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {busqueda.habilidades.map((h) => (
-                      <li
-                        key={h.id}
-                        className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-mono text-slate-700"
-                      >
-                        {h.nombre}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {vista.propia ? (
-                  <p className="pt-2">
-                    <Link
-                      href={`/busquedas/${busqueda.id}`}
-                      className="inline-flex min-h-11 items-center text-sm font-medium text-brand-700 hover:underline"
-                    >
-                      Ver postulaciones →
-                    </Link>
-                  </p>
-                ) : null}
-                {busqueda.encajePorcentaje !== null ? (
-                  <div className="mt-2">
-                    <BarraEncaje porcentaje={busqueda.encajePorcentaje} tamano="fino" />
-                  </div>
-                ) : null}
+                </Link>
               </li>
             ))}
           </ul>

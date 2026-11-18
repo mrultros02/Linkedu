@@ -38,4 +38,6 @@ export async function postularse(formData: FormData): Promise<void> {
   }
 
   revalidatePath("/");
+  revalidatePath(`/busquedas/${analisis.data.busquedaId}`);
+  revalidatePath("/mis-postulaciones");
 }

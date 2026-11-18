@@ -5,7 +5,7 @@
 // los mismos que el feed y la búsqueda: el encaje no se guarda y no puede
 // decir una cosa aquí y otra allí.
 import { calcularEncaje, compararPorEncaje, type Encaje, type HabilidadBasica } from "@/lib/encaje";
-import type { UsuarioSesion } from "@/server/auth/session";
+import type { UsuarioSesion, Visitante } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { conversacionesCon } from "@/server/queries/mensajes";
 
@@ -313,4 +313,99 @@ export async function listarMisPostulaciones(usuario: UsuarioSesion): Promise<Mi
       propias,
     ),
   }));
+}
+
+export type BusquedaPublica = {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  estado: string;
+  modalidad: string | null;
+  creadoEn: Date;
+  sector: { codigo: string; nombre: string };
+  habilidades: HabilidadBasica[];
+  empresa: { id: string; nombre: string; foto: string | null; verificada: boolean };
+  /** Encaje de quien mira, solo si es una cuenta de profesional. */
+  encaje: Encaje | null;
+  /** Si quien mira ya se postuló, con el estado en el que está su postulación. */
+  miPostulacion: { estado: string } | null;
+};
+
+/**
+ * La misma búsqueda, vista por quien NO es la empresa que la publicó: lo que
+ * pide, quién la publica y el encaje de quien mira. Es pública —el feed ya
+ * las enseña a cualquiera, incluido el invitado—, así que no hay nada que
+ * ocultar aquí; lo que no sale es quién se ha postulado, que es de la empresa.
+ */
+export async function obtenerBusquedaPublica(
+  id: string,
+  visitante: Visitante,
+): Promise<BusquedaPublica | null> {
+  const fila = await db.busqueda.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      titulo: true,
+      descripcion: true,
+      estado: true,
+      modalidad: true,
+      creadoEn: true,
+      sector: { select: { codigo: true, nombre: true } },
+      habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
+      empresa: {
+        select: {
+          id: true,
+          nombre: true,
+          logo: true,
+          verificada: true,
+          user: { select: { image: true } },
+        },
+      },
+    },
+  });
+  if (!fila) return null;
+
+  const exigidas = fila.habilidadesRequeridas.map((h) => h.habilidad);
+
+  let encaje: Encaje | null = null;
+  let miPostulacion: { estado: string } | null = null;
+
+  if (visitante.tipo === "usuario" && visitante.usuario.tipoCuenta === "PROFESIONAL") {
+    const perfil = await db.perfilProfesional.findUnique({
+      where: { userId: visitante.usuario.id },
+      select: {
+        id: true,
+        habilidades: { select: { habilidad: { select: { id: true, nombre: true } } } },
+      },
+    });
+    if (perfil) {
+      encaje = calcularEncaje(
+        exigidas,
+        perfil.habilidades.map((h) => h.habilidad),
+      );
+      miPostulacion = await db.postulacion.findUnique({
+        where: { busquedaId_perfilProfesionalId: { busquedaId: id, perfilProfesionalId: perfil.id } },
+        select: { estado: true },
+      });
+    }
+  }
+
+  return {
+    id: fila.id,
+    titulo: fila.titulo,
+    descripcion: fila.descripcion,
+    estado: fila.estado,
+    modalidad: fila.modalidad,
+    creadoEn: fila.creadoEn,
+    sector: fila.sector,
+    habilidades: exigidas,
+    empresa: {
+      id: fila.empresa.id,
+      nombre: fila.empresa.nombre,
+      foto: fila.empresa.logo ?? fila.empresa.user.image,
+      verificada: fila.empresa.verificada,
+    },
+    encaje,
+    miPostulacion,
+  };
 }

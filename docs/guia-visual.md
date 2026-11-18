@@ -455,6 +455,12 @@ Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente �
 - **Hilo**: mis mensajes a la derecha con fondo `bg-brand-50`, los suyos a la izquierda con `bg-slate-100`. Además de posición y color, **cada burbuja dice quién escribe y cuándo** (`Tú · hace 5 min`): el color no es el único portador de significado.
 - **Botón "Escribir"**: tres estados y ninguno es un botón gris desactivado — invitado (enlace a crear cuenta), sin permiso (una frase con lo que falta: "Conecta con esta persona para poder escribirle") y permitido (botón, que pone "Ver conversación" si ya existe).
 
+### Pantalla de una búsqueda abierta
+
+Misma identidad que su tarjeta en el feed —`border-l-4 border-l-brand-600 bg-brand-50`— para que se reconozca como la misma cosa al llegar desde el feed o desde el perfil de la empresa. Dentro, el indicador de encaje en blanco y las pastillas de habilidad con borde `border-brand-600/20`, igual que en la tarjeta.
+
+En el **perfil de una empresa**, cada búsqueda abierta es una ficha clicable entera (no un enlace de texto al final), con el mismo verde y franja, y `hover:shadow-card-hover` para confirmar que se puede pulsar. El texto de la llamada cambia según quién mire: "Ver postulaciones →" para la empresa dueña, "Ver la búsqueda →" para el resto.
+
 ### Decidir sobre una postulación
 
 En la ficha de cada persona, a la derecha, junto a "Ver perfil" y "Escribir":
