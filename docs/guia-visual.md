@@ -393,6 +393,8 @@ El radio sube con el tamaño para que la esquina se vea igual de redondeada en u
 
 La imagen del avatar es **decorativa** (`alt=""` y `aria-hidden`), igual que las iniciales: en todas las pantallas el nombre va escrito al lado, y con `alt={nombre}` un lector de pantalla lo decía dos veces seguidas. Lo decide la prop `tipo` de `Avatar` (`"persona"` por defecto): **cualquier sitio donde el avatar pueda ser de una empresa tiene que pasarla** — feed, mensajería, sugerencias, visitas, postulaciones, barra superior y las dos pantallas de perfil.
 
+**De dónde sale la imagen**: de `Empresa.logo` o de `PerfilProfesional.foto`, **no de `User.image`**, que el registro no rellena. La barra superior no tiene esas filas a mano (solo la sesión), así que se las resuelve el layout con `obtenerIdentidadDeBarra`.
+
 ### Botones
 
 - Primario: `bg-brand-700 text-white shadow-card hover:bg-brand-800 hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 rounded-lg px-4 py-2 text-sm font-semibold` — es la única acción de la pantalla con sombra propia (añadido 2026-11-18): ayuda a que la vista vaya primero a él, coherente con "lo importante se ve primero".

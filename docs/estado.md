@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 113 pruebas unitarias |
-| `npm run test:e2e` | 88 pruebas de navegador |
+| `npm run test:e2e` | 91 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -81,7 +81,7 @@ Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pe
 
 - **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
 - **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **6 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 6 siguen con iniciales** (Adrián, Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva.
-- **El logotipo de una empresa no sale en la barra superior**: ahí se pinta `User.image` y el logotipo vive en `Empresa.logo`, así que una empresa se ve con sus iniciales solo en esa barra. Arreglo pequeño, sin hacer.
+- **El retrato de un profesional no sale en la barra superior**: ahí se pinta `User.image`, que el registro no rellena, y el retrato vive en `PerfilProfesional.foto`. Las **empresas** ya están arregladas (el layout resuelve el logotipo con `obtenerIdentidadDeBarra`); hacer lo mismo con los profesionales es añadir una rama a esa función.
 - **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
 - **Edición avanzada de perfiles**: certificaciones, cursos impartidos y creados, alianzas y búsquedas publicadas se ven pero no se editan (`docs/producto.md`, recorte 4). Publicar una búsqueda nueva tampoco: las cinco vienen de los datos iniciales.

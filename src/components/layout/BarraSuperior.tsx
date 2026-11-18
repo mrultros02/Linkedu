@@ -12,11 +12,17 @@ type Props = {
   visitante: Visitante;
   /** Sector propio, para teñir el avatar. */
   sectorPropio?: string | null;
+  /**
+   * Logotipo de la empresa o foto de la cuenta. Null deja las iniciales.
+   * Lo resuelve el layout (`obtenerIdentidadDeBarra`), porque el logotipo no
+   * está en la sesión sino en `Empresa.logo`.
+   */
+  foto?: string | null;
   /** Conversaciones con algo sin leer. 0 si no hay o si no hay sesión. */
   mensajesSinLeer?: number;
 };
 
-export function BarraSuperior({ visitante, sectorPropio, mensajesSinLeer = 0 }: Props) {
+export function BarraSuperior({ visitante, sectorPropio, foto = null, mensajesSinLeer = 0 }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
       {/* En móvil el buscador baja a una segunda fila: cinco elementos en una
@@ -55,7 +61,7 @@ export function BarraSuperior({ visitante, sectorPropio, mensajesSinLeer = 0 }: 
             </span>
             <Avatar
               nombre={visitante.usuario.name}
-              foto={visitante.usuario.image}
+              foto={foto}
               sector={sectorPropio}
               tamano="sm"
               tipo={visitante.usuario.tipoCuenta === "EMPRESA" ? "empresa" : "persona"}

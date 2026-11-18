@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { BarraSuperior } from "@/components/layout/BarraSuperior";
 import { obtenerVisitante } from "@/server/auth/session";
 import { contarConversacionesSinLeer } from "@/server/queries/mensajes";
-import { obtenerSectorDeUsuario } from "@/server/queries/usuarios";
+import { obtenerIdentidadDeBarra } from "@/server/queries/usuarios";
 
 // Armazón de la aplicación. Aquí se aplica la primera decisión de interfaz:
 // sin sesión y sin haber entrado como invitado, la primera pantalla es el
@@ -14,19 +14,20 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
 
   // Las dos cosas que la barra superior necesita en TODAS las pantallas, en
   // un solo sitio: así ninguna pantalla se olvida de pasarlas.
-  const [sectorPropio, mensajesSinLeer] =
+  const [identidad, mensajesSinLeer] =
     visitante.tipo === "usuario"
       ? await Promise.all([
-          obtenerSectorDeUsuario(visitante.usuario),
+          obtenerIdentidadDeBarra(visitante.usuario),
           contarConversacionesSinLeer(visitante.usuario),
         ])
-      : [null, 0];
+      : [{ sectorCodigo: null, foto: null }, 0];
 
   return (
     <div className="min-h-screen">
       <BarraSuperior
         visitante={visitante}
-        sectorPropio={sectorPropio}
+        sectorPropio={identidad.sectorCodigo}
+        foto={identidad.foto}
         mensajesSinLeer={mensajesSinLeer}
       />
       {children}

@@ -3,30 +3,54 @@
 import type { UsuarioSesion } from "@/server/auth/session";
 import { db } from "@/server/db";
 
+/** Lo que la barra superior necesita de quien ha iniciado sesión. */
+export type IdentidadDeBarra = {
+  /** Para teñir el avatar con el color del sector. */
+  sectorCodigo: string | null;
+  /** Logotipo o foto a mostrar; null para que salgan las iniciales. */
+  foto: string | null;
+};
+
+const SIN_IDENTIDAD: IdentidadDeBarra = { sectorCodigo: null, foto: null };
+
 /**
- * Código del sector del usuario de la sesión: el suyo si es profesional, el
- * primero de su empresa si es empresa. Null si aún no tiene fila de dominio
- * (no debería pasar: registro crea las dos cosas juntas) o si no inició sesión.
+ * Sector y avatar de la barra superior, en una sola lectura.
+ *
+ * Una **empresa** se ve con su logotipo (`Empresa.logo`), igual que en el
+ * resto de la aplicación: antes la barra pintaba `User.image`, que el registro
+ * no rellena, así que era el único sitio donde una empresa con logotipo seguía
+ * viéndose con sus iniciales.
+ *
+ * Un **profesional** sigue con `User.image`. Su retrato vive en
+ * `PerfilProfesional.foto` y tiene exactamente el mismo desajuste, pero
+ * cambiarlo no estaba en el encargo; está anotado en `docs/estado.md`.
  */
-export async function obtenerSectorDeUsuario(
+export async function obtenerIdentidadDeBarra(
   usuario: UsuarioSesion | null,
-): Promise<string | null> {
-  if (!usuario) return null;
+): Promise<IdentidadDeBarra> {
+  if (!usuario) return SIN_IDENTIDAD;
 
   if (usuario.tipoCuenta === "PROFESIONAL") {
     const perfil = await db.perfilProfesional.findUnique({
       where: { userId: usuario.id },
       select: { sector: { select: { codigo: true } } },
     });
-    return perfil?.sector.codigo ?? null;
+    return { sectorCodigo: perfil?.sector.codigo ?? null, foto: usuario.image };
   }
 
-  const empresaSector = await db.empresaSector.findFirst({
-    where: { empresa: { userId: usuario.id } },
-    select: { sector: { select: { codigo: true } } },
-    orderBy: { id: "asc" },
+  const empresa = await db.empresa.findUnique({
+    where: { userId: usuario.id },
+    select: {
+      logo: true,
+      sectores: { select: { sector: { select: { codigo: true } } }, orderBy: { id: "asc" }, take: 1 },
+    },
   });
-  return empresaSector?.sector.codigo ?? null;
+  if (!empresa) return { ...SIN_IDENTIDAD, foto: usuario.image };
+
+  return {
+    sectorCodigo: empresa.sectores[0]?.sector.codigo ?? null,
+    foto: empresa.logo ?? usuario.image,
+  };
 }
 
 /**
