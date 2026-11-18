@@ -129,3 +129,38 @@ test.describe("Color de las tarjetas del feed", () => {
     expect(await recuadro(PENTESTING).evaluate((n) => getComputedStyle(n).backgroundColor)).toBe(VERDE_SUAVE);
   });
 });
+
+test.describe("Título de la búsqueda en la tarjeta del feed", () => {
+  const TITULO_PENTESTING = "Instructor/a de Pentesting Web";
+
+  test("la tarjeta enseña qué se busca, encima del texto, y lleva a la búsqueda", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await entrar(page, MATEO);
+
+    const ficha = tarjeta(page, PENTESTING);
+    const titulo = ficha.getByRole("heading", { name: TITULO_PENTESTING });
+    await expect(titulo).toBeVisible();
+
+    // Encima del texto de la publicación, no debajo.
+    const cajaTitulo = (await titulo.boundingBox())!;
+    const cajaTexto = (await ficha.getByText(PENTESTING).first().boundingBox())!;
+    expect(cajaTitulo.y).toBeLessThan(cajaTexto.y);
+
+    // Y desde ahí se llega a la búsqueda completa.
+    await titulo.getByRole("link").click();
+    await expect(page).toHaveURL(/\/busquedas\/.+/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(TITULO_PENTESTING);
+  });
+
+  test("una publicación que no es una búsqueda no gana ningún título", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await entrar(page, MATEO);
+
+    const dePersona = page
+      .locator("main article")
+      .filter({ hasText: "Lucía Fernández Prada" })
+      .first();
+    await expect(dePersona).toBeVisible();
+    await expect(dePersona.getByRole("heading")).toHaveCount(0);
+  });
+});

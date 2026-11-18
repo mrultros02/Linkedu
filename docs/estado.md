@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 113 pruebas unitarias |
-| `npm run test:e2e` | 77 pruebas de navegador |
+| `npm run test:e2e` | 79 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.

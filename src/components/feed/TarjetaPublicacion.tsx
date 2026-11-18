@@ -129,6 +129,20 @@ export function TarjetaPublicacion({
 
       <EtiquetaTipo tipo={publicacion.tipo} />
 
+      {/* Qué se busca, antes de por qué. El texto de la publicación es la
+          presentación que escribe la empresa; el título es el puesto, y era
+          lo único que no se leía en el feed: estaba solo en la pantalla de la
+          búsqueda. Nivel "título de tarjeta propia" de la jerarquía
+          (docs/guia-visual.md, sección 4); la etiqueta es `h2` porque en la
+          portada el único encabezado por encima es el `h1` de la página. */}
+      {esBusqueda && publicacion.busqueda ? (
+        <h2 className="font-display text-lg font-semibold text-slate-900">
+          <Link href={`/busquedas/${publicacion.busqueda.id}`} className="hover:underline">
+            {publicacion.busqueda.titulo}
+          </Link>
+        </h2>
+      ) : null}
+
       <p className="whitespace-pre-wrap break-words text-slate-800">{publicacion.contenido}</p>
 
       {/* Sin descripción escrita a mano no se muestra: una imagen sin describir

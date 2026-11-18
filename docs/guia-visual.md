@@ -336,7 +336,7 @@ Para no tocar de más al aplicar esto:
 - Etiqueta de tipo (solo si no es texto libre): `text-xs font-semibold uppercase tracking-wide text-slate-500` + icono 16px `text-slate-500`.
   - **Texto libre**: sin etiqueta de tipo (caso más común, se queda "neutro").
   - **Novedad de curso**: mini-tarjeta interior con nombre del curso + modalidad (`bg-slate-100 rounded-xl p-3` — nivel "hundido" de la sección 2; antes era `bg-slate-50`, el mismo tono que el fondo de la página, así que no se distinguía de nada).
-  - **Búsqueda de empresa**: indicador de encaje + botón "Postularme". El color de la tarjeta sigue las **dos señales** de más abajo.
+  - **Búsqueda de empresa**: **título de la búsqueda** como encabezado encima del texto de la publicación (`font-display text-lg font-semibold`, nivel "título de tarjeta propia" de la sección 4, enlazado a su pantalla), indicador de encaje y botón "Postularme". El título es el puesto; el texto de la publicación es la presentación que escribe la empresa, y hasta ahora el puesto solo se leía entrando en la búsqueda. El color de la tarjeta sigue las **dos señales** de más abajo.
 
 #### Las dos señales verdes de una tarjeta, que no significan lo mismo (revisado 2026-11-18)
 
