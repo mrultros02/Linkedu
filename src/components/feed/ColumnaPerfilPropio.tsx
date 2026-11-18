@@ -64,7 +64,12 @@ export function ColumnaPerfilPropio({
           {resumen.visitas !== null ? (
             <div className="flex justify-between">
               <dt className="text-slate-600">Visitas a tu perfil</dt>
-              <dd className="font-medium text-slate-900">{resumen.visitas}</dd>
+              <dd className="font-medium text-slate-900">
+                <Link href="/visitas" className="text-brand-700 hover:underline">
+                  {resumen.visitas}
+                  <span className="sr-only"> — ver quién ha visto tu perfil</span>
+                </Link>
+              </dd>
             </div>
           ) : null}
         </dl>
@@ -96,7 +101,10 @@ export function ColumnaPerfilPropio({
       {resumen.visitas !== null ? (
         <p className="border-t border-slate-100 pt-3 text-sm">
           <span className="text-slate-600">Visitas a tu perfil: </span>
-          <span className="font-medium text-slate-900">{resumen.visitas}</span>
+          <Link href="/visitas" className="font-medium text-brand-700 hover:underline">
+            {resumen.visitas}
+            <span className="sr-only"> — ver quién ha visto tu perfil</span>
+          </Link>
         </p>
       ) : null}
       <VerMiPerfil ruta={rutaPerfilPropio} />

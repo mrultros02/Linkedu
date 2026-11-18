@@ -5,8 +5,10 @@
 // dueño del perfil tiene plan PREMIUM. Nadie más puede leer esta tabla desde
 // la aplicación.
 //
-// Qué se enseña: solo el recuento total de visitas al dueño premium (de
-// momento ni siquiera la lista de quién visitó, ver `obtenerResumenPerfilPropio`).
+// Qué se enseña: al dueño del perfil, y solo si su plan es PREMIUM, el
+// recuento en su tarjeta de la portada y la lista completa en /visitas
+// (`src/server/queries/visitas.ts`). A una cuenta gratuita no se le enseña ni
+// el número. Nadie puede ver las visitas de otra persona.
 //
 // Reglas (docs/producto.md): solo se registra cuando quien mira tiene cuenta
 // (el invitado no tiene identidad que guardar), nunca cuando alguien visita su

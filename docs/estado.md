@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 103 pruebas unitarias |
-| `npm run test:e2e` | 59 pruebas de navegador |
+| `npm run test:e2e` | 62 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -51,6 +51,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 - **Encaje y orden del feed** como funciones puras con pruebas: mismo cálculo para el feed y para la búsqueda, para que no puedan contradecirse.
 - **Edición de perfil** (`/editar-perfil`), con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, **quién puede ver el perfil** y habilidades con nivel) y empresa (nombre, descripción, web y sectores). Se llega desde la tarjeta de la portada y desde el propio perfil.
 - **Postulaciones de la empresa** (`/busquedas`): mis búsquedas publicadas con cuántas personas se han postulado a cada una, y la lista de cada una **ordenada por encaje**, con qué coincide y qué falta, y botón para escribirle. Abrir la lista marca las postulaciones como vistas, y desde ahí se **acepta o se descarta** (con deshacer).
+- **Quién ha visto tu perfil** (`/visitas`): la cuenta premium ve la lista de quién ha entrado y cuándo; la gratuita, ni el número. Se llega desde el recuento de la tarjeta de la portada.
 - **Mis postulaciones** (`/mis-postulaciones`): el profesional ve en qué estado está cada una (enviada, vista, aceptada o descartada), con su encaje de hoy. El estado sale también en la propia búsqueda del feed.
 - **Mensajería** (`/mensajes`): conversaciones uno a uno con la tabla completa de permisos, límite mensual de 15/100 conversaciones nuevas, mensajes sin leer en la barra superior y botón "Escribir" en los perfiles y en los resultados de la búsqueda. Sin tiempo real: el hilo se refresca solo cada 5 segundos.
 - **Búsqueda con encaje** (`/buscar`): formadores por sector, texto (nombre y titular) y habilidades de la taxonomía, ordenados por encaje, con filtro opcional de encaje mínimo. Los filtros viven en la URL, respeta la visibilidad de cada perfil y explica cada porcentaje ("encaja al 67 %, le falta Terraform").
@@ -67,7 +68,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 
 ## Lo que queda, en orden
 
-**Todo lo que no se recorta está hecho.** Lo que queda es lo de la lista "Si sobra tiempo" de `docs/producto.md`, en este orden: **alianzas editables** (proponer y aceptar) y **"quién ha visto tu perfil" en pantalla** (las visitas ya se registran).
+**Todo lo que no se recorta está hecho**, y de la lista "Si sobra tiempo" ya solo queda una cosa: las **alianzas editables** (que una empresa proponga una alianza a otra y la otra acepte o rechace). Hoy las alianzas se ven en los perfiles, pero vienen todas de los datos iniciales.
 
 ## A medias o pendiente de decidir
 

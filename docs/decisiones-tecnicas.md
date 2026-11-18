@@ -137,6 +137,13 @@ La prueba de navegador que existía no lo detectó porque solo comprobaba que el
 - **Las habilidades se reemplazan solo entre las que se mostraron.** El formulario envía un campo oculto por cada habilidad que había en pantalla; el servidor borra y recrea solo esas. Así, al cambiar de sector no desaparecen sin avisar las habilidades del sector anterior: siguen a la vista y se quitan a mano.
 - **La visibilidad del perfil ya se puede cambiar.** Hasta ahora se respetaba en todas las consultas pero no había forma de elegirla (skill `rgpd-privacidad`); es un campo principal, no "edición avanzada".
 
+## "Quién ha visto tu perfil"
+
+- **Si el plan no es premium, la tabla ni se consulta.** `listarVisitasAMiPerfil` mira el plan de la sesión y vuelve antes de tocar la base de datos: lo que no se lee no se puede filtrar mal al pintar. El plan sale de la sesión, nunca de lo que diga el cliente.
+- **Solo del propio perfil**: se resuelve el `perfilProfesionalId` o el `empresaId` a partir del `userId` de la sesión. No hay forma de pedir las visitas de otra persona.
+- **Se listan también las visitas de quien tiene el perfil en privado.** La visibilidad decide quién te encuentra en un listado, no si puedes saber quién ha entrado en tu perfil; esa persona ha ido allí por voluntad propia. Su perfil, al abrirlo desde la lista, sigue con su propia regla de visibilidad.
+- Pendiente para una fase posterior (skill `rgpd-privacidad`): un **modo de navegación privada**, como el de LinkedIn, para quien no quiera dejar rastro.
+
 ## Reglas que el modelo de datos deja al código (para `backend-dev`)
 
 - **Una sola conversación por pareja**: no hay restricción en la base de datos (la mensajería está modelada con una tabla de participantes, reutilizable para grupos). Antes de crear una conversación hay que buscar si ya existe una con esos dos participantes.
