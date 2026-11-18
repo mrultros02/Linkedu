@@ -356,6 +356,15 @@ Compartida por feed y búsqueda: "← Anterior", "Página N de M" y "Siguiente �
 - **Hilo**: mis mensajes a la derecha con fondo `bg-brand-50`, los suyos a la izquierda con `bg-slate-100`. Además de posición y color, **cada burbuja dice quién escribe y cuándo** (`Tú · hace 5 min`): el color no es el único portador de significado.
 - **Botón "Escribir"**: tres estados y ninguno es un botón gris desactivado — invitado (enlace a crear cuenta), sin permiso (una frase con lo que falta: "Conecta con esta persona para poder escribirle") y permitido (botón, que pone "Ver conversación" si ya existe).
 
+### Decidir sobre una postulación
+
+En la ficha de cada persona, a la derecha, junto a "Ver perfil" y "Escribir":
+
+- Sin decidir: **"Descartar"** (secundario) y **"Aceptar"** (primario), en ese orden — la acción que avanza, la última y la más visible.
+- Ya decidida: la etiqueta de estado arriba (`success` para aceptada, `slate` para descartada) y un botón **"Deshacer"**. Nunca se queda sin salida.
+
+Los estados se nombran desde `src/lib/estado-postulacion.ts`, con dos redacciones: la de la empresa ("Aceptada") y la del profesional ("Te han aceptado"). Una decisión no se comunica solo con color: siempre lleva su palabra.
+
 ### Formulario de edición de perfil
 
 Dos tarjetas (los datos y las habilidades) y un botón primario "Guardar cambios" fuera de ellas, con el aviso de resultado al lado: `text-success-700` al guardar, `text-error-700` si algo falla.

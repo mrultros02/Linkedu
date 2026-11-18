@@ -117,7 +117,9 @@ test.describe("Flujo principal completo", () => {
     await expect(tarjetaBusqueda.getByText(/^Encajas al \d+ %$/)).toBeVisible();
 
     await tarjetaBusqueda.getByRole("button", { name: "Postularme" }).click();
-    await expect(tarjetaBusqueda.getByText("Ya te has postulado.")).toBeVisible();
+    await expect(tarjetaBusqueda.getByText("Te has postulado.")).toBeVisible();
+    // Y desde el primer momento ve en qué estado está.
+    await expect(tarjetaBusqueda.getByText("Enviada, todavía sin abrir")).toBeVisible();
 
     // ── 5. La empresa ve la postulación, ordenada por encaje ─────────────
     await page.context().clearCookies();
@@ -135,5 +137,17 @@ test.describe("Flujo principal completo", () => {
     await expect(ficha.getByText(/^Encaja al \d+ %$/)).toBeVisible();
     // Y puede seguir la conversación que ya había abierto con él.
     await expect(ficha.getByRole("button", { name: "Ver conversación" })).toBeVisible();
+
+    // ── Y decide: la acepta, y él lo ve en sus postulaciones ─────────────
+    await ficha.getByRole("button", { name: "Aceptar" }).click();
+    await expect(
+      page.locator(`[data-postulacion]`, { hasText: FORMADOR_NOMBRE }).getByText("Aceptada"),
+    ).toBeVisible();
+
+    await page.context().clearCookies();
+    await entrar(page, FORMADOR);
+    await page.goto("/mis-postulaciones");
+    await expect(page.getByText("Instructor/a de Machine Learning")).toBeVisible();
+    await expect(page.getByText("Te han aceptado")).toBeVisible();
   });
 });

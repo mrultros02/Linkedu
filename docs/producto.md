@@ -74,6 +74,10 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 
   El **invitado** no escribe ni responde: se le invita a crear cuenta.
 - **Qué cuenta para el límite mensual**: solo las conversaciones **nuevas que inicia una empresa** con un profesional **sin relación previa**. No cuentan las que abre con quien **sigue a la empresa** o **se ha postulado** a una de sus búsquedas (es la lectura de "profesionales conectados" para una empresa: entre empresa y profesional no existe la conexión mutua, que es cosa de dos profesionales). Tampoco cuentan las conversaciones entre dos empresas, que ya exigen alianza o seguimiento. Se cuenta por **mes natural**, y se decide **al crear la conversación**: no se recalcula después.
+- **Qué hace la empresa con una postulación**: puede **aceptarla** o **descartarla**, y puede **deshacer** su decisión mientras no cierre la búsqueda. Son cuatro estados: *enviada* (recién llegada), *vista* (la empresa ya la ha abierto), *aceptada* y *descartada*.
+  - **El profesional ve en qué estado está la suya**, en su pantalla "Mis postulaciones" y en la propia búsqueda del feed. Saber que te han descartado es peor que no saberlo solo si no te lo dicen: sin estado, la persona se queda esperando.
+  - En pantalla se dice **"descartar"**, no "rechazar": describe lo mismo con menos dureza para quien lo lee en su propia ficha.
+  - Aceptar **no** crea la conversación ni cierra la búsqueda: son pasos aparte que decide la empresa.
 - **Modelo de negocio**: **freemium para todos**, con funciones premium similares a las de LinkedIn.
   - **Precio provisional**: **15 €/mes** (cifra orientativa, por revisar con el especialista de modelo de negocio).
   - **Funciones premium decididas**: ver **quién ha visto tu perfil**; para empresas, **100 conversaciones nuevas al mes** en lugar de 15.

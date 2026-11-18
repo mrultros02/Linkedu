@@ -9,10 +9,34 @@ import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { IconoBusqueda, IconoCurso, IconoLogro } from "@/components/ui/Iconos";
 import { IndicadorEncaje } from "@/components/ui/IndicadorEncaje";
 import { nombreModalidad } from "@/lib/modalidades";
+import { textoEstadoPostulacion } from "@/lib/estado-postulacion";
 import { fechaRelativa } from "@/lib/fecha-relativa";
 import type { PublicacionFeed } from "@/server/queries/feed";
 import type { Visitante } from "@/server/auth/session";
 import { postularse } from "@/server/actions/busquedas";
+
+/**
+ * Qué ha pasado con mi postulación a esta búsqueda. Antes solo decía "ya te
+ * has postulado": ahora dice si la han visto, aceptado o descartado
+ * (docs/producto.md), y enlaza a la pantalla donde están todas.
+ */
+function EstadoDeMiPostulacion({ estado }: { estado: string }) {
+  const texto = textoEstadoPostulacion(estado);
+
+  return (
+    <p className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-medium text-slate-700">Te has postulado.</span>
+      {texto ? (
+        <span className={`${texto.clases} rounded-full px-2 py-0.5 text-xs font-medium`}>
+          {texto.profesional}
+        </span>
+      ) : null}
+      <Link href="/mis-postulaciones" className="font-medium text-brand-700 hover:underline">
+        Mis postulaciones
+      </Link>
+    </p>
+  );
+}
 
 function EtiquetaTipo({ tipo }: { tipo: PublicacionFeed["tipo"] }) {
   const config = {
@@ -146,8 +170,8 @@ export function TarjetaPublicacion({
                 Ver postulaciones →
               </Link>
             ) : null
-          ) : publicacion.busqueda.yaPostulado ? (
-            <p className="text-sm font-medium text-success-700">Ya te has postulado.</p>
+          ) : publicacion.busqueda.miPostulacion ? (
+            <EstadoDeMiPostulacion estado={publicacion.busqueda.miPostulacion.estado} />
           ) : visitante.tipo === "usuario" ? (
             <form action={postularse}>
               <input type="hidden" name="busquedaId" value={publicacion.busqueda.id} />

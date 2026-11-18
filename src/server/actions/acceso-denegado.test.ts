@@ -1,8 +1,11 @@
 // Prueba de acceso denegado (convenciones-nextjs): quien no ha iniciado
-// sesión no puede publicar, dar me gusta, comentar, postularse, conectar ni
-// seguir. Cada acción nueva empieza llamando a `exigirUsuario`/`exigirProfesional`;
-// aquí se simula que esa comprobación falla, como le pasaría a un invitado o a
-// alguien sin sesión, y se comprueba que la acción no continúa.
+// sesión no puede publicar, dar me gusta, comentar, postularse, conectar,
+// seguir, escribir, editar su perfil ni decidir sobre una postulación.
+// Cada acción nueva empieza llamando a `exigirUsuario`/`exigirProfesional`/
+// `exigirEmpresa`; aquí se simula que esa comprobación falla, como le pasaría
+// a un invitado o a alguien sin sesión, y se comprueba que no continúa.
+//
+// Al añadir una server action, añádela también aquí.
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/server/db", () => ({ db: {} }));
@@ -12,13 +15,22 @@ vi.mock("@/server/auth/session", async (importOriginal) => {
   const denegado = vi.fn(async () => {
     throw new real.SinPermisoError("Hay que iniciar sesión");
   });
-  return { ...real, exigirUsuario: denegado, exigirProfesional: denegado };
+  return {
+    ...real,
+    exigirUsuario: denegado,
+    exigirProfesional: denegado,
+    exigirEmpresa: denegado,
+  };
 });
 
 import { comentarPublicacion, crearPublicacion, darMeGusta } from "@/server/actions/publicaciones";
 import { postularse } from "@/server/actions/busquedas";
 import { enviarSolicitudConexion, seguirEmpresa } from "@/server/actions/relaciones";
+import { abrirConversacion, enviarMensaje } from "@/server/actions/mensajes";
+import { guardarPerfilEmpresa, guardarPerfilProfesional } from "@/server/actions/perfil";
+import { responderPostulacion } from "@/server/actions/postulaciones";
 import { ESTADO_PUBLICAR_INICIAL } from "@/schemas/publicaciones";
+import { ESTADO_INICIAL } from "@/schemas/cuentas";
 
 function datosDe(campos: Record<string, string>): FormData {
   const datos = new FormData();
@@ -55,5 +67,35 @@ describe("acceso denegado sin sesión", () => {
 
   it("no se puede seguir a una empresa", async () => {
     await expect(seguirEmpresa(datosDe({ empresaId: "empresa-1" }))).rejects.toThrow(/iniciar sesión/i);
+  });
+
+  it("no se puede abrir una conversación", async () => {
+    await expect(abrirConversacion(datosDe({ destinatarioUserId: "user-1" }))).rejects.toThrow(
+      /iniciar sesión/i,
+    );
+  });
+
+  it("no se puede enviar un mensaje", async () => {
+    await expect(
+      enviarMensaje({ ok: false }, datosDe({ conversacionId: "conv-1", contenido: "Hola" })),
+    ).rejects.toThrow(/iniciar sesión/i);
+  });
+
+  it("no se puede editar un perfil de profesional", async () => {
+    await expect(
+      guardarPerfilProfesional(ESTADO_INICIAL, datosDe({ titular: "Formadora" })),
+    ).rejects.toThrow(/iniciar sesión/i);
+  });
+
+  it("no se puede editar un perfil de empresa", async () => {
+    await expect(
+      guardarPerfilEmpresa(ESTADO_INICIAL, datosDe({ nombre: "Empresa" })),
+    ).rejects.toThrow(/iniciar sesión/i);
+  });
+
+  it("no se puede aceptar ni descartar una postulación", async () => {
+    await expect(
+      responderPostulacion(datosDe({ postulacionId: "post-1", decision: "ACEPTADA" })),
+    ).rejects.toThrow(/iniciar sesión/i);
   });
 });

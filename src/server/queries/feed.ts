@@ -44,7 +44,8 @@ export type PublicacionFeed = {
         modalidad: string | null;
         habilidades: HabilidadBasica[];
         encaje: Encaje | null;
-        yaPostulado: boolean;
+        /** Mi postulación a esta búsqueda, con su estado. Null si no me he postulado. */
+        miPostulacion: { estado: string } | null;
       }
     | null;
 };
@@ -182,7 +183,7 @@ export async function obtenerFeed(opciones: {
             estado: true,
             modalidad: true,
             habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
-            postulaciones: { select: { perfilProfesionalId: true } },
+            postulaciones: { select: { perfilProfesionalId: true, estado: true } },
           },
         },
       },
@@ -259,9 +260,12 @@ export async function obtenerFeed(opciones: {
             modalidad: fila.busqueda.modalidad,
             habilidades: fila.busqueda.habilidadesRequeridas.map((h) => h.habilidad),
             encaje,
-            yaPostulado:
-              contexto.perfilProfesionalId != null &&
-              fila.busqueda.postulaciones.some((p) => p.perfilProfesionalId === contexto.perfilProfesionalId),
+            miPostulacion:
+              contexto.perfilProfesionalId == null
+                ? null
+                : fila.busqueda.postulaciones.find(
+                    (p) => p.perfilProfesionalId === contexto.perfilProfesionalId,
+                  ) ?? null,
           }
         : null,
     };

@@ -228,3 +228,89 @@ export async function marcarPostulacionesVistas(busquedaId: string): Promise<voi
     data: { estado: "VISTA" },
   });
 }
+
+export type MiPostulacion = {
+  id: string;
+  estado: string;
+  creadoEn: Date;
+  busqueda: {
+    id: string;
+    titulo: string;
+    estado: string;
+    sector: { codigo: string; nombre: string };
+  };
+  empresa: { id: string; nombre: string; foto: string | null; verificada: boolean };
+  encaje: Encaje;
+};
+
+/**
+ * Mis postulaciones, la más reciente primero, con el estado en el que están
+ * (docs/producto.md: el profesional ve en qué estado está la suya). El encaje
+ * se recalcula al leer, como en todas partes: si la persona ha añadido
+ * habilidades desde que se postuló, el porcentaje que ve es el de ahora.
+ */
+export async function listarMisPostulaciones(usuario: UsuarioSesion): Promise<MiPostulacion[] | null> {
+  if (usuario.tipoCuenta !== "PROFESIONAL") return null;
+
+  const perfil = await db.perfilProfesional.findUnique({
+    where: { userId: usuario.id },
+    select: {
+      id: true,
+      habilidades: { select: { habilidad: { select: { id: true, nombre: true } } } },
+    },
+  });
+  if (!perfil) return null;
+
+  const propias = perfil.habilidades.map((h) => h.habilidad);
+
+  const filas = await db.postulacion.findMany({
+    where: { perfilProfesionalId: perfil.id },
+    orderBy: { creadoEn: "desc" },
+    take: 50,
+    select: {
+      id: true,
+      estado: true,
+      creadoEn: true,
+      busqueda: {
+        select: {
+          id: true,
+          titulo: true,
+          estado: true,
+          sector: { select: { codigo: true, nombre: true } },
+          habilidadesRequeridas: { select: { habilidad: { select: { id: true, nombre: true } } } },
+          empresa: {
+            select: {
+              id: true,
+              nombre: true,
+              logo: true,
+              verificada: true,
+              user: { select: { image: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return filas.map((fila) => ({
+    id: fila.id,
+    estado: fila.estado,
+    creadoEn: fila.creadoEn,
+    busqueda: {
+      id: fila.busqueda.id,
+      titulo: fila.busqueda.titulo,
+      estado: fila.busqueda.estado,
+      sector: fila.busqueda.sector,
+    },
+    empresa: {
+      id: fila.busqueda.empresa.id,
+      nombre: fila.busqueda.empresa.nombre,
+      foto: fila.busqueda.empresa.logo ?? fila.busqueda.empresa.user.image,
+      verificada: fila.busqueda.empresa.verificada,
+    },
+    encaje: calcularEncaje(
+      fila.busqueda.habilidadesRequeridas.map((h) => h.habilidad),
+      propias,
+    ),
+  }));
+}
