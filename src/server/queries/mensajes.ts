@@ -192,3 +192,33 @@ export async function buscarConversacionCon(
   });
   return fila?.id ?? null;
 }
+
+/**
+ * Con cuáles de estas personas ya tengo conversación. Una sola consulta para
+ * toda una lista, para que un listado no haga una consulta por fila.
+ * Devuelve: id de la otra persona → id de la conversación.
+ */
+export async function conversacionesCon(
+  usuario: UsuarioSesion,
+  otrosUserIds: string[],
+): Promise<Map<string, string>> {
+  if (otrosUserIds.length === 0) return new Map();
+
+  const filas = await db.conversacion.findMany({
+    where: {
+      AND: [
+        { participantes: { some: { usuarioId: usuario.id } } },
+        { participantes: { some: { usuarioId: { in: otrosUserIds } } } },
+      ],
+    },
+    select: { id: true, participantes: { select: { usuarioId: true } } },
+  });
+
+  const buscados = new Set(otrosUserIds);
+  const porUsuario = new Map<string, string>();
+  for (const fila of filas) {
+    const otro = fila.participantes.find((p) => p.usuarioId !== usuario.id && buscados.has(p.usuarioId));
+    if (otro) porUsuario.set(otro.usuarioId, fila.id);
+  }
+  return porUsuario;
+}

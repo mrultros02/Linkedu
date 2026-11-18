@@ -20,7 +20,7 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
 | `npm test` | 95 pruebas unitarias |
-| `npm run test:e2e` | 48 pruebas de navegador |
+| `npm run test:e2e` | 49 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -61,13 +61,11 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 4. ✅ El formador ve la búsqueda publicada y se postula
 5. ✅ La empresa ve la postulación, ordenada por encaje
 
-**El flujo principal funciona entero.** Falta la prueba de navegador que lo recorra de principio a fin.
+**El flujo principal funciona entero y hay una prueba de navegador que lo recorre de principio a fin** (`tests/flujo-principal.spec.ts`), con las cuentas de prueba. Va con **DataMind Academy** y **Adrián Font**: es la única pareja del seed en la que el formador no se ha postulado todavía y encaja de verdad (67 %). Si se cambian los datos iniciales, esa prueba es lo primero que hay que revisar.
 
 ## Lo que queda, en orden
 
 1. **Edición de perfil**, con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, habilidades con nivel) y empresa (nombre, descripción, web, sectores). Al construirla, añadir **"Editar perfil"** en la tarjeta de la portada y en el propio perfil, junto a "Ver mi perfil".
-2. **Prueba de navegador del flujo principal completo**, de los 5 pasos de principio a fin.
-
 Si sobra tiempo, en este orden: **alianzas editables** (proponer y aceptar) y **"quién ha visto tu perfil" en pantalla** (las visitas ya se registran).
 
 ## A medias o pendiente de decidir

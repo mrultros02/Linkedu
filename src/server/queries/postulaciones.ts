@@ -7,6 +7,7 @@
 import { calcularEncaje, compararPorEncaje, type Encaje, type HabilidadBasica } from "@/lib/encaje";
 import type { UsuarioSesion } from "@/server/auth/session";
 import { db } from "@/server/db";
+import { conversacionesCon } from "@/server/queries/mensajes";
 
 export type BusquedaDeEmpresa = {
   id: string;
@@ -40,6 +41,8 @@ export type PostulacionDetalle = {
     sector: { codigo: string; nombre: string };
   };
   encaje: Encaje;
+  /** Conversación que ya existe con esta persona, si la hay. */
+  conversacionId: string | null;
 };
 
 export type VistaBusquedaEmpresa = {
@@ -156,6 +159,13 @@ export async function obtenerBusquedaDeEmpresa(
 
   const exigidas = fila.habilidadesRequeridas.map((h) => h.habilidad);
 
+  // Una sola consulta para toda la lista, no una por ficha: así el botón
+  // puede decir "Ver conversación" cuando ya se habló con esa persona.
+  const conversaciones = await conversacionesCon(
+    usuario,
+    fila.postulaciones.map((p) => p.perfilProfesional.userId),
+  );
+
   const postulaciones: PostulacionDetalle[] = fila.postulaciones
     .map((postulacion) => {
       const p = postulacion.perfilProfesional;
@@ -178,6 +188,7 @@ export async function obtenerBusquedaDeEmpresa(
           exigidas,
           p.habilidades.map((h) => h.habilidad),
         ),
+        conversacionId: conversaciones.get(p.userId) ?? null,
       };
     })
     .sort((a, b) =>

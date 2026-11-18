@@ -16,8 +16,8 @@ import type { PostulacionDetalle } from "@/server/queries/postulaciones";
 //
 // Quien se postula a una búsqueda puede recibir mensajes de esa empresa sin
 // más requisitos (docs/producto.md), y esas conversaciones no gastan el cupo
-// mensual: por eso el botón "Escribir" se puede ofrecer siempre aquí.
-const PERMITIDO: EstadoContacto = { puedeEscribir: true, motivo: null, conversacionExistente: null };
+// mensual: por eso aquí el permiso se da por hecho y lo único que cambia es
+// si ya se había hablado con esa persona.
 
 const ESTADOS: Record<string, { texto: string; clases: string } | null> = {
   // ENVIADA no se pinta: al abrir esta pantalla pasan todas a VISTA, así que
@@ -38,6 +38,11 @@ export function TarjetaPostulacion({
   const { profesional } = postulacion;
   const ruta = `/perfil/${profesional.id}`;
   const estado = ESTADOS[postulacion.estado];
+  const contacto: EstadoContacto = {
+    puedeEscribir: true,
+    motivo: null,
+    conversacionExistente: postulacion.conversacionId,
+  };
 
   return (
     <Tarjeta className="space-y-3" data-postulacion={postulacion.id}>
@@ -79,7 +84,7 @@ export function TarjetaPostulacion({
         <BotonEscribir
           visitante={visitante}
           destinatarioUserId={profesional.userId}
-          estado={PERMITIDO}
+          estado={contacto}
         />
       </div>
     </Tarjeta>
