@@ -19,8 +19,8 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 | Comando | Para qué |
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
-| `npm test` | 103 pruebas unitarias |
-| `npm run test:e2e` | 62 pruebas de navegador |
+| `npm test` | 108 pruebas unitarias |
+| `npm run test:e2e` | 72 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -44,7 +44,7 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 - **Proyecto base**: Next 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, Prisma 7.10.1, PostgreSQL 18.6 en Docker. Versiones fijas a propósito; ver `docs/decisiones-tecnicas.md` antes de actualizar nada.
 - **Cuentas** con Better Auth: registro de profesional y de empresa, inicio de sesión, confirmación de correo (el enlace se imprime en la consola del servidor) y verificación de empresa por dominio.
 - **Modelo de datos completo** (29 tablas) y datos iniciales idempotentes.
-- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base.
+- **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada; la búsqueda abierta va en verde con franja de acento.
 - **Armazón**: sin sesión la primera pantalla es `/entrar`; modo invitado por cookie; buscador global con desplegable de sector que viaja en la URL (`?sector=`) y filtra feed y búsqueda a la vez.
 - **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
 - **Vista de perfil** de profesional y de empresa, enlazada desde el feed y las sugerencias.
@@ -52,9 +52,10 @@ Datos iniciales: 16 usuarios (4 empresas, una sin verificar a propósito, y 12 p
 - **Edición de perfil** (`/editar-perfil`), con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, **quién puede ver el perfil** y habilidades con nivel) y empresa (nombre, descripción, web y sectores). Se llega desde la tarjeta de la portada y desde el propio perfil.
 - **Postulaciones de la empresa** (`/busquedas`): mis búsquedas publicadas con cuántas personas se han postulado a cada una, y la lista de cada una **ordenada por encaje**, con qué coincide y qué falta, y botón para escribirle. Abrir la lista marca las postulaciones como vistas, y desde ahí se **acepta o se descarta** (con deshacer).
 - **Quién ha visto tu perfil** (`/visitas`): la cuenta premium ve la lista de quién ha entrado y cuándo; la gratuita, ni el número. Se llega desde el recuento de la tarjeta de la portada.
+- **Pantalla de una búsqueda** (`/busquedas/[id]`): la empresa que la publicó ve sus postulaciones; cualquier otra persona, la búsqueda con su encaje y el botón de postularse. Cada búsqueda abierta del perfil de empresa lleva ahí.
 - **Mis postulaciones** (`/mis-postulaciones`): el profesional ve en qué estado está cada una (enviada, vista, aceptada o descartada), con su encaje de hoy. El estado sale también en la propia búsqueda del feed.
 - **Mensajería** (`/mensajes`): conversaciones uno a uno con la tabla completa de permisos, límite mensual de 15/100 conversaciones nuevas, mensajes sin leer en la barra superior y botón "Escribir" en los perfiles y en los resultados de la búsqueda. Sin tiempo real: el hilo se refresca solo cada 5 segundos.
-- **Búsqueda con encaje** (`/buscar`): formadores por sector, texto (nombre y titular) y habilidades de la taxonomía, ordenados por encaje, con filtro opcional de encaje mínimo. Los filtros viven en la URL, respeta la visibilidad de cada perfil y explica cada porcentaje ("encaja al 67 %, le falta Terraform").
+- **Búsqueda con encaje** (`/buscar`), en dos pestañas: **Formadores** por sector, texto y habilidades, ordenados por encaje y con filtro de encaje mínimo; y **Empresas** por sector, con filtro de verificadas y su número de búsquedas abiertas. Los filtros viven en la URL, respeta la visibilidad de cada perfil y explica cada porcentaje ("encaja al 67 %, le falta Terraform").
 
 ## Flujo principal: dónde está
 

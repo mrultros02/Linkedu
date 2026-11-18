@@ -13,6 +13,12 @@ import type { CodigoSector } from "@/lib/sectores";
 
 export const PARAM_HABILIDAD = "habilidad";
 export const PARAM_ENCAJE_MINIMO = "encajeMin";
+export const PARAM_TIPO = "tipo";
+export const PARAM_VERIFICADAS = "verificadas";
+
+/** Qué se busca. "formadores" es lo de siempre y, por tanto, lo que no viaja en la URL. */
+export const TIPOS_BUSQUEDA = ["formadores", "empresas"] as const;
+export type TipoBusqueda = (typeof TIPOS_BUSQUEDA)[number];
 
 export const RUTA_BUSQUEDA = "/buscar";
 
@@ -26,11 +32,15 @@ export const ENCAJES_MINIMOS = [0, 40, 60, 80, 100] as const;
 export const MAXIMO_HABILIDADES = 12;
 
 export type FiltrosBusqueda = {
+  /** Pestaña: formadores (por defecto) o empresas. */
+  tipo: TipoBusqueda;
   sector: CodigoSector | null;
   texto: string;
   /** Códigos de la taxonomía, sin repetidos. Los inventados los descarta la consulta. */
   habilidades: string[];
   encajeMinimo: number;
+  /** Solo en la pestaña de empresas: enseñar únicamente las verificadas. */
+  soloVerificadas: boolean;
   pagina: number;
 };
 
@@ -62,8 +72,22 @@ export function encajeMinimoDeParametros(params: Parametros): number {
   return (ENCAJES_MINIMOS as readonly number[]).includes(numero) ? numero : 0;
 }
 
+/** Pestaña elegida. Un valor inventado cae en "formadores", como el sector. */
+export function tipoDeParametros(params: Parametros): TipoBusqueda {
+  const valor = params?.[PARAM_TIPO];
+  const texto = Array.isArray(valor) ? valor[0] : valor;
+  return (TIPOS_BUSQUEDA as readonly string[]).includes(texto ?? "")
+    ? (texto as TipoBusqueda)
+    : "formadores";
+}
+
 export function filtrosDeParametros(params: Parametros): FiltrosBusqueda {
+  const valorVerificadas = params?.[PARAM_VERIFICADAS];
+  const verificadas = Array.isArray(valorVerificadas) ? valorVerificadas[0] : valorVerificadas;
+
   return {
+    tipo: tipoDeParametros(params),
+    soloVerificadas: verificadas === "1",
     sector: sectorDeParametros(params),
     texto: textoDeParametros(params),
     habilidades: habilidadesDeParametros(params),
@@ -81,13 +105,23 @@ export function construirUrlBusqueda(
   filtros: FiltrosBusqueda,
   cambios: Partial<FiltrosBusqueda> = {},
 ): string {
-  const { sector, texto, habilidades, encajeMinimo, pagina } = { ...filtros, ...cambios };
+  const { tipo, sector, texto, habilidades, encajeMinimo, soloVerificadas, pagina } = {
+    ...filtros,
+    ...cambios,
+  };
 
   const params = new URLSearchParams();
+  // Cada filtro solo viaja si aporta algo, y solo en la pestaña donde existe:
+  // las habilidades y el encaje son de formadores; "verificadas", de empresas.
+  if (tipo !== "formadores") params.set(PARAM_TIPO, tipo);
   if (sector) params.set(PARAM_SECTOR, sector);
   if (texto) params.set(PARAM_BUSQUEDA, texto);
-  for (const codigo of habilidades) params.append(PARAM_HABILIDAD, codigo);
-  if (encajeMinimo > 0) params.set(PARAM_ENCAJE_MINIMO, String(encajeMinimo));
+  if (tipo === "formadores") {
+    for (const codigo of habilidades) params.append(PARAM_HABILIDAD, codigo);
+    if (encajeMinimo > 0) params.set(PARAM_ENCAJE_MINIMO, String(encajeMinimo));
+  } else if (soloVerificadas) {
+    params.set(PARAM_VERIFICADAS, "1");
+  }
   if (pagina > 1) params.set(PARAM_PAGINA, String(pagina));
 
   const consulta = params.toString();
@@ -104,5 +138,13 @@ export function urlSinHabilidad(filtros: FiltrosBusqueda, codigo: string): strin
 
 /** ¿Hay algún filtro puesto más allá del sector de la barra superior? */
 export function hayFiltrosPropios(filtros: FiltrosBusqueda): boolean {
-  return filtros.texto !== "" || filtros.habilidades.length > 0 || filtros.encajeMinimo > 0;
+  if (filtros.texto !== "") return true;
+  return filtros.tipo === "formadores"
+    ? filtros.habilidades.length > 0 || filtros.encajeMinimo > 0
+    : filtros.soloVerificadas;
+}
+
+/** URL de la otra pestaña, conservando sector y texto pero no sus filtros propios. */
+export function urlDePestana(filtros: FiltrosBusqueda, tipo: TipoBusqueda): string {
+  return construirUrlBusqueda(filtros, { tipo, pagina: 1 });
 }

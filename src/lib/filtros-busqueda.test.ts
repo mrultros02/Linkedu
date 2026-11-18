@@ -8,15 +8,18 @@ import {
   habilidadesDeParametros,
   hayFiltrosPropios,
   MAXIMO_HABILIDADES,
+  urlDePestana,
   urlSinHabilidad,
   type FiltrosBusqueda,
 } from "@/lib/filtros-busqueda";
 
 const SIN_FILTROS: FiltrosBusqueda = {
+  tipo: "formadores",
   sector: null,
   texto: "",
   habilidades: [],
   encajeMinimo: 0,
+  soloVerificadas: false,
   pagina: 1,
 };
 
@@ -69,10 +72,12 @@ describe("filtrosDeParametros", () => {
         pagina: "2",
       }),
     ).toEqual({
+      tipo: "formadores",
       sector: "cloud-devops",
       texto: "mateo",
       habilidades: ["kubernetes", "terraform"],
       encajeMinimo: 80,
+      soloVerificadas: false,
       pagina: 2,
     });
   });
@@ -111,11 +116,11 @@ describe("construirUrlBusqueda", () => {
 
   it("paginar conserva todos los filtros", () => {
     const filtros: FiltrosBusqueda = {
+      ...SIN_FILTROS,
       sector: "datos-ia",
       texto: "python",
       habilidades: ["sql"],
       encajeMinimo: 40,
-      pagina: 1,
     };
     expect(construirUrlBusqueda(filtros, { pagina: 3 })).toBe(
       "/buscar?sector=datos-ia&q=python&habilidad=sql&encajeMin=40&pagina=3",
@@ -143,5 +148,52 @@ describe("hayFiltrosPropios", () => {
     expect(hayFiltrosPropios({ ...SIN_FILTROS, texto: "ana" })).toBe(true);
     expect(hayFiltrosPropios({ ...SIN_FILTROS, habilidades: ["aws"] })).toBe(true);
     expect(hayFiltrosPropios({ ...SIN_FILTROS, encajeMinimo: 60 })).toBe(true);
+  });
+});
+
+describe("pestañas de la búsqueda", () => {
+  it("formadores es la pestaña por defecto y no ensucia la URL", () => {
+    expect(filtrosDeParametros({}).tipo).toBe("formadores");
+    expect(filtrosDeParametros({ tipo: "inventada" }).tipo).toBe("formadores");
+    expect(construirUrlBusqueda(SIN_FILTROS, { tipo: "formadores" })).toBe("/buscar");
+  });
+
+  it("la pestaña de empresas sí viaja, con su propio filtro", () => {
+    expect(
+      construirUrlBusqueda(SIN_FILTROS, { tipo: "empresas", soloVerificadas: true }),
+    ).toBe("/buscar?tipo=empresas&verificadas=1");
+  });
+
+  it("cada filtro solo viaja en la pestaña donde existe", () => {
+    const conTodo: FiltrosBusqueda = {
+      ...SIN_FILTROS,
+      habilidades: ["aws"],
+      encajeMinimo: 60,
+      soloVerificadas: true,
+    };
+    // En formadores no aparece "verificadas"...
+    expect(construirUrlBusqueda(conTodo)).toBe("/buscar?habilidad=aws&encajeMin=60");
+    // ...y en empresas no aparecen las habilidades ni el encaje.
+    expect(construirUrlBusqueda(conTodo, { tipo: "empresas" })).toBe(
+      "/buscar?tipo=empresas&verificadas=1",
+    );
+  });
+
+  it("cambiar de pestaña conserva el sector y el texto, y vuelve a la página 1", () => {
+    const filtros: FiltrosBusqueda = {
+      ...SIN_FILTROS,
+      sector: "datos-ia",
+      texto: "python",
+      habilidades: ["sql"],
+      pagina: 3,
+    };
+    expect(urlDePestana(filtros, "empresas")).toBe("/buscar?tipo=empresas&sector=datos-ia&q=python");
+  });
+
+  it("hayFiltrosPropios mira los de la pestaña en la que estás", () => {
+    expect(hayFiltrosPropios({ ...SIN_FILTROS, habilidades: ["aws"] })).toBe(true);
+    expect(hayFiltrosPropios({ ...SIN_FILTROS, tipo: "empresas", habilidades: ["aws"] })).toBe(false);
+    expect(hayFiltrosPropios({ ...SIN_FILTROS, tipo: "empresas", soloVerificadas: true })).toBe(true);
+    expect(hayFiltrosPropios({ ...SIN_FILTROS, soloVerificadas: true })).toBe(false);
   });
 });

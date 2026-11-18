@@ -436,6 +436,12 @@ Cada bloque es una `Tarjeta` independiente con su propio `<h2 class="font-displa
 
 **Cuenta de empresa**: ve los bloques 2 y 3 **sin botones**. El bloque 1 no aplica (el encaje mide cuánto cumple un profesional lo que pide una empresa, no al revés), y conectar y seguir son acciones de profesional; la acción de una empresa sobre un formador es escribirle, y llega con la mensajería.
 
+### Pestañas de la búsqueda
+
+Dos enlaces, no un control de JavaScript: la pestaña vive en la URL como el resto de los filtros, así que se puede compartir y funciona sin scripts. Mismo aspecto que el selector de tipo de cuenta del registro —grupo `bg-slate-100 p-1`, pestaña activa `bg-white text-brand-700 shadow-sm`—, y la activa lleva `aria-current="page"`, que es lo que la anuncia a un lector de pantalla: no basta con el fondo blanco.
+
+Cada pestaña enseña **solo sus propios filtros**: habilidades y encaje mínimo en "Formadores"; "solo verificadas" en "Empresas". Al cambiar de pestaña se conservan sector y texto, y se sueltan los filtros de la otra, que ahí no significan nada.
+
 ### Panel de filtros (búsqueda)
 
 Tarjeta con un formulario GET: todo lo que se elige acaba en la URL, así que no hay estado oculto ni botón de "limpiar" que haga magia.
