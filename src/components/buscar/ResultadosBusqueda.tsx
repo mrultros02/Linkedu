@@ -32,7 +32,9 @@ export function ResultadosBusqueda({
         <h2 id="titulo-resultados" className="font-display text-xl font-bold text-slate-900">
           {resultado.total === 1 ? "1 formador" : `${resultado.total} formadores`}
         </h2>
-        <p className="text-sm text-slate-600">{criterio}</p>
+        {/* Explicar el orden de una lista vacía es ruido: no hay nada que
+            ordenar, y lo que hace falta ahí es el estado vacío de abajo. */}
+        {resultado.total > 0 ? <p className="text-sm text-slate-600">{criterio}</p> : null}
         {resultado.topeAlcanzado ? (
           <p className="text-xs text-slate-500">
             Se han comparado los primeros perfiles que cumplen los filtros. Acota más para no
