@@ -47,7 +47,7 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 - **Modelo de datos completo** (29 tablas) y datos iniciales idempotentes.
 - **Guía visual aplicada**: tokens en `globals.css`, tres fuentes y componentes base. Incluye el ajuste de **profundidad y jerarquía** (decisión 12 de la guía): escala de sombra propia, niveles de superficie, jerarquía de títulos cerrada y espaciado de dos niveles. Una persona se ve redonda y una empresa cuadrada. En el feed, la **franja verde** dice que lo publica una empresa y el **fondo verde** que esa búsqueda encaja contigo (umbral del 50 %, `ENCAJE_DESTACADO`); por debajo, tarjeta normal, nunca roja ni ámbar.
 - **Armazón**: sin sesión la primera pantalla es `/entrar`; modo invitado por cookie; buscador global con desplegable de sector que viaja en la URL (`?sector=`) y filtra feed y búsqueda a la vez.
-- **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
+- **Portada**: feed social en **dos columnas** con los 4 tipos de publicación mezclados, orden mixto, compositor (solo texto), me gusta y comentarios. La tarjeta de una búsqueda abierta enseña el título de lo que se busca y lleva a su pantalla. A la derecha, mi perfil (con enlace y botón "Ver mi perfil") y debajo las sugerencias, también para cuentas de empresa. Una columna con barra inferior en móvil.
 - **Vista de perfil** de profesional y de empresa, enlazada desde el feed y las sugerencias.
 - **Encaje y orden del feed** como funciones puras con pruebas: mismo cálculo para el feed y para la búsqueda, para que no puedan contradecirse.
 - **Edición de perfil** (`/editar-perfil`), con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, **quién puede ver el perfil** y habilidades con nivel) y empresa (nombre, descripción, web y sectores). Se llega desde la tarjeta de la portada y desde el propio perfil.
@@ -71,13 +71,18 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 
 ## Lo que queda, en orden
 
-**Todo lo que no se recorta está hecho**, y de la lista "Si sobra tiempo" ya solo queda una cosa: las **alianzas editables** (que una empresa proponga una alianza a otra y la otra acepte o rechace). Hoy las alianzas se ven en los perfiles, pero vienen todas de los datos iniciales.
+**Todo lo que `docs/producto.md` marca como "no se recorta" está hecho y probado de punta a punta.** De la lista "Si sobra tiempo" ya solo queda una cosa:
+
+1. **Alianzas editables**: que una empresa proponga una alianza a otra y la otra la acepte o la rechace. Hoy las alianzas se ven en los dos perfiles, pero vienen todas de los datos iniciales. El modelo ya está entero (`Alianza`, con los tres estados, par ordenado y quién la propuso), así que es trabajo de pantalla y acciones, no de datos: en forma, lo mismo que aceptar y descartar una postulación.
+
+Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pendientes de la primera versión.
 
 ## A medias o pendiente de decidir
 
-- **La búsqueda es solo de profesionales**: el buscador de la barra ya no promete empresas. Si algún día las incluye, serán un bloque aparte (`docs/producto.md`): una empresa no tiene encaje porque no se le exigen habilidades.
-- **Tope de 200 perfiles por búsqueda**: el encaje se calcula en memoria porque no está guardado, así que la consulta tiene techo. Con 12 profesionales no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
+- **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
 - **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **6 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 6 siguen con iniciales** (Adrián, Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva.
+- **El logotipo de una empresa no sale en la barra superior**: ahí se pinta `User.image` y el logotipo vive en `Empresa.logo`, así que una empresa se ve con sus iniciales solo en esa barra. Arreglo pequeño, sin hacer.
+- **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
 - **Edición avanzada de perfiles**: certificaciones, cursos impartidos y creados, alianzas y búsquedas publicadas se ven pero no se editan (`docs/producto.md`, recorte 4). Publicar una búsqueda nueva tampoco: las cinco vienen de los datos iniciales.
 - **Aceptar no hace nada más**: no abre la conversación ni cierra la búsqueda. Son pasos aparte que decide la empresa (`docs/producto.md`). Tampoco hay aviso al profesional: lo ve al entrar, no le llega nada.
