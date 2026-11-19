@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 2026-11-18
+Última actualización: 2026-11-19
 
 Este archivo dice **dónde está el trabajo**. Las decisiones de producto están en `docs/producto.md` y las técnicas en `docs/decisiones-tecnicas.md`. Ambos están al día; leer los dos antes de tocar nada.
 
@@ -31,14 +31,16 @@ Contraseña para todas: **`formalink123`**
 
 | Correo | Tipo |
 |---|---|
-| `admin@nebulasec-academy.test` | empresa verificada y **premium** (ve las visitas a su perfil) |
-| `mateo.herrera@correo-demo.test` | profesional, plan gratuito |
-| `lucia.fernandez@correo-demo.test` | profesional, **premium** (ve las visitas a su perfil) |
-| `hola@cloudforge-training.test` | empresa verificada, plan gratuito (el límite de 15 conversaciones) |
+| `admin@nebulasec-academy.test` | empresa verificada y **premium** (ve la lista de visitas a su perfil) |
+| `mateo.herrera@correo-demo.test` | profesional **sin ninguna visita**: el estado vacío de `/visitas` |
+| `lucia.fernandez@correo-demo.test` | profesional **con visitas**: ve la lista, y es gratuita |
+| `hola@cloudforge-training.test` | empresa verificada, plan gratuito (el límite de 15 conversaciones y el reclamo de premium en `/visitas`) |
+
+**El premium es solo de empresa** (`docs/producto.md`, decidido el 2026-11-19): un profesional no tiene plan de pago y ve la lista de visitas siempre. Los dos profesionales de arriba son gratuitos.
 
 También hay **modo invitado**: en `/entrar`, "Entrar como invitado".
 
-Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una premium a propósito, y 12 profesionales, 3 por sector, 7 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
+Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una premium a propósito, y 12 profesionales gratuitos, 3 por sector, 7 de ellos con retrato), 26 habilidades, 20 publicaciones de los 4 tipos, 5 búsquedas, 9 postulaciones, 4 conversaciones, 10 visitas de perfil. Todo ficticio, con dominios `.test`.
 
 ## Hecho
 
@@ -53,7 +55,7 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 - **Edición de perfil** (`/editar-perfil`), con los campos principales: profesional (titular, resumen, sector, ubicación, disponibilidad, **quién puede ver el perfil** y habilidades con nivel) y empresa (nombre, descripción, web y sectores). Se llega desde la tarjeta de la portada y desde el propio perfil.
 - **Resumen en la tarjeta de empresa**: visitas recibidas y postulaciones pendientes, cada una a un toque de su pantalla.
 - **Postulaciones de la empresa** (`/busquedas`): mis búsquedas publicadas con cuántas personas se han postulado a cada una, y la lista de cada una **ordenada por encaje**, con qué coincide y qué falta, y botón para escribirle. Abrir la lista marca las postulaciones como vistas, y desde ahí se **acepta o se descarta** (con deshacer).
-- **Quién ha visto tu perfil** (`/visitas`): la cuenta premium ve la lista de quién ha entrado y cuándo; la gratuita ve el número y, al pulsarlo, qué gana con premium. Se llega desde el recuento de la tarjeta de la portada.
+- **Quién ha visto tu perfil** (`/visitas`): **cualquier profesional** ve la lista de quién ha entrado y cuándo, gratis; una **empresa** la ve solo con premium y, si es gratuita, ve el número y qué gana con premium. Se llega desde el recuento de la tarjeta de la portada.
 - **Pantalla de una búsqueda** (`/busquedas/[id]`): la empresa que la publicó ve sus postulaciones; cualquier otra persona, la búsqueda con su encaje y el botón de postularse. Cada búsqueda abierta del perfil de empresa lleva ahí.
 - **Mis postulaciones** (`/mis-postulaciones`): el profesional ve en qué estado está cada una (enviada, vista, aceptada o descartada), con su encaje de hoy. El estado sale también en la propia búsqueda del feed.
 - **Mensajería** (`/mensajes`): conversaciones uno a uno con la tabla completa de permisos, límite mensual de 15/100 conversaciones nuevas, mensajes sin leer en la barra superior y botón "Escribir" en los perfiles y en los resultados de la búsqueda. Sin tiempo real: el hilo se refresca solo cada 5 segundos.
@@ -71,9 +73,12 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 
 ## Lo que queda, en orden
 
-**Todo lo que `docs/producto.md` marca como "no se recorta" está hecho y probado de punta a punta.** De la lista "Si sobra tiempo" ya solo queda una cosa:
+**Todo lo que `docs/producto.md` marca como "no se recorta" está hecho y probado de punta a punta.** Lo que queda, en el orden decidido el 2026-11-19:
 
-1. **Alianzas editables**: que una empresa proponga una alianza a otra y la otra la acepte o la rechace. Hoy las alianzas se ven en los dos perfiles, pero vienen todas de los datos iniciales. El modelo ya está entero (`Alianza`, con los tres estados, par ordenado y quién la propuso), así que es trabajo de pantalla y acciones, no de datos: en forma, lo mismo que aceptar y descartar una postulación.
+1. **Publicar una búsqueda abierta**: hoy las cinco búsquedas vienen del seed y una empresa no puede crear otra. Es lo siguiente, y va antes de la página de bienvenida porque esa página promete ese paso.
+2. **Página de bienvenida sin sesión**: ampliar la portada para quien llega sin cuenta (cabecera, dos accesos, cómo funciona, diferenciadores, capturas, precios, pie). Exige mover el `redirect("/entrar")` de `src/app/(app)/layout.tsx`, que hoy impide que un anónimo llegue a la portada. Textos y estructura aprobados el 2026-11-19.
+3. **Exportar a CSV las postulaciones de una búsqueda** (premium de empresa): decidido el 2026-11-19 como la única función premium adicional, **sin construir todavía**. Hasta que exista, no se puede nombrar en la tabla de precios de la bienvenida.
+4. **Alianzas editables**: que una empresa proponga una alianza a otra y la otra la acepte o la rechace. Hoy las alianzas se ven en los dos perfiles, pero vienen todas de los datos iniciales. El modelo ya está entero (`Alianza`, con los tres estados, par ordenado y quién la propuso), así que es trabajo de pantalla y acciones, no de datos: en forma, lo mismo que aceptar y descartar una postulación.
 
 Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pendientes de la primera versión.
 
@@ -91,7 +96,7 @@ Quedó sin tocar, por decisión: que los bloques opcionales de un perfil (cursos
 ## A medias o pendiente de decidir
 
 - **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
-- **Tres estados vacíos no se pueden ver con los datos del seed**: `/visitas` sin visitas, `/busquedas` sin búsquedas y el perfil de una empresa sin búsquedas abiertas (las cuatro tienen alguna). Es código que nadie ve funcionar y que ninguna prueba cubre; el tercero se comprobó a mano, cerrando una búsqueda y devolviéndola a su sitio.
+- **Dos estados vacíos no se pueden ver con los datos del seed**: `/busquedas` sin búsquedas y el perfil de una empresa sin búsquedas abiertas (las cuatro tienen alguna). El tercero, `/visitas` sin visitas, **ya es alcanzable** desde la cuenta de Mateo y tiene prueba de navegador, desde que el profesional no necesita premium para ver su lista. Es código que nadie ve funcionar y que ninguna prueba cubre; el tercero se comprobó a mano, cerrando una búsqueda y devolviéndola a su sitio.
 - **Bloques opcionales que desaparecen en vez de decir que están vacíos**: cursos y alianzas en el perfil de empresa, habilidades, certificaciones y cursos en el de profesional. Señalado en la revisión final y dejado así a propósito: son bloques secundarios, no lo que la persona fue a buscar.
 - **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **7 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 5 siguen con iniciales** (Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva. La imagen se lee siempre de donde vive —`Empresa.logo` o `PerfilProfesional.foto`—, **nunca de `User.image`**, que el registro no rellena.
 - **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.

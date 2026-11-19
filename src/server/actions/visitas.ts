@@ -1,14 +1,13 @@
 // Registro de visitas a un perfil (dato personal, skill rgpd-privacidad).
 //
-// Por qué se guarda: alimenta la función premium "quién ha visto tu perfil"
-// (docs/producto.md), que solo lee `obtenerResumenPerfilPropio` cuando el
-// dueño del perfil tiene plan PREMIUM. Nadie más puede leer esta tabla desde
-// la aplicación.
+// Por qué se guarda: alimenta "quién ha visto tu perfil" (docs/producto.md).
+// Nadie más que el dueño del perfil puede leer esta tabla desde la aplicación.
 //
-// Qué se enseña: al dueño del perfil, y solo si su plan es PREMIUM, el
-// recuento en su tarjeta de la portada y la lista completa en /visitas
-// (`src/server/queries/visitas.ts`). A una cuenta gratuita no se le enseña ni
-// el número. Nadie puede ver las visitas de otra persona.
+// Qué se enseña, y a quién: el **recuento** lo ve cualquier dueño en su
+// tarjeta de la portada (`obtenerResumenPerfilPropio`). La **lista** de quién
+// ha entrado y cuándo la ve cualquier profesional y solo la empresa premium
+// (`src/server/queries/visitas.ts`). Nadie puede ver las visitas de otra
+// persona.
 //
 // Reglas (docs/producto.md): solo se registra cuando quien mira tiene cuenta
 // (el invitado no tiene identidad que guardar), nunca cuando alguien visita su

@@ -1,6 +1,6 @@
 # FormaLink — Documento de producto
 
-Última actualización: 2026-11-18
+Última actualización: 2026-11-19
 
 Este documento es la **única fuente de verdad** del producto. Si algo no está aquí, no está decidido.
 
@@ -86,11 +86,12 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - **El profesional ve en qué estado está la suya**, en su pantalla "Mis postulaciones" y en la propia búsqueda del feed. Saber que te han descartado es peor que no saberlo solo si no te lo dicen: sin estado, la persona se queda esperando.
   - En pantalla se dice **"descartar"**, no "rechazar": describe lo mismo con menos dureza para quien lo lee en su propia ficha.
   - Aceptar **no** crea la conversación ni cierra la búsqueda: son pasos aparte que decide la empresa.
-- **Modelo de negocio**: **freemium para todos**, con funciones premium similares a las de LinkedIn.
-  - **Precio provisional**: **15 €/mes** (cifra orientativa, por revisar con el especialista de modelo de negocio).
-  - **Funciones premium decididas**: ver **quién ha visto tu perfil**; para empresas, **100 conversaciones nuevas al mes** en lugar de 15.
-  - Otras funciones premium al estilo de LinkedIn: por proponer (especialista de modelo de negocio).
-- **"Quién ha visto tu perfil"**: **el número de visitas lo ve cualquier cuenta** en su tarjeta de la portada; lo que es premium es la **lista** de quién ha entrado y cuándo. Al pulsar el número, una cuenta gratuita llega a la pantalla que le explica qué se gana con premium. Las visitas de quien entra como invitado no se registran, porque no hay nombre que guardar.
+- **Modelo de negocio** (decidido el 2026-11-19): **el premium es solo para las cuentas de empresa**. Para un formador o creador de contenido, FormaLink es **gratis entero**: no existe plan de pago para profesionales.
+  - **Por qué**: los formadores son la oferta, y sin ellos la empresa no tiene a quién buscar. Cobrarles pronto frena el lado que hay que llenar primero, y su única función de pago habría sido la lista de visitas, que en una red recién nacida tiene dos o tres nombres.
+  - **Precio de la empresa**: **15 €/mes con el IVA incluido** (base de 12,40 € + 21 % de IVA), **por cuenta y mes**. El número grande que se enseña es el de 15 € y la base va en letra pequeña: frente a consumidores, el art. 60 del RDL 1/2007 obliga a informar del precio final completo también en publicidad. No se dice "desde 15 €" (no hay escala de planes) ni "por usuario" (una empresa es una cuenta).
+  - **Funciones premium de la empresa**, las tres y no más: la **lista** de quién ha visto su perfil, **100 conversaciones nuevas al mes** en lugar de 15, y **exportar a CSV las postulaciones** de una búsqueda.
+  - **Descartado a propósito**: vender el distintivo de verificación, pagar por aparecer antes en la búsqueda y cobrar por la navegación privada. Las tres rompen lo que hace creíble el encaje o la verificación, que es lo único que distingue a FormaLink.
+- **"Quién ha visto tu perfil"**: **el número de visitas lo ve cualquier cuenta** en su tarjeta de la portada. La **lista** de quién ha entrado y cuándo la ve **cualquier profesional** (es gratis para él) y **solo la empresa premium**. Al pulsar el número, una **empresa** gratuita llega a la pantalla que le explica qué gana con premium; un profesional llega a su lista. Las visitas de quien entra como invitado no se registran, porque no hay nombre que guardar.
 - **Resumen de la tarjeta de una empresa**: bajo sus sectores, dos filas con lo que ha pasado en su perfil y lo que tiene esperando respuesta — **visitas a tu perfil** (lleva a la lista) y **postulaciones recibidas** (lleva a sus búsquedas). **Pendiente** es quien espera respuesta: una postulación cuenta como pendiente hasta que se acepta o se descarta, aunque la empresa ya la haya abierto. Si hay pendientes, el número destaca.
 - **Mercado inicial**: **España, en español**. Conviene preparar el código para varios idiomas desde el principio.
 - **Stack técnico**: Next.js + TypeScript + Tailwind + PostgreSQL + Prisma.
@@ -114,7 +115,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Búsqueda | Dos pestañas: profesionales por sector y habilidades, ordenados por encaje y con filtro opcional de encaje mínimo; y empresas por sector, con filtro de verificadas y su número de búsquedas abiertas |
 | Búsquedas publicadas | La empresa publica qué busca; el profesional ve su encaje y se postula; la empresa ve las postulaciones ordenadas por encaje |
 | Mensajería | Conversaciones según los permisos decididos, con el límite de 15 o 100 conversaciones nuevas al mes; sin tiempo real (se actualiza al recargar o cada pocos segundos) |
-| Planes | Gratuito y premium, asignados en los datos (sin pagos en esta versión). El premium activa el límite de 100 conversaciones y "quién ha visto tu perfil" |
+| Planes | Gratuito y premium, asignados en los datos (sin pagos en esta versión). El premium es **solo de empresa** y activa el límite de 100 conversaciones, la lista de "quién ha visto tu perfil" y la exportación a CSV de las postulaciones. Un profesional no tiene plan de pago |
 | Visitas al perfil | Se registra quién visita cada perfil; las cuentas premium ven la lista |
 | Fotos de perfil | Los perfiles de los datos iniciales tienen foto generada con IA; los usuarios nuevos ven sus iniciales hasta que exista la subida de imágenes |
 | Verificación | Por dominio de correo: confirmación con enlace y comprobación de que el dominio coincide con la web de la empresa. En local, el correo de confirmación se muestra en la consola o en un buzón de pruebas, sin envío real |
@@ -142,7 +143,7 @@ La base de datos se rellena con un script (`prisma/seed.ts`) para que la platafo
   - **NébulaSec Academy**: empresa **verificada y premium** — ve la lista de quién ha visto su perfil y tiene 100 conversaciones nuevas al mes;
   - **CloudForge Training** y **DataMind Academy**: empresas verificadas y **gratuitas** — ven el número de visitas pero no la lista, y tienen 15 conversaciones al mes;
   - **CodeCrafters School**: empresa **sin verificar**, para el caso de la que no luce distintivo;
-  - **Lucía Fernández Prada**: profesional **premium**; **Mateo Herrera Solís**: profesional **gratuito**;
+  - **Lucía Fernández Prada** y **Mateo Herrera Solís**: los dos profesionales documentados, los dos **gratuitos** (no hay otra cosa para un formador). Lucía **tiene visitas** en su perfil y Mateo **ninguna**: así se puede enseñar tanto la lista como el estado vacío;
 - con **fotos de perfil generadas con IA** para todos los profesionales y logotipos generados para las empresas, guardadas en el proyecto (`public/`). Deben ser de personas que no existen, con licencia que permita usarlas, y coherentes con la diversidad de los perfiles;
 - con visitas al perfil de ejemplo, para que la lista de "quién ha visto tu perfil" no esté vacía.
 
@@ -172,12 +173,12 @@ El feed necesita los 4 tipos: es la portada y lo que da sensación de red social
 
 - **Arranque en frío:** un feed social necesita actividad. Los datos iniciales lo cubren en esta versión; para el lanzamiento real hará falta un plan (marketing y crecimiento).
 - **Alcance y plazo:** una red social completa en poco tiempo es ajustado. Se construye funcionalidad a funcionalidad y se recorta según la lista de arriba.
-- **Freemium para profesionales:** los formadores y creadores atraen a las empresas; cobrarles pronto puede frenar su llegada. A revisar con el especialista de modelo de negocio.
+- ~~**Freemium para profesionales**~~ — **resuelto el 2026-11-19**: no se les cobra nada. El premium es solo de empresa (ver "Modelo de negocio").
 - **Visitas al perfil y privacidad:** registrar quién ve cada perfil es un dato personal. En una fase posterior conviene ofrecer un modo de navegación privada, como LinkedIn (ver `rgpd-privacidad`).
 - **Mensajería y spam:** permisos y límites necesarios (ver la skill `rgpd-privacidad`, apartado de contacto responsable).
 
 ## Preguntas abiertas
 
-1. ¿Qué otras funciones premium, al estilo de LinkedIn? ¿El precio de 15 €/mes es igual para empresas y profesionales?
+1. ~~¿Qué otras funciones premium? ¿El precio de 15 €/mes es igual para empresas y profesionales?~~ — **respondida el 2026-11-19**: una sola función premium más (exportar postulaciones a CSV) y ningún precio para profesionales, porque no pagan. Ver "Modelo de negocio".
 2. ¿Cómo funciona una alianza en detalle? (tipos: co-formación, distribución…)
 3. ¿Cómo se consiguen las primeras empresas y profesionales reales?

@@ -1,8 +1,12 @@
-// "Quién ha visto tu perfil" (docs/producto.md: función premium).
+// "Quién ha visto tu perfil" (docs/producto.md).
+//
+// El premium solo existe para las cuentas de EMPRESA: un profesional ve la
+// lista siempre, aunque su plan sea gratuito. Los formadores son el lado que
+// hay que llenar primero y esta lista era su única función de pago.
 //
 // Dato personal (skill rgpd-privacidad): esta tabla solo se lee para
-// enseñársela al DUEÑO del perfil visitado, y solo si su plan es PREMIUM.
-// Nadie puede consultar las visitas de otra persona.
+// enseñársela al DUEÑO del perfil visitado. Nadie puede consultar las visitas
+// de otra persona.
 import type { UsuarioSesion } from "@/server/auth/session";
 import { db } from "@/server/db";
 
@@ -25,9 +29,9 @@ export type VisitaRecibida = {
 };
 
 export type VisitasAMiPerfil =
-  /** Plan premium: la lista completa. */
+  /** La lista completa: cualquier profesional, y la empresa premium. */
   | { tipo: "lista"; visitas: VisitaRecibida[] }
-  /** Plan gratuito: se le explica qué se pierde, sin enseñar ni el número. */
+  /** Solo le pasa a una EMPRESA gratuita: se le explica qué se pierde. */
   | { tipo: "sin-premium" }
   /** La cuenta no tiene todavía fila de perfil o de empresa. */
   | { tipo: "sin-perfil" };
@@ -93,9 +97,10 @@ function aVisitante(fila: FilaVisitante): VisitanteDePerfil {
 }
 
 /**
- * Quién ha visitado MI perfil. El plan se comprueba aquí, con el valor de la
- * sesión (nunca con lo que diga el cliente), y si no es premium ni siquiera
- * se consulta la tabla: lo que no se lee no se puede filtrar mal al pintar.
+ * Quién ha visitado MI perfil. El tipo de cuenta y el plan se comprueban aquí,
+ * con el valor de la sesión (nunca con lo que diga el cliente), y si no hay
+ * derecho a la lista ni siquiera se consulta la tabla: lo que no se lee no se
+ * puede filtrar mal al pintar.
  *
  * Se listan todas las visitas, también las de quien tiene el perfil en
  * privado: esa persona ha entrado en tu perfil por voluntad propia, y la
@@ -103,7 +108,10 @@ function aVisitante(fila: FilaVisitante): VisitanteDePerfil {
  * quién ha venido a verte. Su perfil, al abrirlo, sigue con su propia regla.
  */
 export async function listarVisitasAMiPerfil(usuario: UsuarioSesion): Promise<VisitasAMiPerfil> {
-  if (usuario.plan !== "PREMIUM") return { tipo: "sin-premium" };
+  // Para un profesional la lista es gratuita; a una empresa se le pide premium.
+  if (usuario.tipoCuenta === "EMPRESA" && usuario.plan !== "PREMIUM") {
+    return { tipo: "sin-premium" };
+  }
 
   const donde =
     usuario.tipoCuenta === "PROFESIONAL"

@@ -1,6 +1,10 @@
-// "Quién ha visto tu perfil" (docs/producto.md: función del plan premium).
-// Las visitas ya se registraban desde que existe la vista de perfil; esta es
-// la pantalla que por fin las enseña a su dueño.
+// "Quién ha visto tu perfil" (docs/producto.md). Las visitas ya se registraban
+// desde que existe la vista de perfil; esta es la pantalla que las enseña a su
+// dueño.
+//
+// Cualquier profesional ve la lista; a una EMPRESA gratuita se le explica que
+// es premium. Quien decide es `listarVisitasAMiPerfil`, no esta pantalla: aquí
+// solo se pinta el caso que devuelve.
 import Link from "next/link";
 
 import { BarraInferior } from "@/components/layout/BarraInferior";

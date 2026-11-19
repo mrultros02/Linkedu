@@ -88,10 +88,10 @@ const HABILIDADES: { codigo: string; nombre: string; sectores: string[] }[] = [
 // Empresas (4), una por sector. CodeCrafters se registra con un correo que
 // no coincide con su web: por eso queda sin distintivo de verificación.
 //
-// NébulaSec es la única **premium**, para poder enseñar desde una cuenta de
-// empresa lo que desbloquea el plan: la lista de quién ha visto tu perfil y
-// las 100 conversaciones nuevas al mes en vez de 15. Las otras tres son
-// gratuitas, que es lo que verá la mayoría.
+// NébulaSec es la única **premium**, y el premium solo existe para empresas
+// (docs/producto.md). Sirve para enseñar lo que desbloquea el plan: la lista
+// de quién ha visto tu perfil y las 100 conversaciones nuevas al mes en vez
+// de 15. Las otras tres son gratuitas, que es lo que verá la mayoría.
 //
 // Los logotipos son SVG hechos a mano en `public/seed/`, uno por empresa y
 // con el color de su sector (docs/producto.md: logotipos para las empresas,
@@ -174,9 +174,11 @@ type DatosProfesional = {
    */
   foto?: string;
   habilidades: { codigo: string; nivel: NivelHabilidad }[];
-  plan?: "GRATUITO" | "PREMIUM";
 };
 
+// Ningún profesional lleva plan: el premium es solo de las cuentas de empresa
+// (docs/producto.md). Todos quedan en GRATUITO, que es lo único que hay para
+// un formador, y todos ven la lista de quién ha visto su perfil.
 const PROFESIONALES: DatosProfesional[] = [
   // Ciberseguridad
   {
@@ -196,7 +198,6 @@ const PROFESIONALES: DatosProfesional[] = [
       { codigo: "hacking-etico", nivel: NivelHabilidad.EXPERTO },
       { codigo: "linux", nivel: NivelHabilidad.AVANZADO },
     ],
-    plan: "PREMIUM",
   },
   {
     clave: "mateo",
@@ -1064,7 +1065,6 @@ async function main() {
       nombre: p.nombre,
       email: p.email,
       tipoCuenta: "PROFESIONAL",
-      plan: p.plan,
     });
     usuarioIdPorClave.set(p.clave, usuario.id);
 
@@ -1356,9 +1356,10 @@ async function main() {
   console.log(`Visitas de perfil: ${VISITAS_PERFIL.length}`);
 
   console.log("\nCuentas de prueba (contraseña para todas: " + PASSWORD_DEMO + "):");
-  console.log("  Empresa:              admin@nebulasec-academy.test");
-  console.log("  Profesional gratuito: mateo.herrera@correo-demo.test");
-  console.log("  Profesional premium:  lucia.fernandez@correo-demo.test");
+  console.log("  Empresa premium:      admin@nebulasec-academy.test");
+  console.log("  Empresa gratuita:     hola@cloudforge-training.test");
+  console.log("  Profesional:          mateo.herrera@correo-demo.test");
+  console.log("  Profesional:          lucia.fernandez@correo-demo.test");
 }
 
 main()
