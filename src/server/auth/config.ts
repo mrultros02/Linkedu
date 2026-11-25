@@ -32,7 +32,7 @@ export const opcionesAuth = {
     sendVerificationEmail: async ({ user, url }) => {
       await enviarCorreo({
         para: user.email,
-        asunto: "Confirma tu correo en FormaLink",
+        asunto: "Confirma tu correo en LinkEdu",
         cuerpo: `Para confirmar tu correo, abre este enlace:\n\n${url}`,
       });
     },

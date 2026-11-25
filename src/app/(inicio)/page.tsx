@@ -45,7 +45,7 @@ export default async function Portada({
     // dos columnas ganaba siempre: la columna derecha nunca llegaba a su
     // sitio ni en una pantalla de 1900px. Ver docs/decisiones-tecnicas.md.
     <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-6 lg:pb-6">
-      <h1 className="sr-only">Portada de FormaLink</h1>
+      <h1 className="sr-only">Portada de LinkEdu</h1>
 
       {/* Dos niveles de espaciado (guía visual, sección 5): `space-y-6` entre
           bloques de distinta naturaleza —compositor y feed, mi perfil y las

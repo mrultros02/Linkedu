@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FormaLink",
+  title: "LinkEdu",
   description:
     "Red social profesional para empresas de formación y los formadores y creadores de contenido de su sector.",
 };

@@ -1,4 +1,4 @@
-# Base de datos de desarrollo de FormaLink.
+# Base de datos de desarrollo de LinkEdu.
 # Arrancar: npm run db:up   ·   Parar: npm run db:down   ·   Borrar datos: docker compose down -v
 services:
   db:

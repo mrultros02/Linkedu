@@ -149,7 +149,7 @@ const LETRA_PEQUENA: { lead: string; resto: React.ReactNode }[] = [
     lead: "Los formadores no pagan.",
     resto:
       "No existe plan premium para profesionales, y esta tabla no es la antesala de uno: para " +
-      "un formador o creador de contenido, FormaLink es gratis entero.",
+      "un formador o creador de contenido, LinkEdu es gratis entero.",
   },
   {
     lead: 'Qué cuenta como "conversación nueva".',
@@ -225,7 +225,7 @@ export function Precios() {
       </h2>
 
       <p className="mt-4 max-w-3xl text-base text-slate-600">
-        FormaLink es gratis entero para formadores y creadores de contenido: no hay plan de pago
+        LinkEdu es gratis entero para formadores y creadores de contenido: no hay plan de pago
         para profesionales. Para una empresa de formación también es gratis, con dos límites que
         el premium levanta. Te los enseñamos abajo, fila por fila.
       </p>
@@ -262,7 +262,7 @@ export function Precios() {
           </p>
           <p className="mt-2 text-xs text-slate-600">
             <strong>Todavía no se puede contratar el premium.</strong> No hay forma de pagar en
-            FormaLink y hoy no se cobra nada a nadie: ni a las empresas ni a los formadores.
+            LinkEdu y hoy no se cobra nada a nadie: ni a las empresas ni a los formadores.
             Publicamos el precio antes de poder cobrarlo porque preferimos que sepas de antemano
             qué será de pago el día que exista, en vez de que te lo encuentres luego. Hasta
             entonces, los 15 € son <strong>orientativos</strong> y pueden cambiar; lo que uses hoy no se te va a

@@ -23,7 +23,7 @@ export function Bienvenida() {
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
           <Link href="/" className="font-display text-lg font-bold text-brand-700">
-            FormaLink
+            LinkEdu
           </Link>
 
           {/* flex-wrap: si "Entrar como invitado" no cabe en la fila junto a
@@ -58,7 +58,7 @@ export function Bienvenida() {
               El sector exacto, no un mar de perfiles
             </p>
             <p className="mt-4 max-w-2xl text-base text-slate-600">
-              FormaLink une a las empresas de formación con los formadores y creadores de contenido
+              LinkEdu une a las empresas de formación con los formadores y creadores de contenido
               de su propia especialidad. Nada de currículums genéricos: cada perfil muestra cuánto
               encaja con lo que necesitas.
             </p>
@@ -100,7 +100,7 @@ export function Bienvenida() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="font-display text-lg font-bold text-brand-700">
-              FormaLink
+              LinkEdu
             </Link>
 
             <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-1">

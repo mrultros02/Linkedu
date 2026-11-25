@@ -1,4 +1,4 @@
-// Esquema de datos de FormaLink.
+// Esquema de datos de LinkEdu.
 // La URL de conexión está en prisma7.config.ts (Prisma 7), no aquí.
 // Modelo de dominio completo: lo define el agente `modelador-datos`.
 

@@ -29,7 +29,7 @@ export function BarraSuperior({ visitante, sectorPropio, foto = null, mensajesSi
           sola no caben en 390px y el campo de búsqueda quedaba inservible. */}
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-6">
         <Link href="/" className="mr-auto font-display text-lg font-bold text-brand-700 sm:mr-0">
-          FormaLink
+          LinkEdu
         </Link>
 
         <Suspense fallback={<div className="order-last w-full sm:order-none sm:w-auto sm:flex-1" />}>

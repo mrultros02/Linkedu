@@ -24,7 +24,7 @@ export const CAPTURAS_LANDING: Captura[] = [
     alto: 1520,
     pie: "Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector.",
     alt:
-      "Feed de FormaLink en un móvil, con el sector Cloud y DevOps elegido en la barra de " +
+      "Feed de LinkEdu en un móvil, con el sector Cloud y DevOps elegido en la barra de " +
       "arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien " +
       "la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform.",
   },
@@ -34,7 +34,7 @@ export const CAPTURAS_LANDING: Captura[] = [
     alto: 1520,
     pie: "Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más.",
     alt:
-      "Pestaña Formadores del buscador de FormaLink, con tres habilidades exigidas y el aviso " +
+      "Pestaña Formadores del buscador de LinkEdu, con tres habilidades exigidas y el aviso " +
       "«3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, " +
       "cada uno con las habilidades en las que coincide y las que le faltan.",
   },

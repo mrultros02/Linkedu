@@ -9,7 +9,7 @@ export default function LayoutAuth({ children }: { children: React.ReactNode }) 
         href="/"
         className="mx-auto mb-8 font-display text-2xl font-bold text-brand-700 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
       >
-        FormaLink
+        LinkEdu
       </Link>
       {children}
     </main>

@@ -4,7 +4,7 @@ import { BotonEnlace } from "@/components/ui/Boton";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 
 export const metadata: Metadata = {
-  title: "Sección pendiente – FormaLink",
+  title: "Sección pendiente – LinkEdu",
 };
 
 // Las cuatro variantes del pie de la bienvenida, con el mismo cuerpo de
@@ -34,7 +34,7 @@ export default async function PaginaLegalPendiente({
         {nombre} — todavía no disponible
       </h1>
       <p className="mt-4 text-base text-slate-600">
-        Estamos construyendo FormaLink por partes y esta sección no tiene contenido todavía. No
+        Estamos construyendo LinkEdu por partes y esta sección no tiene contenido todavía. No
         es un error: aquí no falta nada, es que aún no hemos llegado. Vuelve más adelante.
       </p>
       <BotonEnlace href="/" className="mt-6 w-full">

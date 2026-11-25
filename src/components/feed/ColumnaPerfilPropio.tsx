@@ -27,7 +27,7 @@ export function ColumnaPerfilPropio({
   if (visitante.tipo !== "usuario" || !resumen) {
     return (
       <Tarjeta className="space-y-3">
-        <h2 className="font-display text-lg font-semibold text-slate-900">Crea tu cuenta en FormaLink</h2>
+        <h2 className="font-display text-lg font-semibold text-slate-900">Crea tu cuenta en LinkEdu</h2>
         <p className="text-sm text-slate-600">
           Publica tus logros, conecta con formadores de tu sector y descubre búsquedas de empresas de
           formación en las que encajas, con tu porcentaje de encaje.
