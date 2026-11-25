@@ -1,8 +1,9 @@
-// Estado de carga de la PORTADA, y solo de la portada: vive dentro del grupo
-// de rutas (portada) a propósito. Si estuviera en la raíz de (app), su frontera
-// de Suspense haría que Next enviara la cabecera HTTP antes de que la página
-// pudiera decir "no encontrado", y /perfil/inexistente respondería 200 en vez
-// de 404. Además dibujaría columnas al cargar un perfil, que no las tiene.
+// Estado de carga de la PORTADA, y solo de la portada: vive dentro de su
+// propio grupo de rutas (inicio) a propósito. Si su frontera de Suspense
+// cubriera rutas hermanas, Next enviaría la cabecera HTTP antes de que la
+// página pudiera decir "no encontrado", y /perfil/inexistente respondería
+// 200 en vez de 404. Además dibujaría columnas al cargar un perfil, que no
+// las tiene.
 function Esqueleto({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 ${className}`} />;
 }

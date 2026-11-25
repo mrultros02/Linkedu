@@ -2,8 +2,8 @@
 
 Última actualización: 2026-11-25
 
-Pantalla para **quien llega sin sesión**. Amplía la portada actual (`src/app/(app)/(portada)`) para
-el visitante anónimo. Quien ya tiene sesión sigue yendo al feed y el **modo invitado no cambia**.
+Pantalla para **quien llega sin sesión**. Amplía la portada (`src/app/(inicio)`) para el
+visitante anónimo. Quien ya tiene sesión sigue yendo al feed y el **modo invitado no cambia**.
 
 Este documento tiene dos partes:
 1. **Decisiones tomadas** por la persona (abajo). Son firmes: no se reabren al construir.

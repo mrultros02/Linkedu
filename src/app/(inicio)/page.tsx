@@ -2,6 +2,8 @@
 // Izquierda, ancha: compositor y feed. Derecha: mi perfil arriba (o la
 // invitación a registrarse si soy invitado) y las sugerencias debajo.
 // Una sola columna y barra inferior en móvil.
+import { redirect } from "next/navigation";
+
 import { BarraInferior } from "@/components/layout/BarraInferior";
 import { ColumnaPerfilPropio } from "@/components/feed/ColumnaPerfilPropio";
 import { ColumnaSugerencias } from "@/components/feed/ColumnaSugerencias";
@@ -21,6 +23,9 @@ export default async function Portada({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const [visitante, params] = await Promise.all([obtenerVisitante(), searchParams]);
+  // El anónimo sigue yendo a /entrar por ahora. En el commit 3 esto pasa a
+  // devolver la bienvenida en vez de redirigir (docs/landing.md).
+  if (visitante.tipo === "anonimo") redirect("/entrar");
   const sector = sectorDeParametros(params);
   const pagina = paginaDeParametros(params);
   const usuario = visitante.tipo === "usuario" ? visitante.usuario : null;

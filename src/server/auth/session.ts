@@ -2,6 +2,7 @@
 // server action que necesite usuario identificado pasa por aquí.
 // Nunca se confía en lo que diga el cliente sobre quién es o qué plan tiene.
 import { headers } from "next/headers";
+import { cache } from "react";
 
 import type { Plan, TipoCuenta } from "@/schemas/cuentas";
 import { auth } from "@/server/auth/config";
@@ -17,8 +18,14 @@ export type UsuarioSesion = {
   plan: Plan;
 };
 
-/** Usuario de la sesión actual, o null si no ha iniciado sesión. */
-export async function obtenerUsuario(): Promise<UsuarioSesion | null> {
+/**
+ * Usuario de la sesión actual, o null si no ha iniciado sesión.
+ *
+ * Envuelta en `cache` de React porque ahora el layout de `(inicio)` y la
+ * página de la portada llaman los dos a `obtenerVisitante` (y por tanto a
+ * esta función) en la misma petición: sin esto, leería la sesión dos veces.
+ */
+export const obtenerUsuario = cache(async (): Promise<UsuarioSesion | null> => {
   const sesion = await auth.api.getSession({ headers: await headers() });
   if (!sesion) return null;
 
@@ -32,7 +39,7 @@ export async function obtenerUsuario(): Promise<UsuarioSesion | null> {
     tipoCuenta: user.tipoCuenta as TipoCuenta,
     plan: (user.plan as Plan) ?? "GRATUITO",
   };
-}
+});
 
 export class SinPermisoError extends Error {
   constructor(mensaje: string) {

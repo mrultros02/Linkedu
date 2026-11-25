@@ -2,7 +2,7 @@
 // encaje de cada uno, así que con la base de datos fría se nota: mejor un
 // esqueleto con la forma de la pantalla que una pantalla en blanco.
 // Vive dentro de /buscar, no en la raíz de (app): ver el comentario de
-// (portada)/loading.tsx, que explica por qué una frontera de Suspense ahí
+// (inicio)/loading.tsx, que explica por qué una frontera de Suspense ahí
 // arriba rompería el 404 de los perfiles.
 function Esqueleto({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 ${className}`} />;

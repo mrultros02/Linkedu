@@ -1,9 +1,18 @@
 import { redirect } from "next/navigation";
 
+import type { TipoCuenta } from "@/schemas/cuentas";
 import { obtenerUsuario } from "@/server/auth/session";
 import { listarSectores } from "@/server/queries/sectores";
 
 import { FormularioRegistro } from "./FormularioRegistro";
+
+// Qué pestaña preseleccionar según el `?tipo=` con que se llega (por
+// ejemplo, desde los dos accesos de la bienvenida). Cualquier valor no
+// reconocido, o su ausencia, se queda en el de hoy: PROFESIONAL.
+const TIPOS_POR_PARAMETRO: Record<string, TipoCuenta> = {
+  empresa: "EMPRESA",
+  profesional: "PROFESIONAL",
+};
 
 // Si llega desde una acción que pedía cuenta, se le explica por qué está aquí.
 const MOTIVOS: Record<string, string> = {
@@ -29,6 +38,9 @@ export default async function PaginaRegistro({
   const clave = Array.isArray(params.motivo) ? params.motivo[0] : params.motivo;
   const motivo = clave ? MOTIVOS[clave] : undefined;
 
+  const claveTipo = Array.isArray(params.tipo) ? params.tipo[0] : params.tipo;
+  const tipoInicial = claveTipo ? TIPOS_POR_PARAMETRO[claveTipo] : undefined;
+
   const sectores = await listarSectores();
 
   return (
@@ -41,7 +53,7 @@ export default async function PaginaRegistro({
           {motivo}
         </p>
       ) : null}
-      <FormularioRegistro sectores={sectores} />
+      <FormularioRegistro sectores={sectores} tipoInicial={tipoInicial} />
     </>
   );
 }

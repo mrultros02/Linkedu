@@ -61,7 +61,7 @@ test.describe("Acceso y privacidad del perfil", () => {
   // "no encontrado" respondiendo 200 engaña a cualquier cosa que lea el código
   // en vez del texto. Llegó a pasar, porque un loading.tsx en la raíz del grupo
   // abría una frontera de Suspense que enviaba la cabecera antes de tiempo; el
-  // esqueleto vive ahora en el grupo (portada) para que no vuelva a ocurrir.
+  // esqueleto vive ahora en el grupo (inicio) para que no vuelva a ocurrir.
   test("un id de perfil que no existe responde 404 y lo dice", async ({ page }) => {
     await entrarComo(page, MATEO);
     const respuesta = await page.goto("/perfil/no-existe-de-verdad-123");

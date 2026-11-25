@@ -12,7 +12,7 @@ import { ESTADO_INICIAL, type TipoCuenta } from "@/schemas/cuentas";
 import { registrarCuenta } from "@/server/actions/cuentas";
 import type { SectorDisponible } from "@/server/queries/sectores";
 
-type Props = { sectores: SectorDisponible[] };
+type Props = { sectores: SectorDisponible[]; tipoInicial?: TipoCuenta };
 
 /**
  * Avisa, sin asustar, cuando una empresa no va a poder verificarse con los
@@ -33,8 +33,8 @@ function avisoVerificacion(correo: string, web: string): string | null {
   return null;
 }
 
-export function FormularioRegistro({ sectores }: Props) {
-  const [tipoCuenta, setTipoCuenta] = useState<TipoCuenta>("PROFESIONAL");
+export function FormularioRegistro({ sectores, tipoInicial }: Props) {
+  const [tipoCuenta, setTipoCuenta] = useState<TipoCuenta>(tipoInicial ?? "PROFESIONAL");
   const [correo, setCorreo] = useState("");
   const [web, setWeb] = useState("");
   const [estado, formAction, enviando] = useActionState(registrarCuenta, ESTADO_INICIAL);
