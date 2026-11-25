@@ -91,7 +91,7 @@ test("el invitado ve la invitación a registrarse, no sugerencias", async ({ pag
   await page.goto("/");
 
   const columna = page.locator("main > aside");
-  await expect(columna.getByRole("heading", { name: "Crea tu cuenta en FormaLink" })).toBeVisible();
+  await expect(columna.getByRole("heading", { name: "Crea tu cuenta en LinkEdu" })).toBeVisible();
   await expect(columna.getByRole("link", { name: "Ver mi perfil" })).toHaveCount(0);
 });
 
