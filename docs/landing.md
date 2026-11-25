@@ -30,10 +30,15 @@ Este documento tiene dos partes:
    (`/busquedas/nueva`). Se puede contar sin reservas.
 6. **Titular**: «Encuentra al formador exacto de tu sector».
    **Subtítulo**: «El sector exacto, no un mar de perfiles».
-7. **Tres excepciones a la guía visual, aprobadas** (anotadas en `docs/guia-visual.md`):
+7. **Cuatro excepciones a la guía visual, aprobadas** (anotadas en `docs/guia-visual.md`,
+   decisión 15). Las tres primeras, el 2026-11-25 antes de construir; la cuarta, el mismo día al
+   ver la pantalla hecha:
    - esta pantalla lleva **su propia cabecera**, sin `BarraSuperior` ni `BarraInferior`;
    - **dos botones primarios con el mismo peso**, porque hay dos públicos y ninguno es secundario;
-   - **H1 a `sm:text-3xl`**, como en `/entrar` y `/registro`.
+   - **H1 a `sm:text-3xl`**, como en `/entrar` y `/registro`;
+   - **subtítulo del titular a `text-base sm:text-lg`**, en vez del `text-sm` de la fila
+     "Subtítulo / metadato bajo un título": aquí acompaña a un H1 de 30px, no a un título de 20,
+     y a 14px se leía como una nota al pie en vez de como la segunda frase del mensaje.
 
 ### Estructura aprobada, en orden
 
@@ -129,7 +134,8 @@ el enlace de invitado baja de línea con `flex-wrap`, el mismo recurso que ya us
 
 ### Bloque 2 — Mensaje principal
 
-Titular y subtítulo, firmes (decisión 6):
+Titular y subtítulo, firmes (decisión 6). El subtítulo va a `text-base sm:text-lg`, la cuarta
+excepción de la decisión 7:
 
 > # Encuentra al formador exacto de tu sector
 > El sector exacto, no un mar de perfiles

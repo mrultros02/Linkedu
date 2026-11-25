@@ -54,7 +54,7 @@ export function Bienvenida() {
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Encuentra al formador exacto de tu sector
             </h1>
-            <p className="mt-2 text-sm font-medium text-slate-600">
+            <p className="mt-2 text-base font-medium text-slate-600 sm:text-lg">
               El sector exacto, no un mar de perfiles
             </p>
             <p className="mt-4 max-w-2xl text-base text-slate-600">
