@@ -78,8 +78,12 @@ export function TarjetaPublicacion({
   const laPublicaUnaEmpresa = publicacion.autor.tipoCuenta === "EMPRESA";
   const miraUnProfesional =
     visitante.tipo === "usuario" && visitante.usuario.tipoCuenta === "PROFESIONAL";
+  // Una búsqueda cerrada tampoco se tiñe: el verde invita a postularse, y a
+  // esta ya no se puede. Encajar al 80 % con algo a lo que no puedes entrar no
+  // es una buena noticia que destacar.
+  const estaAbierta = publicacion.busqueda?.estado === "ABIERTA";
   const fondoDeEncaje =
-    esBusqueda && miraUnProfesional && encajeDestacado(publicacion.busqueda?.encaje);
+    esBusqueda && estaAbierta && miraUnProfesional && encajeDestacado(publicacion.busqueda?.encaje);
 
   const ESTILO_TARJETA = [
     "border-slate-200",
@@ -173,11 +177,18 @@ export function TarjetaPublicacion({
 
       {publicacion.tipo === "BUSQUEDA_PUBLICADA" && publicacion.busqueda ? (
         <div className="space-y-3">
-          {publicacion.busqueda.modalidad ? (
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-600">
-              {nombreModalidad(publicacion.busqueda.modalidad)}
-            </p>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {publicacion.busqueda.modalidad ? (
+              <span className="text-xs font-medium uppercase tracking-wide text-slate-600">
+                {nombreModalidad(publicacion.busqueda.modalidad)}
+              </span>
+            ) : null}
+            {publicacion.busqueda.estado !== "ABIERTA" ? (
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                Cerrada
+              </span>
+            ) : null}
+          </div>
 
           {publicacion.busqueda.habilidades.length > 0 ? (
             <ul className="flex flex-wrap gap-1.5">

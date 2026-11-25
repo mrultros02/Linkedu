@@ -1,7 +1,38 @@
+import { Boton } from "@/components/ui/Boton";
 import { EtiquetaSector } from "@/components/ui/EtiquetaSector";
 import { Tarjeta } from "@/components/ui/Tarjeta";
 import { nombreModalidad } from "@/lib/modalidades";
+import { cerrarBusqueda } from "@/server/actions/busquedas";
 import type { BusquedaDeEmpresa } from "@/server/queries/postulaciones";
+
+/**
+ * Cerrar va detrás de un desplegable, no de un botón suelto: no se puede
+ * deshacer (`docs/producto.md`: las decisiones sobre postulaciones se deshacen
+ * "mientras no cierre la búsqueda"), y un clic perdido no debería ser capaz de
+ * hacerlo. Sin JavaScript: `<details>` es HTML normal.
+ */
+function Cerrar({ busquedaId }: { busquedaId: string }) {
+  return (
+    <details className="border-t border-slate-100 pt-3">
+      <summary className="cursor-pointer text-sm font-medium text-slate-700">
+        Cerrar esta búsqueda
+      </summary>
+      <div className="mt-2 space-y-2">
+        <p className="text-sm text-slate-600">
+          Dejará de aparecer en la portada y en tu perfil, y nadie podrá postularse. Las
+          postulaciones que ya tienes se quedan como están, pero no podrás cambiar lo que hayas
+          decidido. No se puede reabrir.
+        </p>
+        <form action={cerrarBusqueda}>
+          <input type="hidden" name="busquedaId" value={busquedaId} />
+          <Boton type="submit" variante="secundario">
+            Cerrar la búsqueda
+          </Boton>
+        </form>
+      </div>
+    </details>
+  );
+}
 
 // Qué pide esta búsqueda. Las habilidades exigidas se repiten aquí a
 // propósito: son el denominador de todos los porcentajes de abajo, y sin
@@ -49,6 +80,8 @@ export function CabeceraBusqueda({ busqueda }: { busqueda: BusquedaDeEmpresa }) 
           calcular: las postulaciones salen por orden alfabético.
         </p>
       )}
+
+      {busqueda.estado === "ABIERTA" ? <Cerrar busquedaId={busqueda.id} /> : null}
     </Tarjeta>
   );
 }

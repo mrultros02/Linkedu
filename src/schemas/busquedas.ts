@@ -48,3 +48,11 @@ export const publicarBusquedaSchema = z.object({
 });
 
 export type DatosBusqueda = z.infer<typeof publicarBusquedaSchema>;
+
+/**
+ * Cerrar una búsqueda. Solo el id: quién puede cerrarla no se pregunta al
+ * formulario, se comprueba en la consulta contra el dueño.
+ */
+export const cerrarBusquedaSchema = z.object({
+  busquedaId: z.string().trim().min(1).max(60),
+});

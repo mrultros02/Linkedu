@@ -74,8 +74,9 @@ export function BusquedaPublicaPantalla({
 }) {
   // El mismo criterio que la tarjeta del feed, y por el mismo motivo: si aquí
   // el verde fuera siempre, una tarjeta blanca abriría una pantalla verde y el
-  // color dejaría de querer decir "esto encaja contigo".
-  const fondoDeEncaje = encajeDestacado(busqueda.encaje);
+  // color dejaría de querer decir "esto encaja contigo". Cerrada, tampoco:
+  // el verde invita a postularse y a esta ya no se puede.
+  const fondoDeEncaje = busqueda.estado === "ABIERTA" && encajeDestacado(busqueda.encaje);
 
   return (
     <div className="space-y-6">

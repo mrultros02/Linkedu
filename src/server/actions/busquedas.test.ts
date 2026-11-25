@@ -7,19 +7,29 @@
 // (el encaje se calcula sobre ellas: una lista incompleta miente).
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { empresaFindUnique, habilidadFindMany, transaction, busquedaCreate, publicacionCreate } =
-  vi.hoisted(() => ({
-    empresaFindUnique: vi.fn(),
-    habilidadFindMany: vi.fn(),
-    transaction: vi.fn(),
-    busquedaCreate: vi.fn(),
-    publicacionCreate: vi.fn(),
-  }));
+const {
+  empresaFindUnique,
+  habilidadFindMany,
+  transaction,
+  busquedaCreate,
+  publicacionCreate,
+  busquedaFindFirst,
+  busquedaUpdate,
+} = vi.hoisted(() => ({
+  empresaFindUnique: vi.fn(),
+  habilidadFindMany: vi.fn(),
+  transaction: vi.fn(),
+  busquedaCreate: vi.fn(),
+  publicacionCreate: vi.fn(),
+  busquedaFindFirst: vi.fn(),
+  busquedaUpdate: vi.fn(),
+}));
 
 vi.mock("@/server/db", () => ({
   db: {
     empresa: { findUnique: empresaFindUnique },
     habilidad: { findMany: habilidadFindMany },
+    busqueda: { findFirst: busquedaFindFirst, update: busquedaUpdate },
     $transaction: transaction,
   },
 }));
@@ -46,7 +56,7 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 
 import { ESTADO_INICIAL } from "@/schemas/cuentas";
-import { publicarBusqueda } from "@/server/actions/busquedas";
+import { cerrarBusqueda, publicarBusqueda } from "@/server/actions/busquedas";
 
 const EMPRESA_UN_SECTOR = {
   id: "empresa-cloudforge",
@@ -217,5 +227,47 @@ describe("publicarBusqueda", () => {
     await publicarBusqueda(ESTADO_INICIAL, formulario());
 
     expect(busquedaCreate.mock.calls[0][0].data).not.toHaveProperty("estado");
+  });
+});
+
+describe("cerrarBusqueda", () => {
+  beforeEach(() => {
+    busquedaFindFirst.mockReset();
+    busquedaUpdate.mockReset();
+  });
+
+  it("no cierra una búsqueda que no es de esa empresa", async () => {
+    // La consulta filtra por dueño, así que una búsqueda ajena no vuelve.
+    busquedaFindFirst.mockResolvedValue(null);
+
+    await cerrarBusqueda(datosDe({ busquedaId: "busqueda-ajena" }));
+
+    expect(busquedaUpdate).not.toHaveBeenCalled();
+  });
+
+  it("busca la búsqueda filtrando por el dueño y la pone CERRADA", async () => {
+    busquedaFindFirst.mockResolvedValue({ id: "busqueda-1", empresaId: "empresa-cloudforge" });
+
+    await cerrarBusqueda(datosDe({ busquedaId: "busqueda-1" }));
+
+    expect(busquedaFindFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          id: "busqueda-1",
+          empresa: { userId: "user-empresa" },
+        }),
+      }),
+    );
+    expect(busquedaUpdate).toHaveBeenCalledWith({
+      where: { id: "busqueda-1" },
+      data: { estado: "CERRADA" },
+    });
+  });
+
+  it("no hace nada con un id vacío", async () => {
+    await cerrarBusqueda(datosDe({ busquedaId: "" }));
+
+    expect(busquedaFindFirst).not.toHaveBeenCalled();
+    expect(busquedaUpdate).not.toHaveBeenCalled();
   });
 });

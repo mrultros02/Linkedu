@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { Prisma } from "@/generated/prisma/client";
-import { publicarBusquedaSchema } from "@/schemas/busquedas";
+import { cerrarBusquedaSchema, publicarBusquedaSchema } from "@/schemas/busquedas";
 import { type EstadoFormulario } from "@/schemas/cuentas";
 import { postularseSchema } from "@/schemas/interacciones";
 import { exigirEmpresa, exigirProfesional } from "@/server/auth/session";
@@ -123,6 +123,38 @@ export async function publicarBusqueda(
   redirect(`/busquedas/${busqueda.id}`);
 }
 
+/**
+ * Cierra una búsqueda. **No se puede deshacer**: `docs/producto.md` dice que
+ * la empresa puede deshacer lo que decida sobre una postulación "mientras no
+ * cierre la búsqueda", así que cerrar es justo el punto sin vuelta. Por eso en
+ * pantalla va detrás de un desplegable, no de un botón suelto.
+ *
+ * Quién puede cerrarla no se lee del formulario: se busca filtrando por el
+ * dueño, y si no aparece no se escribe nada. Mismo criterio que al decidir
+ * sobre una postulación.
+ */
+export async function cerrarBusqueda(formData: FormData): Promise<void> {
+  const usuario = await exigirEmpresa();
+
+  const analisis = cerrarBusquedaSchema.safeParse({ busquedaId: formData.get("busquedaId") });
+  if (!analisis.success) return;
+
+  const busqueda = await db.busqueda.findFirst({
+    where: { id: analisis.data.busquedaId, empresa: { userId: usuario.id } },
+    select: { id: true, empresaId: true },
+  });
+  if (!busqueda) return;
+
+  await db.busqueda.update({ where: { id: busqueda.id }, data: { estado: "CERRADA" } });
+
+  revalidatePath("/");
+  revalidatePath("/busquedas");
+  revalidatePath(`/busquedas/${busqueda.id}`);
+  revalidatePath(`/empresa/${busqueda.empresaId}`);
+  // Quien se haya postulado lo ve en su pantalla, no se le avisa aparte.
+  revalidatePath("/mis-postulaciones");
+}
+
 /** Solo profesionales se postulan. Formulario sin JavaScript. */
 export async function postularse(formData: FormData): Promise<void> {
   const usuario = await exigirProfesional();
@@ -136,6 +168,9 @@ export async function postularse(formData: FormData): Promise<void> {
   });
   if (!perfil) return;
 
+  // Una búsqueda cerrada no admite postulaciones, y se comprueba AQUÍ además
+  // de esconder el botón: el botón se puede reenviar desde una pestaña vieja
+  // o a mano, así que la pantalla no es la que decide.
   const busqueda = await db.busqueda.findUnique({
     where: { id: analisis.data.busquedaId },
     select: { estado: true },

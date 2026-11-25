@@ -24,7 +24,7 @@ vi.mock("@/server/auth/session", async (importOriginal) => {
 });
 
 import { comentarPublicacion, crearPublicacion, darMeGusta } from "@/server/actions/publicaciones";
-import { postularse, publicarBusqueda } from "@/server/actions/busquedas";
+import { cerrarBusqueda, postularse, publicarBusqueda } from "@/server/actions/busquedas";
 import { enviarSolicitudConexion, seguirEmpresa } from "@/server/actions/relaciones";
 import { abrirConversacion, enviarMensaje } from "@/server/actions/mensajes";
 import { guardarPerfilEmpresa, guardarPerfilProfesional } from "@/server/actions/perfil";
@@ -59,6 +59,12 @@ describe("acceso denegado sin sesión", () => {
     await expect(
       publicarBusqueda(ESTADO_INICIAL, datosDe({ titulo: "Formador de Kubernetes" })),
     ).rejects.toThrow(/iniciar sesión/i);
+  });
+
+  it("no se puede cerrar una búsqueda", async () => {
+    await expect(cerrarBusqueda(datosDe({ busquedaId: "busqueda-1" }))).rejects.toThrow(
+      /iniciar sesión/i,
+    );
   });
 
   it("no se puede postular a una búsqueda", async () => {
