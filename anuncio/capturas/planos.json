@@ -1,0 +1,376 @@
+{
+  "tomadoEl": "2026-11-25T17:26:21.451Z",
+  "base": "http://localhost:3000",
+  "planos": {
+    "plano2": {
+      "pagina": "/busquedas/nueva",
+      "ancho": 1200,
+      "alto": 1091,
+      "tramos": [
+        {
+          "nombre": "titulo",
+          "estados": [
+            "plano2-titulo-00.png",
+            "plano2-titulo-01.png",
+            "plano2-titulo-02.png",
+            "plano2-titulo-03.png",
+            "plano2-titulo-04.png",
+            "plano2-titulo-05.png",
+            "plano2-titulo-06.png",
+            "plano2-titulo-07.png",
+            "plano2-titulo-08.png",
+            "plano2-titulo-09.png",
+            "plano2-titulo-10.png",
+            "plano2-titulo-11.png",
+            "plano2-titulo-12.png",
+            "plano2-titulo-13.png",
+            "plano2-titulo-14.png",
+            "plano2-titulo-15.png",
+            "plano2-titulo-16.png",
+            "plano2-titulo-17.png",
+            "plano2-titulo-18.png",
+            "plano2-titulo-19.png",
+            "plano2-titulo-20.png",
+            "plano2-titulo-21.png",
+            "plano2-titulo-22.png",
+            "plano2-titulo-23.png",
+            "plano2-titulo-24.png",
+            "plano2-titulo-25.png",
+            "plano2-titulo-26.png",
+            "plano2-titulo-27.png",
+            "plano2-titulo-28.png",
+            "plano2-titulo-29.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            },
+            {
+              "x": 600,
+              "y": 317
+            }
+          ]
+        },
+        {
+          "nombre": "detalles",
+          "estados": [
+            "plano2-detalles-0.png",
+            "plano2-detalles-1.png",
+            "plano2-detalles-2.png",
+            "plano2-detalles-3.png",
+            "plano2-detalles-4.png",
+            "plano2-detalles-5.png",
+            "plano2-detalles-6.png",
+            "plano2-detalles-7.png"
+          ],
+          "encuadreY": 106,
+          "objetivos": [
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            },
+            {
+              "x": 600,
+              "y": 491
+            }
+          ]
+        },
+        {
+          "nombre": "modalidad",
+          "estados": [
+            "plano2-modalidad.png"
+          ],
+          "encuadreY": 256,
+          "objetivos": [
+            {
+              "x": 472,
+              "y": 676
+            }
+          ]
+        },
+        {
+          "nombre": "habilidades",
+          "estados": [
+            "plano2-habilidad-0.png",
+            "plano2-habilidad-1.png",
+            "plano2-habilidad-2.png"
+          ],
+          "encuadreY": 341,
+          "objetivos": [
+            {
+              "x": 642,
+              "y": 900
+            },
+            {
+              "x": 544,
+              "y": 848
+            },
+            {
+              "x": 334,
+              "y": 900
+            }
+          ]
+        }
+      ]
+    },
+    "plano3": {
+      "pagina": "/busquedas/busqueda-nebulasec-pentesting",
+      "ancho": 1200,
+      "alto": 750,
+      "tramos": [
+        {
+          "nombre": "encaje",
+          "estados": [
+            "plano3-encaje-100.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    "plano4": {
+      "pagina": "/?sector=",
+      "ancho": 1200,
+      "alto": 750,
+      "tramos": [
+        {
+          "nombre": "sectores",
+          "estados": [
+            "plano4-ciberseguridad.png",
+            "plano4-cloud-devops.png",
+            "plano4-desarrollo-software.png",
+            "plano4-datos-ia.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 591,
+              "y": 32
+            },
+            {
+              "x": 591,
+              "y": 32
+            },
+            {
+              "x": 591,
+              "y": 32
+            },
+            {
+              "x": 591,
+              "y": 32
+            }
+          ]
+        }
+      ]
+    },
+    "plano5Formador": {
+      "pagina": "/busquedas/busqueda-datamind-ml",
+      "ancho": 864,
+      "alto": 500,
+      "tramos": [
+        {
+          "nombre": "antes",
+          "estados": [
+            "plano5-formador-antes.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 204,
+              "y": 434
+            }
+          ]
+        },
+        {
+          "nombre": "despues",
+          "estados": [
+            "plano5-formador-despues.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 212,
+              "y": 422
+            }
+          ]
+        }
+      ]
+    },
+    "plano5Empresa": {
+      "pagina": "/busquedas/busqueda-datamind-ml",
+      "ancho": 864,
+      "alto": 500,
+      "tramos": [
+        {
+          "nombre": "antes",
+          "estados": [
+            "plano5-empresa-antes.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 676,
+              "y": 423
+            }
+          ]
+        },
+        {
+          "nombre": "despues",
+          "estados": [
+            "plano5-empresa-despues.png"
+          ],
+          "encuadreY": 0,
+          "objetivos": [
+            {
+              "x": 345,
+              "y": 229
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

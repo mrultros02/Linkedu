@@ -1,0 +1,124 @@
+{
+  "recuentos": {
+    "account": 16,
+    "alianzas": 2,
+    "busquedas": 5,
+    "busquedas_habilidades": 14,
+    "certificaciones": 5,
+    "comentarios": 5,
+    "conexiones": 8,
+    "conversaciones": 4,
+    "cursos": 8,
+    "cursos_profesionales": 9,
+    "empresas": 4,
+    "empresas_sectores": 4,
+    "habilidades": 26,
+    "habilidades_profesionales": 39,
+    "habilidades_sectores": 27,
+    "me_gusta": 10,
+    "mensajes": 8,
+    "participantes_conversacion": 8,
+    "perfiles_profesionales": 12,
+    "postulaciones": 9,
+    "publicaciones": 20,
+    "sectores": 4,
+    "seguimientos_empresas": 13,
+    "seguimientos_entre_empresas": 2,
+    "user": 16,
+    "visitas_perfil": 10
+  },
+  "filas": {
+    "busquedas": [
+      "busqueda-cloudforge-k8s-terraform|ABIERTA",
+      "busqueda-codecrafters-react-node|ABIERTA",
+      "busqueda-datamind-ml|ABIERTA",
+      "busqueda-nebulasec-pentesting|ABIERTA",
+      "busqueda-nebulasec-respuesta-incidentes|ABIERTA"
+    ],
+    "postulaciones": [
+      "post-diego-k8s|ENVIADA",
+      "post-elena-react|ENVIADA",
+      "post-hugo-react|RECHAZADA",
+      "post-ivan-ml|ACEPTADA",
+      "post-lucia-pentesting|ENVIADA",
+      "post-marina-pentesting|ENVIADA",
+      "post-mateo-respuesta|ENVIADA",
+      "post-noa-ml|ENVIADA",
+      "post-paula-k8s|ACEPTADA"
+    ],
+    "publicaciones": [
+      "pub-busqueda-k8s-terraform|BUSQUEDA_PUBLICADA",
+      "pub-busqueda-ml|BUSQUEDA_PUBLICADA",
+      "pub-busqueda-pentesting|BUSQUEDA_PUBLICADA",
+      "pub-busqueda-react-node|BUSQUEDA_PUBLICADA",
+      "pub-busqueda-respuesta-incidentes|BUSQUEDA_PUBLICADA",
+      "pub-cloudforge-aniversario|TEXTO_IMAGEN",
+      "pub-curso-kubernetes|CURSO_NUEVO",
+      "pub-curso-ml|CURSO_NUEVO",
+      "pub-curso-pentesting-web|CURSO_NUEVO",
+      "pub-curso-react-node|CURSO_NUEVO",
+      "pub-curso-respuesta-incidentes|CURSO_NUEVO",
+      "pub-diego-migracion|TEXTO_IMAGEN",
+      "pub-elena-server-components|TEXTO_IMAGEN",
+      "pub-ivan-overfitting|TEXTO_IMAGEN",
+      "pub-logro-diego-cka|LOGRO_CERTIFICACION",
+      "pub-logro-lucia-oscp|LOGRO_CERTIFICACION",
+      "pub-logro-mateo-ceh|LOGRO_CERTIFICACION",
+      "pub-logro-paula-terraform|LOGRO_CERTIFICACION",
+      "pub-lucia-laboratorio|TEXTO_IMAGEN",
+      "pub-nebulasec-plazas|TEXTO_IMAGEN"
+    ],
+    "visitas_perfil": [
+      "visita-1",
+      "visita-10",
+      "visita-2",
+      "visita-3",
+      "visita-4",
+      "visita-5",
+      "visita-6",
+      "visita-7",
+      "visita-8",
+      "visita-9"
+    ],
+    "cursos": [
+      "curso-cloudforge-kubernetes",
+      "curso-cloudforge-terraform",
+      "curso-codecrafters-react-node",
+      "curso-codecrafters-spring",
+      "curso-datamind-ml",
+      "curso-datamind-mlops",
+      "curso-nebulasec-pentesting-web",
+      "curso-nebulasec-respuesta-incidentes"
+    ],
+    "certificaciones": [
+      "cert-diego-cka",
+      "cert-ivan-tf",
+      "cert-lucia-oscp",
+      "cert-mateo-ceh",
+      "cert-paula-terraform"
+    ],
+    "conversaciones": [
+      "conv-cloudforge-ruben",
+      "conv-datamind-ivan",
+      "conv-lucia-mateo",
+      "conv-nebulasec-lucia"
+    ],
+    "mensajes": [
+      "conv-cloudforge-ruben-msg-1",
+      "conv-cloudforge-ruben-msg-2",
+      "conv-datamind-ivan-msg-1",
+      "conv-datamind-ivan-msg-2",
+      "conv-lucia-mateo-msg-1",
+      "conv-lucia-mateo-msg-2",
+      "conv-nebulasec-lucia-msg-1",
+      "conv-nebulasec-lucia-msg-2"
+    ],
+    "comentarios": [
+      "com-1",
+      "com-2",
+      "com-3",
+      "com-4",
+      "com-5"
+    ]
+  }
+}
