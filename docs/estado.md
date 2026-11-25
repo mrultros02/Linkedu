@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 2026-11-19
+Última actualización: 2026-11-25
 
 Este archivo dice **dónde está el trabajo**. Las decisiones de producto están en `docs/producto.md` y las técnicas en `docs/decisiones-tecnicas.md`. Ambos están al día; leer los dos antes de tocar nada.
 
@@ -19,8 +19,8 @@ Si la base de datos está vacía: `npm run db:migrate` y `npm run db:seed`.
 | Comando | Para qué |
 |---|---|
 | `npx tsc --noEmit` · `npm run lint` | tipos y linter |
-| `npm test` | 113 pruebas unitarias |
-| `npm run test:e2e` | 92 pruebas de navegador |
+| `npm test` | 137 pruebas unitarias |
+| `npm run test:e2e` | 103 pruebas de navegador |
 | `npm run db:seed` · `npm run db:reset` | recargar o vaciar los datos iniciales |
 
 **Pasar las cuatro cosas antes de cada commit**, incluidas las de navegador: romper una prueba de navegador sin darse cuenta ya ha pasado dos veces.
@@ -59,6 +59,7 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 - **Pantalla de una búsqueda** (`/busquedas/[id]`): la empresa que la publicó ve sus postulaciones; cualquier otra persona, la búsqueda con su encaje y el botón de postularse. Cada búsqueda abierta del perfil de empresa lleva ahí.
 - **Mis postulaciones** (`/mis-postulaciones`): el profesional ve en qué estado está cada una (enviada, vista, aceptada o descartada), con su encaje de hoy. El estado sale también en la propia búsqueda del feed.
 - **Mensajería** (`/mensajes`): conversaciones uno a uno con la tabla completa de permisos, límite mensual de 15/100 conversaciones nuevas, mensajes sin leer en la barra superior y botón "Escribir" en los perfiles y en los resultados de la búsqueda. Sin tiempo real: el hilo se refresca solo cada 5 segundos.
+- **Publicar y cerrar una búsqueda** (`/busquedas/nueva`): la empresa publica título, texto, modalidad y de 1 a 8 habilidades de su sector, y la búsqueda aparece a la vez en `/busquedas`, en su perfil y en la portada de los formadores de ese sector con su encaje. Se crea en una transacción junto a su fila de `Publicacion`, porque **el feed solo lee la tabla de publicaciones**: sin esa segunda fila la búsqueda existiría pero no saldría en la portada de nadie. Cerrarla va detrás de un desplegable que avisa y **no se puede reabrir**; una cerrada no admite postulaciones (comprobado en el servidor), pierde el fondo verde y desaparece de las sugerencias y del perfil.
 - **Búsqueda con encaje** (`/buscar`), en dos pestañas: **Formadores** por sector, texto y habilidades, ordenados por encaje y con filtro de encaje mínimo; y **Empresas** por sector, con filtro de verificadas y su número de búsquedas abiertas. Los filtros viven en la URL, respeta la visibilidad de cada perfil y explica cada porcentaje ("encaja al 67 %, le falta Terraform").
 
 ## Flujo principal: dónde está
@@ -75,10 +76,9 @@ Datos iniciales: 16 usuarios (4 empresas con logotipo, una sin verificar y una p
 
 **Todo lo que `docs/producto.md` marca como "no se recorta" está hecho y probado de punta a punta.** Lo que queda, en el orden decidido el 2026-11-19:
 
-1. **Publicar una búsqueda abierta**: hoy las cinco búsquedas vienen del seed y una empresa no puede crear otra. Es lo siguiente, y va antes de la página de bienvenida porque esa página promete ese paso.
-2. **Página de bienvenida sin sesión**: ampliar la portada para quien llega sin cuenta (cabecera, dos accesos, cómo funciona, diferenciadores, capturas, precios, pie). Exige mover el `redirect("/entrar")` de `src/app/(app)/layout.tsx`, que hoy impide que un anónimo llegue a la portada. Textos y estructura aprobados el 2026-11-19.
-3. **Exportar a CSV las postulaciones de una búsqueda** (premium de empresa): decidido el 2026-11-19 como la única función premium adicional, **sin construir todavía**. Hasta que exista, no se puede nombrar en la tabla de precios de la bienvenida.
-4. **Alianzas editables**: que una empresa proponga una alianza a otra y la otra la acepte o la rechace. Hoy las alianzas se ven en los dos perfiles, pero vienen todas de los datos iniciales. El modelo ya está entero (`Alianza`, con los tres estados, par ordenado y quién la propuso), así que es trabajo de pantalla y acciones, no de datos: en forma, lo mismo que aceptar y descartar una postulación.
+1. **Página de bienvenida sin sesión**: ampliar la portada para quien llega sin cuenta (cabecera, dos accesos, cómo funciona, diferenciadores, capturas, precios, pie). Exige mover el `redirect("/entrar")` de `src/app/(app)/layout.tsx`, que hoy impide que un anónimo llegue a la portada. Textos y estructura aprobados el 2026-11-19.
+2. **Exportar a CSV las postulaciones de una búsqueda** (premium de empresa): decidido el 2026-11-19 como la única función premium adicional, **sin construir todavía**. Hasta que exista, no se puede nombrar en la tabla de precios de la bienvenida.
+3. **Alianzas editables**: que una empresa proponga una alianza a otra y la otra la acepte o la rechace. Hoy las alianzas se ven en los dos perfiles, pero vienen todas de los datos iniciales. El modelo ya está entero (`Alianza`, con los tres estados, par ordenado y quién la propuso), así que es trabajo de pantalla y acciones, no de datos: en forma, lo mismo que aceptar y descartar una postulación.
 
 Lo demás que aparece abajo son **límites conocidos y aceptados**, no tareas pendientes de la primera versión.
 
@@ -96,12 +96,15 @@ Quedó sin tocar, por decisión: que los bloques opcionales de un perfil (cursos
 ## A medias o pendiente de decidir
 
 - **Tope de 200 por búsqueda**, en las dos pestañas: el encaje (formadores) y el número de búsquedas abiertas (empresas) se calculan en memoria porque no están guardados, así que la consulta tiene techo. Con 12 profesionales y 4 empresas no se roza y, si se rozara, la pantalla lo avisa. Para crecer de verdad haría falta un índice `(visibilidad, sectorId)` en `perfiles_profesionales` y paginar en la base de datos.
-- **Dos estados vacíos no se pueden ver con los datos del seed**: `/busquedas` sin búsquedas y el perfil de una empresa sin búsquedas abiertas (las cuatro tienen alguna). El tercero, `/visitas` sin visitas, **ya es alcanzable** desde la cuenta de Mateo y tiene prueba de navegador, desde que el profesional no necesita premium para ver su lista. Es código que nadie ve funcionar y que ninguna prueba cubre; el tercero se comprobó a mano, cerrando una búsqueda y devolviéndola a su sitio.
+- **Un estado vacío no se puede ver con los datos del seed**: el perfil de una empresa sin búsquedas abiertas (las cuatro tienen alguna); se comprueba a mano cerrando una y devolviéndola a su sitio. El de `/busquedas` sin búsquedas tampoco sale del seed, pero ahora se alcanza con una cuenta de empresa nueva y ya ofrece por dónde publicar. El tercero, `/visitas` sin visitas, **ya es alcanzable** desde la cuenta de Mateo y tiene prueba de navegador, desde que el profesional no necesita premium para ver su lista. Es código que nadie ve funcionar y que ninguna prueba cubre; el tercero se comprobó a mano, cerrando una búsqueda y devolviéndola a su sitio.
 - **Bloques opcionales que desaparecen en vez de decir que están vacíos**: cursos y alianzas en el perfil de empresa, habilidades, certificaciones y cursos en el de profesional. Señalado en la revisión final y dejado así a propósito: son bloques secundarios, no lo que la persona fue a buscar.
 - **Imágenes de los datos iniciales**: las 4 empresas tienen logotipo (SVG a mano) y **7 de los 12 profesionales tienen retrato**, todo en `public/seed/`, con su descripción escrita a mano en `src/lib/retratos.ts`. **Los otros 5 siguen con iniciales** (Iván, Noa, Carla, Elena y Hugo): faltan sus retratos. Las iniciales teñidas con el color del sector cumplen mientras tanto, y son lo que ve cualquier cuenta nueva. La imagen se lee siempre de donde vive —`Empresa.logo` o `PerfilProfesional.foto`—, **nunca de `User.image`**, que el registro no rellena.
 - **El retrato se describe cada vez que aparece**: en un feed con varias publicaciones de la misma persona, un lector de pantalla repite su descripción. La alternativa —describirlo solo en el perfil y dejarlo decorativo en las listas— está anotada en `docs/decisiones-tecnicas.md`, sin aplicar.
 - **Imágenes en publicaciones**: el campo `imagenTextoAlternativo` existe y está sin usar, porque ninguna publicación del seed tiene imagen. Si se añaden, cada una necesita su **descripción escrita a mano**; sin ella la imagen no se muestra.
 - **Edición avanzada de perfiles**: certificaciones, cursos impartidos y creados, alianzas y búsquedas publicadas se ven pero no se editan (`docs/producto.md`, recorte 4). Publicar una búsqueda nueva tampoco: las cinco vienen de los datos iniciales.
+- **Una búsqueda cerrada no se puede reabrir**: es a propósito (`docs/producto.md`), pero significa que un cierre por error no tiene arreglo desde la interfaz. El desplegable con el aviso es lo que lo sostiene.
+- **Editar una búsqueda publicada no existe**: se publica y se cierra, nada más (recorte 4 de `docs/producto.md`).
+- **El tope de 8 habilidades no se puede ver en el navegador**: el sector con más habilidades del seed tiene 7, así que no hay dónde marcar la novena. Cubierto en pruebas unitarias.
 - **Aceptar no hace nada más**: no abre la conversación ni cierra la búsqueda. Son pasos aparte que decide la empresa (`docs/producto.md`). Tampoco hay aviso al profesional: lo ve al entrar, no le llega nada.
 - **Postulaciones sin paginar**: se traen hasta 100 de cada búsqueda, y las búsquedas de una empresa, todas. De sobra con los datos iniciales.
 - **Mensajería sin "ver mensajes antiguos"**: un hilo trae los 100 últimos mensajes y una lista, 50 conversaciones. De sobra con los datos iniciales.

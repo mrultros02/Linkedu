@@ -1,6 +1,6 @@
 # FormaLink — Documento de producto
 
-Última actualización: 2026-11-19
+Última actualización: 2026-11-25
 
 Este documento es la **única fuente de verdad** del producto. Si algo no está aquí, no está decidido.
 
@@ -82,6 +82,14 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - **El porcentaje y la barra se ven siempre**, encaje alto o bajo, para que el color no sea nunca la única señal.
   - Aparte del fondo, **toda publicación de una empresa lleva una franja verde a la izquierda** y las de personas no: dice quién publica, no cuánto encajas. Son dos señales distintas.
 - **Cada búsqueda tiene su propia pantalla**, con lo que pide, quién la publica, el encaje de quien la mira y el botón de postularse. Se llega desde el feed y desde el perfil de la empresa, donde cada búsqueda abierta es clicable. Es **la misma dirección para todos**, con dos lecturas: la empresa que la publicó ve ahí **sus postulaciones**; cualquier otra persona ve **la búsqueda y el botón de postularse**. Así el enlace que comparte una empresa le sirve a quien lo recibe.
+- **Publicar una búsqueda** (decidido el 2026-11-25): la empresa la publica con **título, texto, modalidad y habilidades exigidas**. El resto se decide solo:
+  - **No hace falta estar verificada**: el distintivo decide a quién puedes escribir, no si puedes publicar.
+  - **Nace ABIERTA**, sin borradores: una búsqueda que nadie ve no sirve de nada.
+  - **El sector se hereda de la empresa**, no se deduce de las habilidades (alguna, como Linux, está en dos sectores, y el sector decide quién ve la búsqueda en sus sugerencias). Si la empresa tiene varios sectores, elige entre los suyos.
+  - **Entre 1 y 8 habilidades**, de la taxonomía de ese sector. El mínimo, porque sin habilidades no hay encaje que calcular; el máximo, porque el encaje se explica diciendo qué falta y sobre 15 habilidades esa frase no explica nada.
+  - **El texto de la publicación del feed es la propia descripción**: la tarjeta ya enseña el título aparte.
+  - **Sin límite de búsquedas abiertas**, también en el plan gratuito: no es ninguna de las tres funciones premium.
+- **Cerrar una búsqueda**: la empresa puede cerrarla, y **no se puede reabrir** — es coherente con que las decisiones sobre postulaciones se deshagan solo "mientras no cierre la búsqueda". Una búsqueda **cerrada** no admite postulaciones (comprobado en el servidor, no solo escondiendo el botón), no sale en el perfil de la empresa ni en las sugerencias, **no se tiñe de verde** (el verde invita a postularse) y se ve "Cerrada" en el feed y en su pantalla. Las postulaciones que ya tenía se quedan como están. **Editar una búsqueda sigue fuera** (recorte 4).
 - **Qué hace la empresa con una postulación**: puede **aceptarla** o **descartarla**, y puede **deshacer** su decisión mientras no cierre la búsqueda. Son cuatro estados: *enviada* (recién llegada), *vista* (la empresa ya la ha abierto), *aceptada* y *descartada*.
   - **El profesional ve en qué estado está la suya**, en su pantalla "Mis postulaciones" y en la propia búsqueda del feed. Saber que te han descartado es peor que no saberlo solo si no te lo dicen: sin estado, la persona se queda esperando.
   - En pantalla se dice **"descartar"**, no "rechazar": describe lo mismo con menos dureza para quien lo lee en su propia ficha.
@@ -113,7 +121,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Relaciones | Seguir empresas; conexión mutua entre profesionales (enviar, aceptar, rechazar); seguimiento entre empresas |
 | Alianzas | Una empresa propone una alianza a otra; si se acepta, aparece en ambos perfiles |
 | Búsqueda | Dos pestañas: profesionales por sector y habilidades, ordenados por encaje y con filtro opcional de encaje mínimo; y empresas por sector, con filtro de verificadas y su número de búsquedas abiertas |
-| Búsquedas publicadas | La empresa publica qué busca; el profesional ve su encaje y se postula; la empresa ve las postulaciones ordenadas por encaje |
+| Búsquedas publicadas | La empresa publica qué busca (título, texto, modalidad y de 1 a 8 habilidades) y puede cerrarla; el profesional ve su encaje y se postula; la empresa ve las postulaciones ordenadas por encaje |
 | Mensajería | Conversaciones según los permisos decididos, con el límite de 15 o 100 conversaciones nuevas al mes; sin tiempo real (se actualiza al recargar o cada pocos segundos) |
 | Planes | Gratuito y premium, asignados en los datos (sin pagos en esta versión). El premium es **solo de empresa** y activa el límite de 100 conversaciones, la lista de "quién ha visto tu perfil" y la exportación a CSV de las postulaciones. Un profesional no tiene plan de pago |
 | Visitas al perfil | Se registra quién visita cada perfil; las cuentas premium ven la lista |
