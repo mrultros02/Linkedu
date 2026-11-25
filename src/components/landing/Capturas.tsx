@@ -34,9 +34,9 @@ export const CAPTURAS_LANDING: Captura[] = [
     alto: 1520,
     pie: "Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más.",
     alt:
-      "Pestaña Formadores del buscador de LinkEdu, con tres habilidades exigidas y el aviso " +
-      "«3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, " +
-      "cada uno con las habilidades en las que coincide y las que le faltan.",
+      "Pestaña Formadores del buscador de LinkEdu, con el aviso «3 formadores, ordenados por " +
+      "encaje con las 3 habilidades exigidas». El primero encaja al 100 % y coincide en las " +
+      "tres: Machine learning, Python y SQL. Debajo empieza el segundo resultado.",
   },
   {
     archivo: "/landing/busqueda-formador.png",

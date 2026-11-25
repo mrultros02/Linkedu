@@ -199,7 +199,7 @@ H2 "Así se ve". Capturas **reales con datos del seed**, no maquetas.
 | # | Pantalla | Pie de foto | Texto alternativo |
 |---|---|---|---|
 | 1 | Portada / feed | Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector. | Feed de LinkEdu en un móvil, con el sector Cloud y DevOps elegido en la barra de arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform. |
-| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de LinkEdu, con tres habilidades exigidas y el aviso «3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, cada uno con las habilidades en las que coincide y las que le faltan. |
+| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de LinkEdu, con el aviso «3 formadores, ordenados por encaje con las 3 habilidades exigidas». El primero encaja al 100 % y coincide en las tres: Machine learning, Python y SQL. Debajo empieza el segundo resultado. |
 | 3 | `/busquedas/[id]`, vista del formador | Cada búsqueda explica tu encaje habilidad por habilidad, antes de que te postules. | Pantalla de una búsqueda publicada por una empresa de formación, con el porcentaje de encaje del profesional que la mira y las habilidades que le faltan, junto al botón para postularse. |
 
 Para las capturas 2 y 3 se usa la pareja de la prueba del flujo principal: **DataMind Academy** y
@@ -210,6 +210,11 @@ Cloud y DevOps que pasa del 50 % y por tanto se tiñe de verde.
 **Los dos primeros textos alternativos cambiaron al tomar las capturas**: describían cosas que la
 imagen final no enseña (publicaciones en plural en la primera, casillas de habilidades marcadas en
 la segunda, que en móvil quedan debajo de los resultados). El alt cuenta la imagen que hay.
+
+Por lo mismo, el **segundo alt se corrigió al repetir las capturas**: decía que el segundo
+resultado encaja al 67 % y que de cada uno se ven las habilidades que le faltan, y en la imagen
+el segundo resultado solo asoma por abajo —nombre y retrato— sin su porcentaje, y el primero
+encaja al 100 %, así que no le falta ninguna.
 
 Cómo se hacen y cómo se colocan:
 - **Tomadas a ancho de móvil real** (viewport de 390px), **no recortadas de una captura de 1280px**:
