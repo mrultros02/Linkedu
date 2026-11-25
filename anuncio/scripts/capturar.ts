@@ -334,8 +334,12 @@ async function plano3(page: Page): Promise<void> {
     );
   }
 
-  // Se encuadra para que entren el título de la búsqueda y la ficha del 100 %.
-  const y = Math.max(0, (await arribaEnPagina(primera)) - 495);
+  // Se encuadra para que entren el título de la búsqueda y la ficha del 100 %
+  // **entera, con su fila de botones**: una tarjeta cortada por abajo dentro
+  // del marco del portátil se lee como un fallo de encuadre. Lo que queda a
+  // medias es la miga de pan de arriba, tapada por la barra fija, que es lo
+  // que se ve en cualquier pantalla desplazada.
+  const y = Math.max(0, (await arribaEnPagina(primera)) - 470);
   await page.evaluate((destino) => window.scrollTo(0, destino), y);
   await page.waitForTimeout(200);
 
