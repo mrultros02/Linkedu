@@ -45,18 +45,24 @@ export default async function MisBusquedas() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 pb-24 sm:px-6 lg:pb-6">
-      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">Mis búsquedas</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          Mis búsquedas
+        </h1>
+        <BotonEnlace href="/busquedas/nueva">Publicar una búsqueda</BotonEnlace>
+      </div>
       <p className="mt-1 text-slate-600">
         Quién se ha postulado a cada una, ordenado por encaje. Pendiente es quien espera respuesta:
         hasta que la aceptas o la descartas.
       </p>
 
       {busquedas.length === 0 ? (
-        <Tarjeta className="mt-4">
+        <Tarjeta className="mt-4 space-y-3">
           <p className="text-slate-600">
             Todavía no has publicado ninguna búsqueda. Cuando publiques una, aparecerá aquí con sus
-            postulaciones.
+            postulaciones, y en la portada de los formadores de tu sector con su encaje.
           </p>
+          <BotonEnlace href="/busquedas/nueva">Publicar una búsqueda</BotonEnlace>
         </Tarjeta>
       ) : (
         <ul className="mt-4 space-y-3">

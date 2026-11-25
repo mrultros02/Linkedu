@@ -112,6 +112,9 @@ export function ColumnaPerfilPropio({
         />
       </dl>
       <VerMiPerfil ruta={rutaPerfilPropio} />
+      <BotonEnlace href="/busquedas/nueva" className="w-full">
+        Publicar una búsqueda
+      </BotonEnlace>
       <BotonEnlace href="/busquedas" variante="secundario" className="w-full">
         Mis búsquedas
       </BotonEnlace>
