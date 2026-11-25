@@ -192,12 +192,18 @@ H2 "Así se ve". Capturas **reales con datos del seed**, no maquetas.
 
 | # | Pantalla | Pie de foto | Texto alternativo |
 |---|---|---|---|
-| 1 | Portada / feed | Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector. | Vista del feed de FormaLink en el sector Cloud y DevOps, con publicaciones de empresas y formadores y una búsqueda abierta destacada en verde porque encaja con el perfil que la mira. |
-| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de FormaLink, con casillas de habilidades marcadas y una lista de profesionales ordenada por porcentaje de encaje. |
+| 1 | Portada / feed | Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector. | Feed de FormaLink en un móvil, con el sector Cloud y DevOps elegido en la barra de arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform. |
+| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de FormaLink, con tres habilidades exigidas y el aviso «3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, cada uno con las habilidades en las que coincide y las que le faltan. |
 | 3 | `/busquedas/[id]`, vista del formador | Cada búsqueda explica tu encaje habilidad por habilidad, antes de que te postules. | Pantalla de una búsqueda publicada por una empresa de formación, con el porcentaje de encaje del profesional que la mira y las habilidades que le faltan, junto al botón para postularse. |
 
-Para las capturas 2 y 3, usar la pareja de la prueba del flujo principal: **DataMind Academy** y
-**Adrián Font**, encaje del 67 %. Es la única del seed comprobada como tal.
+Para las capturas 2 y 3 se usa la pareja de la prueba del flujo principal: **DataMind Academy** y
+**Adrián Font**, encaje del 67 %. Es la única del seed comprobada como tal. La captura 1 va con
+**Diego Salazar** y la búsqueda de **CloudForge Training**: 2 de 3 habilidades, el único encaje de
+Cloud y DevOps que pasa del 50 % y por tanto se tiñe de verde.
+
+**Los dos primeros textos alternativos cambiaron al tomar las capturas**: describían cosas que la
+imagen final no enseña (publicaciones en plural en la primera, casillas de habilidades marcadas en
+la segunda, que en móvil quedan debajo de los resultados). El alt cuenta la imagen que hay.
 
 Cómo se hacen y cómo se colocan:
 - **Tomadas a ancho de móvil real** (viewport de 390px), **no recortadas de una captura de 1280px**:
@@ -427,9 +433,10 @@ no componente.
 
 ---
 
-## 3. Plan de construcción
+## 3. Plan de construcción — **hecho** (2026-11-25)
 
-Aprobado el 2026-11-25. Un commit por bloque, y en cada uno la aplicación queda entera.
+Un commit por bloque, y en cada uno la aplicación queda entera. Los cinco están hechos, más uno
+de arreglo de las capturas.
 
 | # | Commit | Qué entra |
 |---|---|---|
@@ -439,13 +446,27 @@ Aprobado el 2026-11-25. Un commit por bloque, y en cada uno la aplicación queda
 | 4 | Resto de bloques | Cómo funciona, diferenciadores, hueco de capturas y precios |
 | 5 | Capturas | Las tres imágenes a 390px de viewport en `public/landing/`, hechas con las cuentas de prueba |
 
-**Pruebas de navegador** que tiene que haber al terminar:
+**Pruebas de navegador**, en `tests/bienvenida.spec.ts` (6, todas en verde):
 - quien tiene sesión sigue yendo al feed, no a la bienvenida;
 - el invitado sigue funcionando igual que hoy;
+- y "Entrar como invitado" de la cabecera deja ver el feed;
 - ningún enlace de la bienvenida está roto, **incluidos los cuatro del pie**;
-- **no hay desplazamiento horizontal a 360px**.
+- **no hay desplazamiento horizontal a 360px**;
+- y una sexta que no estaba pedida: **las tres capturas cargan de verdad** y cada una tiene su
+  descripción. La de enlaces rotos no lo vería, porque solo mira los `<a href>`.
 
-**Los datos se quedan igual al seed**: esta pantalla no añade ni cambia ninguna fila.
+**Los datos se quedan igual al seed**: esta pantalla no añade ni cambia ninguna fila, y se comprobó
+contando las ocho tablas antes y después.
+
+### Lo que se aprendió construyendo
+
+- **Las capturas se toman contra `npm run build` + `npm run start`, nunca contra `npm run dev`**: el
+  indicador de desarrollo de Next vive en un shadow root, no aparece en el DOM y se coló encima de
+  la barra inferior en las tres primeras.
+- **Captura de viewport, no de página entera con recorte**: la barra inferior es `position: fixed` y
+  en una captura `fullPage` se pinta en mitad de la imagen, donde estaba el viewport.
+- **La barra superior fija tapa lo que se desplaza hasta arriba**: para encuadrar algo hay que
+  dejarle ~230px de margen por encima.
 
 ### Pendiente, anotado a propósito
 

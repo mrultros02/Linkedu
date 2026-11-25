@@ -44,7 +44,11 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - No es una regla: no impide postularse ni contactar.
 - **Relaciones**: a las **empresas se las sigue** (sin aceptación); entre **profesionales, conexión mutua** (la otra persona acepta), como en LinkedIn.
 - **Relación entre empresas**: las empresas pueden **seguirse** entre sí y establecer **alianzas**: proponer colaboraciones y mostrar a sus socios en el perfil.
-- **Primera pantalla sin sesión**: el **inicio de sesión**, con un enlace **"Entrar como invitado"** debajo.
+- **Primera pantalla sin sesión**: la **página de bienvenida** en `/` (decidido el 2026-11-25; antes era directamente el inicio de sesión). Explica qué es FormaLink a los dos públicos y ofrece tres puertas: "Entrar", "Crear cuenta" y "Entrar como invitado". `/entrar` sigue existiendo, con su enlace de invitado debajo, pero ya no es lo primero que se ve.
+  - Lleva **cabecera propia**, sin la barra superior ni la inferior, y **dos accesos del mismo peso** (empresa y formador/a), porque ninguno de los dos públicos es secundario.
+  - **No promete nada que no funcione** y no usa testimonios, cifras de usuarios ni logos de clientes. Lo decidido, los textos y la tabla de precios están en `docs/landing.md`.
+  - La **tabla de precios** enseña hoy **dos** diferencias de premium, no tres: exportar a CSV está decidido pero sin construir, así que no se nombra. Avisa de que **todavía no se puede contratar** el premium y de que el precio es orientativo.
+  - Los enlaces legales del pie (Contacto, Privacidad, Términos de uso, Cookies) van a una **página-aviso** `/legal/pendiente`: esos contenidos no existen todavía y se dice con claridad.
 - **Modo invitado**: puede **ver** el feed, los **perfiles públicos** y las búsquedas. **No puede** dar me gusta, comentar, conectar, seguir, escribir ni postularse: al intentarlo se le invita a crear cuenta. **No ve datos de contacto** (correo, teléfono ni web de contacto directo).
 - **Buscador global** en la barra superior, con un **desplegable de sector** (Todos + los 4 sectores). El sector elegido **filtra el feed y la búsqueda** a la vez. Las pastillas de color como forma de *elegir* sector se quedan solo en el registro; el sector sigue identificando con color, icono y nombre a cada publicación y cada perfil.
 - **Qué busca el buscador**: `/buscar` tiene **dos pestañas**, porque las dos partes del producto se buscan de formas distintas:
@@ -117,6 +121,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Perfil de empresa | Ver y editar: descripción, sectores, cursos, distintivo de verificación, alianzas, búsquedas abiertas |
 | Feed | Es la **portada**. Crear y ver los 4 tipos de publicación mezclados; me gusta y comentarios; orden mixto (cronológico, relevancia y habilidades); filtro por sector desde el buscador de la barra superior |
 | Portada | Tres columnas: mi perfil, compositor y feed, sugerencias de mi sector. Una columna y barra inferior en móvil |
+| Bienvenida | Pantalla de `/` para quien llega sin cuenta ni modo invitado: qué es FormaLink por lado, diferenciadores, tres capturas de la propia aplicación, precios y pie. Ver `docs/landing.md` |
 | Invitado | Ver feed, perfiles públicos y búsquedas sin cuenta. Toda acción (me gusta, comentar, conectar, seguir, escribir, postularse) invita a registrarse. Sin datos de contacto |
 | Relaciones | Seguir empresas; conexión mutua entre profesionales (enviar, aceptar, rechazar); seguimiento entre empresas |
 | Alianzas | Una empresa propone una alianza a otra; si se acepta, aparece en ambos perfiles |
