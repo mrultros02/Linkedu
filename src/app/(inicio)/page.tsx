@@ -2,9 +2,8 @@
 // Izquierda, ancha: compositor y feed. Derecha: mi perfil arriba (o la
 // invitación a registrarse si soy invitado) y las sugerencias debajo.
 // Una sola columna y barra inferior en móvil.
-import { redirect } from "next/navigation";
-
 import { BarraInferior } from "@/components/layout/BarraInferior";
+import { Bienvenida } from "@/components/landing/Bienvenida";
 import { ColumnaPerfilPropio } from "@/components/feed/ColumnaPerfilPropio";
 import { ColumnaSugerencias } from "@/components/feed/ColumnaSugerencias";
 import { Compositor } from "@/components/feed/Compositor";
@@ -23,9 +22,11 @@ export default async function Portada({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const [visitante, params] = await Promise.all([obtenerVisitante(), searchParams]);
-  // El anónimo sigue yendo a /entrar por ahora. En el commit 3 esto pasa a
-  // devolver la bienvenida en vez de redirigir (docs/landing.md).
-  if (visitante.tipo === "anonimo") redirect("/entrar");
+  // Aquí se abre la puerta (docs/landing.md): quien no tiene sesión ni modo
+  // invitado ya no va a /entrar, ve la bienvenida. El modo invitado no
+  // cambia: su cookie hace que `visitante.tipo` sea "invitado", no
+  // "anonimo", así que sigue entrando directo al feed de abajo.
+  if (visitante.tipo === "anonimo") return <Bienvenida />;
   const sector = sectorDeParametros(params);
   const pagina = paginaDeParametros(params);
   const usuario = visitante.tipo === "usuario" ? visitante.usuario : null;
