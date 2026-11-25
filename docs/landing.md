@@ -8,7 +8,8 @@ el visitante anónimo. Quien ya tiene sesión sigue yendo al feed y el **modo in
 Este documento tiene dos partes:
 1. **Decisiones tomadas** por la persona (abajo). Son firmes: no se reabren al construir.
 2. **Propuesta consolidada** (textos, estructura y tabla de precios), preparada por
-   `especialista-marketing`, `especialista-diseno` y `especialista-negocio`. Pendiente de aprobación.
+   `especialista-marketing`, `especialista-diseno` y `especialista-negocio` y **aprobada el
+   2026-11-25**. Es el plan de construcción: lo que no esté aquí, se pregunta.
 
 ---
 
@@ -68,17 +69,44 @@ Este documento tiene dos partes:
   (`FormularioRegistro.tsx`). Hay que añadir que el parámetro preseleccione la pestaña.
 - `/legal/pendiente` **no existe**: hay que crearla.
 
+### Decisiones de cierre (aprobadas el 2026-11-25)
+
+Con esto la sección 3 queda resuelta y la propuesta pasa a ser el plan de construcción.
+
+8. **La tabla sale con 14 filas y el aviso previo.** El premium visible se sostiene sobre **dos**
+   diferencias. La exportación a CSV **queda fuera de la tabla** y anotada como futura; si se
+   construye, se añade como fila 15 y el aviso pasa de "dos cosas" a "tres cosas".
+9. **Título del bloque de precios**: «Gratis para los formadores. Casi todo gratis para las
+   empresas.»
+10. **Espaciado entre secciones**: `py-12 sm:py-16` por `<section>`. Añadido a la tabla de la
+    sección 5 de `docs/guia-visual.md` como fila nueva, sin tocar las dos que ya había.
+11. **El acceso sin cuenta usa el mismo texto que `/entrar`**: «Entrar como invitado». No se
+    inventa una etiqueta nueva. Como en `/entrar`, es un `form` que llama a `entrarComoInvitado`
+    (pone la cookie y redirige), no un enlace.
+12. **Etiqueta del segundo acceso**: forma con barra, «Soy formador/a o creador/a de contenido».
+13. **Tercera captura**: la vista del **formador** en `/busquedas/[id]`, con su encaje.
+14. **El pie no lleva línea de marca**: solo el logotipo y los cuatro enlaces.
+15. **Sin iconos en los dos accesos.** La condición era "solo si ya existen en la aplicación", y
+    los únicos que hay (`IconoPersonaMas`, `IconoEmpresaMas`) ya significan **"conectar con esta
+    persona"** y **"seguir a esta empresa"**: reutilizarlos aquí les daría un segundo significado,
+    que es justo lo que la guía prohíbe para el color. Los dos accesos se distinguen por el texto.
+16. **Si hay que recortar la tabla, no cae ninguna diferencia de premium**: las filas 13 y 14 se
+    quedan siempre. La prescindible sigue siendo la 4 (mirar sin cuenta).
+17. **Los puntos que no estaban decididos se resuelven con la recomendación de los especialistas**,
+    salvo que afecten a **precios, datos personales o prometan algo que hoy no funcione**: en esos
+    tres casos se pregunta.
+
 - La landing tiene que vivir **fuera** del layout `(app)`, o ese layout tiene que saber **no pintar
   `BarraSuperior`** cuando la ruta es la portada anónima. Si no, la excepción de "cabecera propia"
   no es real: la barra se pintaría igualmente por encima.
 
 ---
 
-## 2. Propuesta consolidada (pendiente de aprobación)
+## 2. Propuesta consolidada (aprobada el 2026-11-25)
 
 Preparada el 2026-11-25 por `especialista-marketing` (textos), `especialista-diseno` (estructura
-visual) y `especialista-negocio` (precios). Donde los tres no coincidían, la discrepancia está
-recogida en la sección 3, sin resolver: la decide la persona.
+visual) y `especialista-negocio` (precios). Donde los tres no coincidían, decidió la persona:
+ver "Decisiones de cierre" en la sección 1.
 
 ### Bloque 1 — Cabecera
 
@@ -90,11 +118,11 @@ el camino de "Crear cuenta" tiene que seguir a mano durante los siete bloques de
 | Logo | FormaLink | Enlace a `/` |
 | Entrar | **Entrar** | Enlace, `text-sm font-medium text-slate-600` |
 | Crear cuenta | **Crear cuenta** | `Boton`/`BotonEnlace` primario, tamaño pequeño |
-| Acceso de invitado | **Ver sin cuenta** | Enlace, discreto, nunca un tercer botón |
+| Acceso de invitado | **Entrar como invitado** | `form` con `entrarComoInvitado`, estilo de enlace, nunca un tercer botón |
 
-Por qué "Ver sin cuenta" y no "Entrar como invitado": al lado de un botón "Entrar", repetir la
-palabra "Entrar" se lee como un tercer tipo de inicio de sesión. Dentro de `/entrar` la etiqueta
-actual **no cambia**: el cambio es solo de esta cabecera.
+Se usa **el mismo texto que ya usa `/entrar`** (decisión 11): una misma puerta no se llama de dos
+maneras distintas según la pantalla desde la que se entre. Y, como allí, no es un enlace sino un
+`form` que llama a la acción `entrarComoInvitado`, porque hay que poner la cookie de invitado.
 
 En móvil, una sola fila (logo a la izquierda; "Entrar" y "Crear cuenta" a la derecha) y, si no cabe,
 el enlace de invitado baja de línea con `flex-wrap`, el mismo recurso que ya usa `BarraSuperior`.
@@ -113,12 +141,12 @@ Párrafo de apoyo, debajo:
 > que necesitas.
 
 Los dos accesos, **mismo componente, mismo tamaño, mismo `bg-brand-700`**. No se distinguen por
-peso visual sino por el texto, que nombra a cada público, y opcionalmente por un icono delante:
+peso visual sino por el texto, que nombra a cada público. **Sin iconos** (decisión 15):
 
 | Destino | Etiqueta | Línea debajo |
 |---|---|---|
 | `/registro?tipo=empresa` | **Soy una empresa de formación** | Encuentra formadores de tu sector y mira su encaje antes de escribirles. |
-| `/registro?tipo=profesional` | **Soy formador o creadora de contenido** | Descubre las búsquedas abiertas de tu sector y postúlate. |
+| `/registro?tipo=profesional` | **Soy formador/a o creador/a de contenido** | Descubre las búsquedas abiertas de tu sector y postúlate. |
 
 En móvil se apilan a ancho completo: `flex flex-col gap-3 sm:flex-row sm:gap-4` y
 `w-full sm:w-auto`.
@@ -188,7 +216,9 @@ Cómo se hacen y cómo se colocan:
 
 ### Bloque 6 — Precios
 
-Entradilla, bajo el H2:
+H2: **Gratis para los formadores. Casi todo gratis para las empresas.**
+
+Entradilla, debajo:
 
 > FormaLink es gratis entero para formadores y creadores de contenido: no hay plan de pago para
 > profesionales. Para una empresa de formación también es gratis, con dos límites que el premium
@@ -317,8 +347,7 @@ botones idénticos a la misma dirección, uno debajo del otro, no aportan nada.
 
 ### Bloque 7 — Pie
 
-Línea de marca: *FormaLink conecta a las empresas de formación con los formadores y creadores de
-contenido de su sector.*
+**Sin línea de marca** (decisión 14): solo el logotipo y los cuatro enlaces.
 
 Cuatro enlaces, los cuatro a `/legal/pendiente`, con un parámetro que distinga cuál se pulsó
 (`?seccion=contacto`, `privacidad`, `terminos`, `cookies`), para que la página-aviso diga de qué
@@ -349,6 +378,8 @@ variante.
 - Contenedor de página: `max-w-6xl mx-auto px-4 sm:px-6`, el mismo de cualquier `<main>`. La
   landing no inventa un ancho nuevo. El texto largo (mensaje principal, "cómo funciona") se acota a
   `max-w-2xl`/`max-w-3xl` para no estirar líneas de 90 caracteres.
+- **Espaciado entre secciones**: `py-12 sm:py-16` por `<section>` (decisión 10, ya en la guía).
+  Dentro de cada sección sigue valiendo la regla de dos niveles de la guía.
 - **Jerarquía de títulos**, sin saltos y con un solo `<h1>`:
 
 | Bloque | Encabezado | Nivel de la sección 4 de la guía |
@@ -358,7 +389,7 @@ variante.
 | 3. Cómo funciona | H2 "Cómo funciona" + dos H3 (empresa / formador) | H2 de sección + H3 |
 | 4. Diferenciadores | H2 "Por qué FormaLink" | H2 de sección |
 | 5. Capturas | H2 "Así se ve" | H2 de sección |
-| 6. Precios | H2 + tres H3 (los tres bloques de la tabla) | H2 de sección + H3 |
+| 6. Precios | H2 "Gratis para los formadores…" + tres H3 (los tres bloques de la tabla) | H2 de sección + H3 |
 | 7. Pie | ninguno (es navegación) | — |
 
 ### Color: sin un tercer significado para el verde
@@ -375,6 +406,9 @@ los **colores de sector**, no el verde.
 
 **Se reutilizan**: `Boton`/`BotonEnlace`, `Tarjeta`, `EtiquetaSector`, `IconoSector`,
 `DistintivoVerificado`, `IndicadorEncaje`/`BarraEncaje`, `Avatar`.
+
+**No se usa icono en los dos accesos**: los únicos de persona y empresa que existen
+(`IconoPersonaMas`, `IconoEmpresaMas`) ya significan "conectar" y "seguir" (decisión 15).
 
 **Hay que construir**: la cabecera propia (no es `BarraSuperior`: sin buscador ni estado de cuenta),
 el par de accesos del mensaje principal, los tres bloques de la tabla de precios (hoy no hay ninguna
@@ -393,46 +427,32 @@ no componente.
 
 ---
 
-## 3. Lo que falta decidir antes de construir
+## 3. Plan de construcción
 
-Nueve puntos. Ninguno bloquea empezar por la cabecera y el mensaje principal, pero el **1** cambia
-el bloque de precios entero.
+Aprobado el 2026-11-25. Un commit por bloque, y en cada uno la aplicación queda entera.
 
-1. **Con dos diferencias premium o con tres.** Hoy el premium visible se sostiene sobre dos filas
-   (lista de visitas y 100 conversaciones frente a 15), porque la tercera —exportar postulaciones a
-   CSV— no está construida y no se puede nombrar. `especialista-negocio` lo dice sin adornos: dos
-   diferencias **bastan para informar, no para vender**, y la que falta es la única de las tres que
-   una empresa reconoce al instante como trabajo que se le quita de encima. Las dos salidas:
-   - **A — publicar la tabla con 14 filas y el aviso previo.** La landing sale ya; es la lectura
-     más honesta. Contra: la columna premium se lee flaca.
-   - **B — construir primero la exportación a CSV** y publicar con 15 filas y tres diferencias.
-     Contra: retrasa la landing por una función que hoy nadie puede pagar.
+| # | Commit | Qué entra |
+|---|---|---|
+| 1 | Guardia de sesión y `?tipo=` | El `redirect("/entrar")` deja de vivir en el layout de `(app)` y pasa a la portada, que es la única pantalla que necesita decidir. `/registro` aprende a leer `?tipo=empresa` y `?tipo=profesional`. **El anónimo sigue yendo a `/entrar`**: esto solo mueve la decisión de sitio, no la cambia |
+| 2 | `/legal/pendiente` | La página-aviso, con las cuatro variantes por `?seccion=` |
+| 3 | Cabecera y mensaje principal | Aquí se abre la puerta: el anónimo deja de ir a `/entrar` y ve la bienvenida, con cabecera propia, titular, subtítulo, párrafo de apoyo, los dos accesos y el pie |
+| 4 | Resto de bloques | Cómo funciona, diferenciadores, hueco de capturas y precios |
+| 5 | Capturas | Las tres imágenes a 390px de viewport en `public/landing/`, hechas con las cuentas de prueba |
 
-   Recomendación de `especialista-negocio`: **A ahora, B en cuanto exista la función**. Pasar de una
-   a otra son dos ediciones de texto (una fila más y "dos cosas" → "tres cosas"), no un rediseño.
-2. **El título del bloque de precios.** `especialista-diseno` propone **"Precios"**, a secas;
-   `especialista-negocio` propone **"Gratis para los formadores. Casi todo gratis para las
-   empresas."**, que cuenta el modelo desde el encabezado. El segundo dice más; el primero es el que
-   alguien busca al bajar por la página.
-3. **El espaciado entre los siete bloques no está en la guía.** La regla cerrada de la sección 5
-   (`space-y-3/4/6`) está pensada para pantallas de aplicación, y aquí hay siete bloques de página
-   entera: `space-y-6` (24px) se vería apretado. Propuesta: `py-12 sm:py-16` **por sección** (padding
-   propio, no margen entre ellas, para que una sección con fondo alterno no deje un hueco sin color).
-   Si se aprueba, se añade como fila nueva a la tabla de la sección 5 de la guía, nunca en sustitución
-   de las dos que ya hay.
-4. **"Ver sin cuenta" o "Entrar como invitado"** en la cabecera. La primera es más clara al lado del
-   botón "Entrar"; la segunda mantiene la misma palabra que `/entrar`.
-5. **Género de la etiqueta del segundo acceso.** "Soy formador o creadora de contenido" suena mejor
-   leída en alto; "Soy formador/a o creador/a de contenido" es explícitamente neutra y más larga.
-6. **La tercera captura.** Está propuesta la vista del **formador** en `/busquedas/[id]`, que cuenta
-   su experiencia de postularse. La alternativa es `/busquedas`, la vista de la **empresa** con las
-   postulaciones ordenadas por encaje. Con tres capturas no caben las dos lecturas de esa pantalla.
-7. **La línea de marca del pie.** Repite casi literalmente la visión del producto. Si el pie lleva ya
-   el logotipo, puede sobrar y dejar el pie solo con los cuatro enlaces.
-8. **Los iconos de los dos accesos.** Si se añaden (edificio para empresa, persona para formador),
-   hay que ver si `Iconos.tsx` ya tiene algo reutilizable o hace falta dibujarlos.
-9. **Si se recorta la tabla**, la fila prescindible es la **4 (mirar sin cuenta)**: pasa bien a letra
-   pequeña. Si hiciera falta una fila más, se separa "publicar búsquedas" de "cerrar una búsqueda".
+**Pruebas de navegador** que tiene que haber al terminar:
+- quien tiene sesión sigue yendo al feed, no a la bienvenida;
+- el invitado sigue funcionando igual que hoy;
+- ningún enlace de la bienvenida está roto, **incluidos los cuatro del pie**;
+- **no hay desplazamiento horizontal a 360px**.
+
+**Los datos se quedan igual al seed**: esta pantalla no añade ni cambia ninguna fila.
+
+### Pendiente, anotado a propósito
+
+**La fila 15 de la tabla de precios**: exportar a CSV las postulaciones de una búsqueda. Decidida
+como la tercera función premium de empresa (`docs/producto.md`, "Modelo de negocio"), **sin
+construir**, y por eso **fuera de la tabla**. Cuando exista, son dos ediciones de texto: añadir la
+fila al bloque C y cambiar "dos cosas" por "tres cosas" en el aviso previo.
 
 ---
 
