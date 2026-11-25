@@ -1,16 +1,22 @@
 import Link from "next/link";
 
+import { Capturas } from "@/components/landing/Capturas";
+import { ComoFunciona } from "@/components/landing/ComoFunciona";
+import { Diferenciadores } from "@/components/landing/Diferenciadores";
+import { Precios } from "@/components/landing/Precios";
 import { BotonEnlace } from "@/components/ui/Boton";
 import { entrarComoInvitado } from "@/server/actions/cuentas";
 
 // Pantalla de bienvenida para quien llega sin sesión (docs/landing.md).
 // Pensada para ir creciendo: cada bloque de la propuesta aprobada vive en su
-// propia <section> dentro de un único <main>. Este commit trae los bloques
-// 1 (cabecera), 2 (mensaje principal) y 7 (pie); los bloques 3 a 6 llegan en
-// el commit siguiente. La cabecera y el pie son navegación, no contenido de
-// la página, así que viven fuera de <main> como <header>/<footer>
-// (docs/guia-visual.md, sección 7: excepción aprobada, decisión 15 — sin
-// `BarraSuperior` ni `BarraInferior` en esta pantalla).
+// propia <section> dentro de un único <main>, y cada bloque grande tiene su
+// propio componente en `src/components/landing/` para que este archivo no se
+// vuelva ilegible. Este commit trae los bloques 1 (cabecera), 2 (mensaje
+// principal), 3 (cómo funciona), 4 (diferenciadores), 5 (capturas, sin
+// imágenes todavía), 6 (precios) y 7 (pie). La cabecera y el pie son
+// navegación, no contenido de la página, así que viven fuera de <main> como
+// <header>/<footer> (docs/guia-visual.md, sección 7: excepción aprobada,
+// decisión 15 — sin `BarraSuperior` ni `BarraInferior` en esta pantalla).
 export function Bienvenida() {
   return (
     <>
@@ -81,6 +87,14 @@ export function Bienvenida() {
             </div>
           </div>
         </section>
+
+        <ComoFunciona />
+        <Diferenciadores />
+        {/* Las imágenes llegan en el commit siguiente: hasta entonces se le
+            pasa la lista vacía a propósito, así que el bloque no pinta nada
+            (ver `Capturas.tsx`) en vez de quedarse a medias. */}
+        <Capturas capturas={[]} />
+        <Precios />
       </main>
 
       {/* Bloque 7 — Pie, sin línea de marca (decisión 14): solo el logotipo
