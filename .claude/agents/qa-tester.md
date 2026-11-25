@@ -1,6 +1,6 @@
 ---
 name: qa-tester
-description: Escribe y ejecuta pruebas (unitarias, de integración y e2e) de FormaLink, y analiza fallos. Úsalo después de implementar una funcionalidad o cuando falle algún test.
+description: Escribe y ejecuta pruebas (unitarias, de integración y e2e) de LinkEdu, y analiza fallos. Úsalo después de implementar una funcionalidad o cuando falle algún test.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 skills:

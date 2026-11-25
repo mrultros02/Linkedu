@@ -1,6 +1,6 @@
 ---
 name: frontend-dev
-description: Implementa la interfaz de FormaLink con React, Next.js y Tailwind - páginas, componentes, formularios, perfiles, feed y mensajería. Úsalo para cualquier tarea de UI.
+description: Implementa la interfaz de LinkEdu con React, Next.js y Tailwind - páginas, componentes, formularios, perfiles, feed y mensajería. Úsalo para cualquier tarea de UI.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 skills:

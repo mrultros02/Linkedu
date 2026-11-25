@@ -1,6 +1,6 @@
 ---
 name: nueva-funcionalidad
-description: Flujo completo para construir una funcionalidad nueva de FormaLink coordinando subagentes (diseño, datos, backend, frontend, pruebas, revisión). Úsala cuando el usuario pida implementar una funcionalidad de principio a fin, por ejemplo perfiles, habilidades, ofertas o búsqueda.
+description: Flujo completo para construir una funcionalidad nueva de LinkEdu coordinando subagentes (diseño, datos, backend, frontend, pruebas, revisión). Úsala cuando el usuario pida implementar una funcionalidad de principio a fin, por ejemplo perfiles, habilidades, ofertas o búsqueda.
 ---
 
 # Flujo para una funcionalidad nueva

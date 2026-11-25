@@ -1,4 +1,4 @@
-# FormaLink
+# LinkEdu
 
 Red social profesional para **empresas de formación** y los **formadores y creadores de contenido** de su sector. A diferencia de LinkedIn, no es un mercado laboral masivo: cada empresa de formación busca perfiles de su especialidad (p. ej. una empresa de ciberseguridad busca formadores de ciberseguridad).
 

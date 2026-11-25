@@ -1,11 +1,11 @@
 ---
 name: rgpd-privacidad
-description: Requisitos de privacidad y RGPD para FormaLink (datos personales de perfiles, consentimiento, derechos del usuario, minimización, retención). Consúltala al tocar datos personales, perfiles, búsqueda de personas, mensajería o analítica.
+description: Requisitos de privacidad y RGPD para LinkEdu (datos personales de perfiles, consentimiento, derechos del usuario, minimización, retención). Consúltala al tocar datos personales, perfiles, búsqueda de personas, mensajería o analítica.
 ---
 
 # Privacidad y RGPD
 
-FormaLink trata datos personales y profesionales de personas en la UE. Esto es una guía técnica de diseño, no asesoramiento jurídico: antes del lanzamiento conviene validarla con un profesional del derecho de protección de datos.
+LinkEdu trata datos personales y profesionales de personas en la UE. Esto es una guía técnica de diseño, no asesoramiento jurídico: antes del lanzamiento conviene validarla con un profesional del derecho de protección de datos.
 
 ## Principios que se traducen en código
 

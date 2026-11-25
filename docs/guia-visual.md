@@ -1,8 +1,8 @@
-# Guía visual de FormaLink
+# Guía visual de LinkEdu
 
 Última actualización: 2026-11-25
 
-Esta guía define cómo se ve FormaLink. Es la fuente para `frontend-dev` a la hora de construir pantallas: aplica los tokens y componentes de aquí sin necesidad de volver a preguntar. Si algo no está aquí, se consulta a `especialista-diseno` antes de inventarlo.
+Esta guía define cómo se ve LinkEdu. Es la fuente para `frontend-dev` a la hora de construir pantallas: aplica los tokens y componentes de aquí sin necesidad de volver a preguntar. Si algo no está aquí, se consulta a `especialista-diseno` antes de inventarlo.
 
 Stack de referencia: Next.js 16.4.6 (App Router) · React 19.3.1 · **Tailwind CSS 4.3.5** (sin `tailwind.config.ts`; los tokens viven en CSS con `@theme`) · `next/font/google`.
 

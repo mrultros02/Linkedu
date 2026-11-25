@@ -1,6 +1,6 @@
 ---
 name: descubrimiento-producto
-description: Ayuda a definir y concretar el producto FormaLink (secciones, funcionalidades, flujos de usuario, interfaz) mediante preguntas guiadas y lo deja registrado en docs/producto.md. Úsala cuando el usuario quiera decidir qué debe tener la plataforma, priorizar funcionalidades o aclarar requisitos aún no definidos.
+description: Ayuda a definir y concretar el producto LinkEdu (secciones, funcionalidades, flujos de usuario, interfaz) mediante preguntas guiadas y lo deja registrado en docs/producto.md. Úsala cuando el usuario quiera decidir qué debe tener la plataforma, priorizar funcionalidades o aclarar requisitos aún no definidos.
 ---
 
 # Descubrimiento de producto

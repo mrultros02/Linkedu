@@ -1,6 +1,6 @@
 ---
 name: revisor
-description: Revisa código de FormaLink en busca de errores, problemas de seguridad y cumplimiento RGPD. Úsalo de forma proactiva tras implementar una funcionalidad y antes de darla por terminada. Solo lectura.
+description: Revisa código de LinkEdu en busca de errores, problemas de seguridad y cumplimiento RGPD. Úsalo de forma proactiva tras implementar una funcionalidad y antes de darla por terminada. Solo lectura.
 tools: Read, Grep, Glob
 model: sonnet
 skills:

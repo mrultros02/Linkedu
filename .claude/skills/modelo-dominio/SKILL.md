@@ -1,9 +1,9 @@
 ---
 name: modelo-dominio
-description: Modelo de dominio de FormaLink (entidades, relaciones y taxonomía de habilidades y sectores). Consúltala al diseñar esquema de datos, búsquedas, perfiles u ofertas, o al razonar sobre cómo se conectan empresas y profesionales.
+description: Modelo de dominio de LinkEdu (entidades, relaciones y taxonomía de habilidades y sectores). Consúltala al diseñar esquema de datos, búsquedas, perfiles u ofertas, o al razonar sobre cómo se conectan empresas y profesionales.
 ---
 
-# Modelo de dominio de FormaLink
+# Modelo de dominio de LinkEdu
 
 Red social profesional **cerrada a un nicho**: empresas de formación que buscan profesionales de su especialidad (ejemplo: una empresa de ciberseguridad ofensiva busca perfiles de ciberseguridad, no de restauración de obras).
 

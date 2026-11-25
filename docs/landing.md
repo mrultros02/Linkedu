@@ -120,7 +120,7 @@ el camino de "Crear cuenta" tiene que seguir a mano durante los siete bloques de
 
 | Elemento | Texto | Tratamiento |
 |---|---|---|
-| Logo | FormaLink | Enlace a `/` |
+| Logo | LinkEdu | Enlace a `/` |
 | Entrar | **Entrar** | Enlace, `text-sm font-medium text-slate-600` |
 | Crear cuenta | **Crear cuenta** | `Boton`/`BotonEnlace` primario, tamaño pequeño |
 | Acceso de invitado | **Entrar como invitado** | `form` con `entrarComoInvitado`, estilo de enlace, nunca un tercer botón |
@@ -142,7 +142,7 @@ excepción de la decisión 7:
 
 Párrafo de apoyo, debajo:
 
-> FormaLink une a las empresas de formación con los formadores y creadores de contenido de su
+> LinkEdu une a las empresas de formación con los formadores y creadores de contenido de su
 > propia especialidad. Nada de currículums genéricos: cada perfil muestra cuánto encaja con lo
 > que necesitas.
 
@@ -175,7 +175,7 @@ H2 "Cómo funciona" y dos H3 paralelos. Los seis pasos corresponden a funciones 
 
 ### Bloque 4 — Diferenciadores
 
-H2 "Por qué FormaLink". Tres tarjetas.
+H2 "Por qué LinkEdu". Tres tarjetas.
 
 **Encaje explicado**
 Cada perfil recibe un porcentaje según las habilidades que pide la empresa, y se explica qué falta:
@@ -198,8 +198,8 @@ H2 "Así se ve". Capturas **reales con datos del seed**, no maquetas.
 
 | # | Pantalla | Pie de foto | Texto alternativo |
 |---|---|---|---|
-| 1 | Portada / feed | Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector. | Feed de FormaLink en un móvil, con el sector Cloud y DevOps elegido en la barra de arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform. |
-| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de FormaLink, con tres habilidades exigidas y el aviso «3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, cada uno con las habilidades en las que coincide y las que le faltan. |
+| 1 | Portada / feed | Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector. | Feed de LinkEdu en un móvil, con el sector Cloud y DevOps elegido en la barra de arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform. |
+| 2 | `/buscar`, pestaña Formadores | Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más. | Pestaña Formadores del buscador de LinkEdu, con tres habilidades exigidas y el aviso «3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, cada uno con las habilidades en las que coincide y las que le faltan. |
 | 3 | `/busquedas/[id]`, vista del formador | Cada búsqueda explica tu encaje habilidad por habilidad, antes de que te postules. | Pantalla de una búsqueda publicada por una empresa de formación, con el porcentaje de encaje del profesional que la mira y las habilidades que le faltan, junto al botón para postularse. |
 
 Para las capturas 2 y 3 se usa la pareja de la prueba del flujo principal: **DataMind Academy** y
@@ -232,7 +232,7 @@ H2: **Gratis para los formadores. Casi todo gratis para las empresas.**
 
 Entradilla, debajo:
 
-> FormaLink es gratis entero para formadores y creadores de contenido: no hay plan de pago para
+> LinkEdu es gratis entero para formadores y creadores de contenido: no hay plan de pago para
 > profesionales. Para una empresa de formación también es gratis, con dos límites que el premium
 > levanta. Te los enseñamos abajo, fila por fila.
 
@@ -321,7 +321,7 @@ umbral AA — es información del precio, no un adorno:
 
 Aviso de que todavía no se puede contratar:
 
-> **Todavía no se puede contratar el premium.** No hay forma de pagar en FormaLink y hoy no se
+> **Todavía no se puede contratar el premium.** No hay forma de pagar en LinkEdu y hoy no se
 > cobra nada a nadie: ni a las empresas ni a los formadores. Publicamos el precio antes de poder
 > cobrarlo porque preferimos que sepas de antemano qué será de pago el día que exista, en vez de
 > que te lo encuentres luego. Hasta entonces, los 15 € son **orientativos** y pueden cambiar; lo
@@ -330,7 +330,7 @@ Aviso de que todavía no se puede contratar:
 Resto de la letra pequeña del bloque:
 
 > **Los formadores no pagan.** No existe plan premium para profesionales, y esta tabla no es la
-> antesala de uno: para un formador o creador de contenido, FormaLink es gratis entero.
+> antesala de uno: para un formador o creador de contenido, LinkEdu es gratis entero.
 >
 > **Qué cuenta como "conversación nueva".** Solo las que abres tú, empresa, con un formador con el
 > que no tenías relación previa. Responder no cuenta. Tampoco cuentan las conversaciones con quien
@@ -374,7 +374,7 @@ no lo trae ningún componente.
 
 > ### [Contacto / Privacidad / Términos de uso / Cookies] — todavía no disponible
 >
-> Estamos construyendo FormaLink por partes y esta sección no tiene contenido todavía. No es un
+> Estamos construyendo LinkEdu por partes y esta sección no tiene contenido todavía. No es un
 > error: aquí no falta nada, es que aún no hemos llegado. Vuelve más adelante.
 >
 > [Volver a la portada]
@@ -399,7 +399,7 @@ variante.
 | 1. Cabecera | ninguno (es navegación) | — |
 | 2. Mensaje principal | **H1**: el titular, con `sm:text-3xl` (excepción aprobada) | H1 de página |
 | 3. Cómo funciona | H2 "Cómo funciona" + dos H3 (empresa / formador) | H2 de sección + H3 |
-| 4. Diferenciadores | H2 "Por qué FormaLink" | H2 de sección |
+| 4. Diferenciadores | H2 "Por qué LinkEdu" | H2 de sección |
 | 5. Capturas | H2 "Así se ve" | H2 de sección |
 | 6. Precios | H2 "Gratis para los formadores…" + tres H3 (los tres bloques de la tabla) | H2 de sección + H3 |
 | 7. Pie | ninguno (es navegación) | — |

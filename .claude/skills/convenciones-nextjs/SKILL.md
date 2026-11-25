@@ -1,6 +1,6 @@
 ---
 name: convenciones-nextjs
-description: Convenciones técnicas del proyecto FormaLink (Next.js App Router, TypeScript, Prisma, PostgreSQL, Zod, Tailwind) - estructura de carpetas, validación, permisos, errores y pruebas. Consúltala antes de escribir o revisar código.
+description: Convenciones técnicas del proyecto LinkEdu (Next.js App Router, TypeScript, Prisma, PostgreSQL, Zod, Tailwind) - estructura de carpetas, validación, permisos, errores y pruebas. Consúltala antes de escribir o revisar código.
 ---
 
 # Convenciones técnicas

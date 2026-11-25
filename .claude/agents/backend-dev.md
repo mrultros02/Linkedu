@@ -1,6 +1,6 @@
 ---
 name: backend-dev
-description: Implementa la lógica de servidor de FormaLink en Next.js y TypeScript - server actions, route handlers, autenticación, validación y acceso a datos con Prisma. Úsalo para cualquier tarea de backend con el diseño ya definido.
+description: Implementa la lógica de servidor de LinkEdu en Next.js y TypeScript - server actions, route handlers, autenticación, validación y acceso a datos con Prisma. Úsalo para cualquier tarea de backend con el diseño ya definido.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 skills:

@@ -23,7 +23,7 @@ export const DOBLE = {
 
 /** Plano 6: el titular ya aprobado de la bienvenida, no un mensaje nuevo. */
 export const CIERRE = {
-  logo: "FormaLink",
+  logo: "LinkEdu",
   frase: "Encuentra al formador exacto de tu sector.",
 };
 
@@ -34,6 +34,6 @@ export const CIERRE = {
  */
 export const DESCRIPCION =
   "Anuncio de 30 segundos sin voz, con música y texto en pantalla. Una empresa de formación " +
-  "escribe una búsqueda en FormaLink y marca las habilidades que exige; la plataforma le enseña " +
+  "escribe una búsqueda en LinkEdu y marca las habilidades que exige; la plataforma le enseña " +
   "una formadora que encaja al 100 %. El fondo cambia de color al cambiar de sector. Al final, " +
   "en pantalla partida, un formador se postula a una búsqueda y la empresa lo acepta.";

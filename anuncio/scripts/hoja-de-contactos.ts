@@ -92,7 +92,7 @@ function paginaDeContactos(claves: Clave[]): string {
     </style>
   </head>
   <body>
-    <h1>Anuncio de FormaLink · doce fotogramas clave</h1>
+    <h1>Anuncio de LinkEdu · doce fotogramas clave</h1>
     <p class="sub">
       30 s · 1920×1080 · 30 fps · 900 fotogramas. Los tiempos se ajustan en
       anuncio/escenario/tiempos.ts y esta hoja se vuelve a generar sola.

@@ -1,4 +1,4 @@
-# FormaLink: guía de uso del sistema de agentes
+# LinkEdu: guía de uso del sistema de agentes
 
 Esta guía explica cómo trabajar con los agentes y skills de este proyecto, pensada para quien usa la orquestación con agentes por primera vez.
 
@@ -53,7 +53,7 @@ Trabajas con **Claude Code** dentro de esta carpeta. Claude Code lee automática
 | `CLAUDE.md` | Contexto breve del proyecto que Claude lee siempre | La ficha del proyecto |
 | `.claude/agents/` | **Subagentes**: especialistas con su propio contexto y herramientas limitadas | Los miembros del equipo |
 | `.claude/skills/` | **Skills**: instrucciones y conocimiento que Claude carga cuando hacen falta | Los manuales de la empresa |
-| `docs/producto.md` | Qué es FormaLink, qué está decidido y qué falta | La memoria del producto |
+| `docs/producto.md` | Qué es LinkEdu, qué está decidido y qué falta | La memoria del producto |
 
 Tú hablas con el **agente principal**, que actúa como jefe de equipo. Cuando una tarea encaja con un especialista, el principal le delega el trabajo; el especialista trabaja aparte y devuelve solo un resumen. Así la conversación principal no se llena de detalles y cada agente se centra en lo suyo.
 

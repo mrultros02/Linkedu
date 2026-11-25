@@ -1,4 +1,4 @@
-# FormaLink — Documento de producto
+# LinkEdu — Documento de producto
 
 Última actualización: 2026-11-25
 
@@ -6,7 +6,7 @@ Este documento es la **única fuente de verdad** del producto. Si algo no está 
 
 ## Visión
 
-Una red social profesional centrada en **empresas de formación**. En lugar de un mercado laboral generalista con miles de empresas y millones de candidatos, FormaLink conecta a cada empresa de formación con **formadores y creadores de contenido de su especialidad**.
+Una red social profesional centrada en **empresas de formación**. En lugar de un mercado laboral generalista con miles de empresas y millones de candidatos, LinkEdu conecta a cada empresa de formación con **formadores y creadores de contenido de su especialidad**.
 
 Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de ciberseguridad, no de restauración de obras.
 
@@ -44,7 +44,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - No es una regla: no impide postularse ni contactar.
 - **Relaciones**: a las **empresas se las sigue** (sin aceptación); entre **profesionales, conexión mutua** (la otra persona acepta), como en LinkedIn.
 - **Relación entre empresas**: las empresas pueden **seguirse** entre sí y establecer **alianzas**: proponer colaboraciones y mostrar a sus socios en el perfil.
-- **Primera pantalla sin sesión**: la **página de bienvenida** en `/` (decidido el 2026-11-25; antes era directamente el inicio de sesión). Explica qué es FormaLink a los dos públicos y ofrece tres puertas: "Entrar", "Crear cuenta" y "Entrar como invitado". `/entrar` sigue existiendo, con su enlace de invitado debajo, pero ya no es lo primero que se ve.
+- **Primera pantalla sin sesión**: la **página de bienvenida** en `/` (decidido el 2026-11-25; antes era directamente el inicio de sesión). Explica qué es LinkEdu a los dos públicos y ofrece tres puertas: "Entrar", "Crear cuenta" y "Entrar como invitado". `/entrar` sigue existiendo, con su enlace de invitado debajo, pero ya no es lo primero que se ve.
   - Lleva **cabecera propia**, sin la barra superior ni la inferior, y **dos accesos del mismo peso** (empresa y formador/a), porque ninguno de los dos públicos es secundario.
   - **No promete nada que no funcione** y no usa testimonios, cifras de usuarios ni logos de clientes. Lo decidido, los textos y la tabla de precios están en `docs/landing.md`.
   - La **tabla de precios** enseña hoy **dos** diferencias de premium, no tres: exportar a CSV está decidido pero sin construir, así que no se nombra. Avisa de que **todavía no se puede contratar** el premium y de que el precio es orientativo.
@@ -62,7 +62,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - **centro**: cuadro **"¿Qué quieres compartir?"** y el feed;
   - **derecha**: **sugerencias de mi sector** — formadores para conectar, empresas para seguir y búsquedas en las que encajo, con su porcentaje.
   - En **móvil**, una sola columna con la **barra inferior** de navegación.
-- **Nombre de la plataforma**: **FormaLink**.
+- **Nombre de la plataforma**: **LinkEdu**.
 - **Verificación**: se **verifican las empresas mediante el dominio de su correo**: la empresa se registra con un correo de su propio dominio (por ejemplo, `nombre@empresa.es`) que coincide con su web, y confirma ese correo con un enlace. No valen correos de proveedores gratuitos (Gmail, Outlook, Yahoo…). Las empresas verificadas muestran un distintivo. Las habilidades y certificaciones de los profesionales son declarativas por ahora.
 - **Dominio que no coincide con la web**: la empresa **se registra igualmente, pero sin distintivo de verificación**. El distintivo aparece solo cuando confirma un correo cuyo dominio coincide con su web. No se bloquea el registro: una empresa sin verificar puede usar la plataforma, pero no disfruta de lo que depende de estar verificada (escribir a profesionales con los que no tiene conexión).
 - **El distintivo se retira si deja de ser cierto**: si una empresa edita su web y el dominio de su correo ya no coincide con ella, **pierde el distintivo de verificación** en ese momento, y se le avisa antes de guardar. Lo recupera confirmando un correo del dominio nuevo. Sin esto bastaría con verificarse con un dominio y cambiar después la web a otro.
@@ -98,11 +98,11 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
   - **El profesional ve en qué estado está la suya**, en su pantalla "Mis postulaciones" y en la propia búsqueda del feed. Saber que te han descartado es peor que no saberlo solo si no te lo dicen: sin estado, la persona se queda esperando.
   - En pantalla se dice **"descartar"**, no "rechazar": describe lo mismo con menos dureza para quien lo lee en su propia ficha.
   - Aceptar **no** crea la conversación ni cierra la búsqueda: son pasos aparte que decide la empresa.
-- **Modelo de negocio** (decidido el 2026-11-19): **el premium es solo para las cuentas de empresa**. Para un formador o creador de contenido, FormaLink es **gratis entero**: no existe plan de pago para profesionales.
+- **Modelo de negocio** (decidido el 2026-11-19): **el premium es solo para las cuentas de empresa**. Para un formador o creador de contenido, LinkEdu es **gratis entero**: no existe plan de pago para profesionales.
   - **Por qué**: los formadores son la oferta, y sin ellos la empresa no tiene a quién buscar. Cobrarles pronto frena el lado que hay que llenar primero, y su única función de pago habría sido la lista de visitas, que en una red recién nacida tiene dos o tres nombres.
   - **Precio de la empresa**: **15 €/mes con el IVA incluido** (base de 12,40 € + 21 % de IVA), **por cuenta y mes**. El número grande que se enseña es el de 15 € y la base va en letra pequeña: frente a consumidores, el art. 60 del RDL 1/2007 obliga a informar del precio final completo también en publicidad. No se dice "desde 15 €" (no hay escala de planes) ni "por usuario" (una empresa es una cuenta).
   - **Funciones premium de la empresa**, las tres y no más: la **lista** de quién ha visto su perfil, **100 conversaciones nuevas al mes** en lugar de 15, y **exportar a CSV las postulaciones** de una búsqueda.
-  - **Descartado a propósito**: vender el distintivo de verificación, pagar por aparecer antes en la búsqueda y cobrar por la navegación privada. Las tres rompen lo que hace creíble el encaje o la verificación, que es lo único que distingue a FormaLink.
+  - **Descartado a propósito**: vender el distintivo de verificación, pagar por aparecer antes en la búsqueda y cobrar por la navegación privada. Las tres rompen lo que hace creíble el encaje o la verificación, que es lo único que distingue a LinkEdu.
 - **"Quién ha visto tu perfil"**: **el número de visitas lo ve cualquier cuenta** en su tarjeta de la portada. La **lista** de quién ha entrado y cuándo la ve **cualquier profesional** (es gratis para él) y **solo la empresa premium**. Al pulsar el número, una **empresa** gratuita llega a la pantalla que le explica qué gana con premium; un profesional llega a su lista. Las visitas de quien entra como invitado no se registran, porque no hay nombre que guardar.
 - **Resumen de la tarjeta de una empresa**: bajo sus sectores, dos filas con lo que ha pasado en su perfil y lo que tiene esperando respuesta — **visitas a tu perfil** (lleva a la lista) y **postulaciones recibidas** (lleva a sus búsquedas). **Pendiente** es quien espera respuesta: una postulación cuenta como pendiente hasta que se acepta o se descarta, aunque la empresa ya la haya abierto. Si hay pendientes, el número destaca.
 - **Mercado inicial**: **España, en español**. Conviene preparar el código para varios idiomas desde el principio.
@@ -121,7 +121,7 @@ Ejemplo: una empresa como OffSec buscará instructores y autores de contenido de
 | Perfil de empresa | Ver y editar: descripción, sectores, cursos, distintivo de verificación, alianzas, búsquedas abiertas |
 | Feed | Es la **portada**. Crear y ver los 4 tipos de publicación mezclados; me gusta y comentarios; orden mixto (cronológico, relevancia y habilidades); filtro por sector desde el buscador de la barra superior |
 | Portada | Tres columnas: mi perfil, compositor y feed, sugerencias de mi sector. Una columna y barra inferior en móvil |
-| Bienvenida | Pantalla de `/` para quien llega sin cuenta ni modo invitado: qué es FormaLink por lado, diferenciadores, tres capturas de la propia aplicación, precios y pie. Ver `docs/landing.md` |
+| Bienvenida | Pantalla de `/` para quien llega sin cuenta ni modo invitado: qué es LinkEdu por lado, diferenciadores, tres capturas de la propia aplicación, precios y pie. Ver `docs/landing.md` |
 | Invitado | Ver feed, perfiles públicos y búsquedas sin cuenta. Toda acción (me gusta, comentar, conectar, seguir, escribir, postularse) invita a registrarse. Sin datos de contacto |
 | Relaciones | Seguir empresas; conexión mutua entre profesionales (enviar, aceptar, rechazar); seguimiento entre empresas |
 | Alianzas | Una empresa propone una alianza a otra; si se acepta, aparece en ambos perfiles |
