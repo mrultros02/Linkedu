@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Capturas } from "@/components/landing/Capturas";
+import { Capturas, CAPTURAS_LANDING } from "@/components/landing/Capturas";
 import { ComoFunciona } from "@/components/landing/ComoFunciona";
 import { Diferenciadores } from "@/components/landing/Diferenciadores";
 import { Precios } from "@/components/landing/Precios";
@@ -90,10 +90,7 @@ export function Bienvenida() {
 
         <ComoFunciona />
         <Diferenciadores />
-        {/* Las imágenes llegan en el commit siguiente: hasta entonces se le
-            pasa la lista vacía a propósito, así que el bloque no pinta nada
-            (ver `Capturas.tsx`) en vez de quedarse a medias. */}
-        <Capturas capturas={[]} />
+        <Capturas capturas={CAPTURAS_LANDING} />
         <Precios />
       </main>
 

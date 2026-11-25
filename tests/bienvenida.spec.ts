@@ -88,3 +88,22 @@ test("no hay desplazamiento horizontal a 360px", async ({ page }) => {
   );
   expect(desborda, "la página no debe desplazarse en horizontal").toBe(false);
 });
+
+// Las tres capturas son archivos de `public/landing/`: si alguno falta o se
+// renombra, la pantalla no se rompe pero el bloque se queda con tres huecos.
+// La prueba de enlaces rotos de arriba no lo vería: solo mira los <a href>.
+test("las tres capturas cargan y cada una tiene su descripción", async ({ page }) => {
+  await page.goto("/");
+
+  const imagenes = page.locator("figure img");
+  await expect(imagenes).toHaveCount(3);
+
+  for (let i = 0; i < 3; i += 1) {
+    const imagen = imagenes.nth(i);
+    await expect(imagen).toHaveJSProperty("complete", true);
+    // `naturalWidth` a 0 es una imagen que el navegador no ha podido cargar.
+    const ancho = await imagen.evaluate((el: HTMLImageElement) => el.naturalWidth);
+    expect(ancho, `la captura ${i + 1} no carga`).toBeGreaterThan(0);
+    await expect(imagen).toHaveAttribute("alt", /.{40,}/);
+  }
+});

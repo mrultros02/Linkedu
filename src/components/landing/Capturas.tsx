@@ -20,27 +20,28 @@ export type Captura = {
 export const CAPTURAS_LANDING: Captura[] = [
   {
     archivo: "/landing/feed.png",
-    ancho: 390,
-    alto: 480,
+    ancho: 780,
+    alto: 1520,
     pie: "Tu feed mezcla publicaciones de empresas y formadores, filtradas por tu sector.",
     alt:
-      "Vista del feed de FormaLink en el sector Cloud y DevOps, con publicaciones de empresas y " +
-      "formadores y una búsqueda abierta destacada en verde porque encaja con el perfil que la " +
-      "mira.",
+      "Feed de FormaLink en un móvil, con el sector Cloud y DevOps elegido en la barra de " +
+      "arriba. Una búsqueda abierta de CloudForge Training sale sobre fondo verde porque quien " +
+      "la mira encaja al 67 %: coincide en Kubernetes y Docker, y le falta Terraform.",
   },
   {
     archivo: "/landing/buscar-formadores.png",
-    ancho: 390,
-    alto: 560,
+    ancho: 780,
+    alto: 1520,
     pie: "Busca formadores por sector y habilidades: la lista se ordena sola por quién encaja más.",
     alt:
-      "Pestaña Formadores del buscador de FormaLink, con casillas de habilidades marcadas y una " +
-      "lista de profesionales ordenada por porcentaje de encaje.",
+      "Pestaña Formadores del buscador de FormaLink, con tres habilidades exigidas y el aviso " +
+      "«3 formadores, ordenados por encaje». El primero encaja al 100 % y el segundo al 67 %, " +
+      "cada uno con las habilidades en las que coincide y las que le faltan.",
   },
   {
     archivo: "/landing/busqueda-formador.png",
-    ancho: 390,
-    alto: 520,
+    ancho: 780,
+    alto: 1520,
     pie: "Cada búsqueda explica tu encaje habilidad por habilidad, antes de que te postules.",
     alt:
       "Pantalla de una búsqueda publicada por una empresa de formación, con el porcentaje de " +
@@ -66,7 +67,7 @@ export function Capturas({ capturas }: { capturas: Captura[] }) {
               alt={captura.alt}
               width={captura.ancho}
               height={captura.alto}
-              className="rounded-2xl border border-slate-200 shadow-card"
+              className="mx-auto w-full max-w-[280px] rounded-2xl border border-slate-200 shadow-card lg:max-w-none"
             />
             <figcaption className="mt-2 text-sm text-slate-600">{captura.pie}</figcaption>
           </figure>
