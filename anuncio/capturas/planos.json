@@ -1,5 +1,5 @@
 {
-  "tomadoEl": "2026-11-25T17:39:52.081Z",
+  "tomadoEl": "2026-11-25T21:09:03.543Z",
   "base": "http://localhost:3000",
   "planos": {
     "plano2": {
@@ -264,8 +264,8 @@
           "encuadreY": 0,
           "objetivos": [
             {
-              "x": 0,
-              "y": 0
+              "x": 600,
+              "y": 375
             }
           ]
         }
@@ -309,7 +309,7 @@
     "plano5Formador": {
       "pagina": "/busquedas/busqueda-datamind-ml",
       "ancho": 864,
-      "alto": 500,
+      "alto": 486,
       "tramos": [
         {
           "nombre": "antes",
@@ -320,7 +320,7 @@
           "objetivos": [
             {
               "x": 204,
-              "y": 434
+              "y": 419
             }
           ]
         },
@@ -333,7 +333,7 @@
           "objetivos": [
             {
               "x": 212,
-              "y": 422
+              "y": 407
             }
           ]
         }
@@ -342,7 +342,7 @@
     "plano5Empresa": {
       "pagina": "/busquedas/busqueda-datamind-ml",
       "ancho": 864,
-      "alto": 500,
+      "alto": 486,
       "tramos": [
         {
           "nombre": "antes",
@@ -353,7 +353,7 @@
           "objetivos": [
             {
               "x": 676,
-              "y": 423
+              "y": 419
             }
           ]
         },
@@ -366,7 +366,7 @@
           "objetivos": [
             {
               "x": 345,
-              "y": 229
+              "y": 225
             }
           ]
         }

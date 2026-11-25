@@ -14,52 +14,72 @@
       quien decide qué es "tal y como tiene que salir" es anuncio/escenario/guion.ts.
       Aquí no hay ni un tiempo ni una transición CSS, a propósito: si los
       hubiera, dos capturas del mismo fotograma podrían salir distintas.
+
+      Dos capas, y la diferencia importa:
+        · #camara   — el plató. Se acerca y se desplaza con la cámara, así que
+                      todo lo que va aquí dentro crece al hacer zoom: el
+                      portátil, las dos pantallas del plano 5 y nada más.
+        · #encima   — lo que el vídeo dibuja sobre el plató. Nunca se acerca:
+                      rótulos, bandas, cursor, pulso y el cierre. Por eso el
+                      texto mide lo mismo en un plano general y en un primer
+                      plano, y el puntero no tapa la casilla a la que apunta.
     -->
     <div id="lienzo">
       <div class="fondo" id="fondo-previo"></div>
       <div class="fondo" id="fondo"></div>
 
       <div id="contenido">
-        <!-- Planos 2, 3 y 4: un portátil con una captura a escala 1:1 -->
-        <div id="portatil">
-          <div id="pantalla"><img id="captura" alt="" /></div>
+        <div id="camara">
+          <!-- Planos 2, 3 y 4: un portátil con una captura a escala 1:1 -->
+          <div id="portatil">
+            <div id="pantalla"><img id="captura" alt="" /></div>
+          </div>
           <div id="peana"></div>
-        </div>
 
-        <!-- Plano 5: dos pantallas, una por persona -->
-        <div id="doble">
-          <div class="mitad" id="mitad-0">
-            <div class="micro etiqueta-mitad"></div>
-            <div class="marco-mitad"><div class="pantalla-mitad"><img alt="" /></div></div>
-            <div class="peana-mitad"></div>
-            <div class="subrotulo rotulo-mitad"></div>
-          </div>
-          <div id="separador"></div>
-          <div class="mitad" id="mitad-1">
-            <div class="micro etiqueta-mitad"></div>
-            <div class="marco-mitad"><div class="pantalla-mitad"><img alt="" /></div></div>
-            <div class="peana-mitad"></div>
-            <div class="subrotulo rotulo-mitad"></div>
+          <!-- Plano 5: dos pantallas, una por persona -->
+          <div id="doble">
+            <div class="mitad" id="mitad-0">
+              <div class="marco-mitad"><div class="pantalla-mitad"><img alt="" /></div></div>
+              <div class="peana-mitad"></div>
+            </div>
+            <div id="separador"></div>
+            <div class="mitad" id="mitad-1">
+              <div class="marco-mitad"><div class="pantalla-mitad"><img alt="" /></div></div>
+              <div class="peana-mitad"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Plano 1: la frase a pantalla completa -->
-        <div id="rotulo-centro" class="rotulo"></div>
-        <!-- Planos 2, 3 y 4: el rótulo de arriba y la etiqueta de abajo -->
-        <div id="rotulo-arriba" class="subrotulo"></div>
-        <div id="rotulo-abajo" class="micro"></div>
+        <div id="encima">
+          <!-- Las bandas: solo cuando la cámara se acerca y la pantalla de la
+               aplicación llena el lienzo. Ver SCRIM en medidas.ts. -->
+          <div class="scrim" id="scrim-arriba"></div>
+          <div class="scrim" id="scrim-abajo"></div>
 
-        <!-- Plano 6 -->
-        <div id="cierre">
-          <div id="logo" class="rotulo"></div>
-          <div id="frase" class="subrotulo"></div>
+          <!-- Plano 1: la frase a pantalla completa -->
+          <div id="rotulo-centro" class="apertura"></div>
+          <!-- Planos 2, 3 y 4: el rótulo de arriba y la etiqueta de abajo -->
+          <div id="rotulo-arriba" class="subrotulo"></div>
+          <div id="rotulo-abajo" class="micro"></div>
+
+          <!-- Plano 5: quién es quién y qué hace, uno por mitad -->
+          <div class="micro etiqueta-mitad" id="etiqueta-mitad-0"></div>
+          <div class="subrotulo rotulo-mitad" id="rotulo-mitad-0"></div>
+          <div class="micro etiqueta-mitad" id="etiqueta-mitad-1"></div>
+          <div class="subrotulo rotulo-mitad" id="rotulo-mitad-1"></div>
+
+          <!-- Plano 6 -->
+          <div id="cierre">
+            <div id="logo" class="rotulo"></div>
+            <div id="frase" class="subrotulo"></div>
+          </div>
+
+          <div id="pulso"></div>
+
+          <svg id="cursor" viewBox="0 0 24 36" aria-hidden="true">
+            <path d="M2 2 L2 28 L8.5 22 L12.5 31 L16.5 29 L12.5 20.5 L21 20 Z" />
+          </svg>
         </div>
-
-        <div id="pulso"></div>
-
-        <svg id="cursor" viewBox="0 0 24 36" aria-hidden="true">
-          <path d="M2 2 L2 28 L8.5 22 L12.5 31 L16.5 29 L12.5 20.5 L21 20 Z" />
-        </svg>
       </div>
 
       <div id="velo"></div>

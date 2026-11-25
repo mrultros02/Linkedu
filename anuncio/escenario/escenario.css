@@ -1,7 +1,11 @@
 /* El lienzo del anuncio: 1920×1080 exactos, sin nada alrededor.
-   Las medidas concretas (dónde va el portátil, cuánto mide el bisel) no están
-   aquí sino en escenario/medidas.ts, y las aplica escenario.js al arrancar:
-   un solo sitio donde cambiarlas. */
+   Las medidas concretas (dónde va el portátil, cuánto mide el bisel, el alto
+   de las bandas) no están aquí sino en escenario/medidas.ts, y las aplica
+   escenario.js al arrancar: un solo sitio donde cambiarlas.
+
+   Los tamaños de letra sí están aquí, y son los de TIPOGRAFIA en medidas.ts.
+   Es la única duplicación de la pieza y es a propósito: son clases CSS, no
+   valores que el guion calcule fotograma a fotograma. */
 
 * {
   margin: 0;
@@ -34,8 +38,25 @@ body {
   inset: 0;
 }
 
-/* ── Tipografía: los tres tamaños cerrados de anuncio/guion.md ──────────── */
+/* El plató: lo único que se mueve con la cámara. El origen es la esquina
+   superior izquierda del lienzo porque el guion ya manda la traslación y la
+   escala calculadas desde ahí (t + zoom · p). */
+#camara {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
 
+/* Lo que se dibuja encima del plató y no se acerca nunca. */
+#encima {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Tipografía: los tres tamaños cerrados de anuncio/guion.md, más el de
+      la apertura, que es solo del plano 1 ──────────────────────────────── */
+
+.apertura,
 .rotulo,
 .subrotulo,
 .micro {
@@ -46,6 +67,19 @@ body {
   color: #ffffff;
   white-space: pre-line;
   text-wrap: balance;
+}
+
+/* Plano 1 y nada más: casi todo el ancho del lienzo (la frase más larga mide
+   1717 de los 1920 px; ver TIPOGRAFIA en medidas.ts). */
+.apertura {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 196px;
+  line-height: 204px;
+  letter-spacing: -0.03em;
+  /* Las tres frases van en una línea: si una partiera, el corte dejaría de
+     ser un corte y se vería como un párrafo. */
+  white-space: nowrap;
 }
 
 .rotulo {
@@ -77,11 +111,18 @@ body {
   transform: translateY(-50%);
 }
 
+/* ── Las bandas de arriba y abajo ───────────────────────────────────────── */
+
+.scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
 /* ── El portátil ────────────────────────────────────────────────────────── */
 
 #portatil {
   position: absolute;
-  transform-origin: center center;
 }
 
 #pantalla,
@@ -119,8 +160,6 @@ body {
 
 #separador {
   position: absolute;
-  top: 0;
-  bottom: 0;
   background: #059669; /* brand-600: el mismo filo que el bisel */
 }
 

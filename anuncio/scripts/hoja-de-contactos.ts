@@ -1,4 +1,4 @@
-// Hoja de contactos: doce fotogramas clave del anuncio en una sola imagen.
+// Hoja de contactos: dieciséis fotogramas clave del anuncio en una sola imagen.
 //
 //   npx tsx anuncio/scripts/hoja-de-contactos.ts
 //
@@ -6,9 +6,14 @@
 // en qué momento cambia cada cosa— **antes** de gastar varios minutos en
 // renderizar los 900 fotogramas. Si un plano no funciona, se ve aquí.
 //
-// Los doce no son fijos: se calculan a partir de `escenario/tiempos.ts`, así
-// que si se ajusta el ritmo a la música siguen cayendo donde tienen que caer
-// (a mitad de una frase, justo después de un clic), no en un número suelto.
+// Los dieciséis no son fijos: se calculan a partir de `escenario/tiempos.ts`,
+// así que si se ajusta el ritmo a la música siguen cayendo donde tienen que
+// caer (a mitad de una frase, justo después de un clic), no en un número
+// suelto.
+//
+// Desde que hay cámara, los planos que se acercan salen **dos veces**: una en
+// plano general, antes del acercamiento, y otra ya encuadrada. Es lo único que
+// deja comprobar de un vistazo si la aplicación se lee o no.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,34 +29,43 @@ const CLAVES = join(SALIDA, "claves");
 
 type Clave = { fotograma: number; plano: string; que: string };
 
-function docePlanos(): Clave[] {
+function fotogramasClave(): Clave[] {
   const apertura = T.tramoDe("apertura");
   const formulario = T.tramoDe("formulario");
   const encaje = T.tramoDe("encaje");
   const sectores = T.tramoDe("sectores");
-  const doble = T.tramoDe("doble");
   const cierre = T.tramoDe("cierre");
 
-  const tercera = apertura.desde + T.APERTURA.frases[0] + T.APERTURA.frases[1];
-  const tituloDesde = formulario.desde + T.FORMULARIO.espera;
+  const segunda = apertura.desde + T.APERTURA.frases[0];
+  const tercera = segunda + T.APERTURA.frases[1];
+  const tituloDesde = formulario.desde + T.FORMULARIO.quieto + T.FORMULARIO.acercamiento;
   const habilidadesDesde =
     tituloDesde + T.FORMULARIO.titulo + T.FORMULARIO.detalles + T.FORMULARIO.modalidad;
   const paso = T.SECTORES.sostenido + T.SECTORES.salto;
-  const clicFormador = doble.desde + T.DOBLE.espera;
-  const clicEmpresa = clicFormador + T.DOBLE.entreClics;
+  const m = T.marcasDelPlanoDoble();
 
   return [
-    { fotograma: apertura.desde + 22, plano: "1 · Apertura", que: "«Una red.»" },
-    { fotograma: tercera + 20, plano: "1 · Apertura", que: "«El formador exacto.»" },
-    { fotograma: tituloDesde + Math.round(T.FORMULARIO.titulo / 2), plano: "2 · Formulario", que: "escribiendo el título" },
+    { fotograma: apertura.desde + 22, plano: "1 · Apertura", que: "«Una red.» · verde de marca" },
+    { fotograma: segunda + 22, plano: "1 · Apertura", que: "«Un sector.» · verde oscuro" },
+    { fotograma: tercera + 28, plano: "1 · Apertura", que: "«El formador exacto.» · color de sector" },
+
+    { fotograma: formulario.desde + T.FORMULARIO.quieto - 1, plano: "2 · Formulario", que: "plano general, antes de acercarse" },
+    { fotograma: tituloDesde + Math.round(T.FORMULARIO.titulo / 2), plano: "2 · Formulario", que: "el título, ya encuadrado" },
     { fotograma: habilidadesDesde + T.FORMULARIO.habilidad * 3 - 4, plano: "2 · Formulario", que: "las tres habilidades marcadas" },
-    { fotograma: encaje.desde + Math.round((encaje.hasta - encaje.desde) / 2), plano: "3 · Encaje", que: "Lucía, al 100 %" },
-    { fotograma: sectores.desde + 20, plano: "4 · Sectores", que: "Ciberseguridad" },
+
+    { fotograma: encaje.desde + 8, plano: "3 · Encaje", que: "plano general de la búsqueda" },
+    { fotograma: encaje.desde + T.ENCAJE.espera + T.ENCAJE.viaje + 20, plano: "3 · Encaje", que: "Lucía, al 100 %, encuadrada" },
+
+    { fotograma: sectores.desde + 20, plano: "4 · Sectores", que: "Ciberseguridad · sin zoom" },
     { fotograma: sectores.desde + paso * 2 + 20, plano: "4 · Sectores", que: "Desarrollo de software" },
     { fotograma: sectores.desde + paso * 3 + 20, plano: "4 · Sectores", que: "Datos e IA" },
-    { fotograma: clicFormador - 8, plano: "5 · Doble", que: "antes de postularse" },
-    { fotograma: clicFormador + 14, plano: "5 · Doble", que: "se ha postulado" },
-    { fotograma: clicEmpresa + 18, plano: "5 · Doble", que: "la empresa lo acepta" },
+
+    { fotograma: m.vaIzquierda - 4, plano: "5 · Doble", que: "plano general de las dos mitades" },
+    { fotograma: m.clicFormador - 4, plano: "5 · Doble", que: "antes de postularse, encuadrado" },
+    { fotograma: m.clicFormador + 16, plano: "5 · Doble", que: "se ha postulado" },
+    { fotograma: m.clicEmpresa + 20, plano: "5 · Doble", que: "la empresa lo acepta" },
+    { fotograma: m.planoGeneral + 6, plano: "5 · Doble", que: "atrás otra vez, los dos cambios" },
+
     { fotograma: cierre.desde + 45, plano: "6 · Cierre", que: "logotipo y frase" },
   ];
 }
@@ -92,10 +106,12 @@ function paginaDeContactos(claves: Clave[]): string {
     </style>
   </head>
   <body>
-    <h1>Anuncio de LinkEdu · doce fotogramas clave</h1>
+    <h1>Anuncio de LinkEdu · fotogramas clave</h1>
     <p class="sub">
-      30 s · 1920×1080 · 30 fps · 900 fotogramas. Los tiempos se ajustan en
-      anuncio/escenario/tiempos.ts y esta hoja se vuelve a generar sola.
+      30 s · 1920×1080 · 30 fps · 900 fotogramas. Los tiempos y los niveles de
+      cámara se ajustan en anuncio/escenario/tiempos.ts y esta hoja se vuelve a
+      generar sola. Los planos que se acercan salen dos veces: en plano general
+      y ya encuadrados.
     </p>
     <div class="rejilla">${celdas}</div>
   </body>
@@ -103,7 +119,7 @@ function paginaDeContactos(claves: Clave[]): string {
 }
 
 async function main(): Promise<void> {
-  const claves = docePlanos();
+  const claves = fotogramasClave();
   const plan = construirPlan(leerCapturas());
   escribirPlan(plan);
 

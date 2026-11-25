@@ -26,11 +26,42 @@ const BASE = process.env.ANUNCIO_URL ?? "http://localhost:3000";
 
 /** Ancho de captura = ancho de la pantalla del portátil del vídeo: escala 1:1. */
 const ANCHO = 1200;
+
+/**
+ * **Se captura al doble de densidad.** Las medidas de arriba son de CSS: el
+ * viewport sigue siendo de 1200 px y la geometría que se anota en
+ * `planos.json` también, pero el PNG sale con el doble de píxeles (2400×1500).
+ *
+ * Hace falta por la cámara: se acerca hasta 2,3, así que un píxel de una
+ * captura a densidad 1 acabaría estirado a 2,3 píxeles de vídeo y el texto
+ * salía interpolado. A densidad 2 hay píxel de verdad para ese acercamiento y
+ * el texto llega nítido a 1920×1080. El escenario coloca la imagen a su tamaño
+ * CSS (`PANTALLA.ancho`), así que a nivel 1 se ve exactamente igual que antes.
+ *
+ * Cuesta unos 16 MB de capturas comiteadas en vez de 4.
+ */
+const DENSIDAD = 2;
 /** Alto de la pantalla del portátil. */
 const ALTO = 750;
-/** Mitad de la pantalla doble del plano 5, también 1:1. */
+/**
+ * Mitad de la pantalla doble del plano 5, también 1:1. 864×486 es **16:9
+ * exacto**: cuando la cámara encuadra una mitad (`ZOOM.mitad`), esa mitad
+ * llena el lienzo sin que sobre ni falte nada. Ver MITADES en
+ * `anuncio/escenario/medidas.ts`.
+ */
 const MITAD_ANCHO = 864;
-const MITAD_ALTO = 500;
+const MITAD_ALTO = 486;
+
+/** Aire entre la tarjeta encuadrada y el borde del recorte. */
+const MARGEN_MITAD = 20;
+
+/**
+ * Lo que la cámara se come por arriba y por abajo al llenar el lienzo con una
+ * mitad: 486 − 1080/2,25 = 6 px, 3 por lado. Una tarjeta que quepa justa en el
+ * recorte se cortaría en el vídeo, así que los encuadres dejan este aire de
+ * más.
+ */
+const RECORTE_DE_CAMARA = 6;
 
 const CARPETA = join(__dirname, "..", "capturas");
 const CLAVE = "formalink123";
@@ -91,7 +122,7 @@ const planos: Record<string, Plano> = {};
 async function entrar(navegador: Browser, email: string): Promise<Page> {
   const contexto = await navegador.newContext({
     viewport: { width: ANCHO, height: ALTO },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: DENSIDAD,
     locale: "es-ES",
     timezoneId: "Europe/Madrid",
     reducedMotion: "reduce",
@@ -174,7 +205,7 @@ async function capturarVista(page: Page, archivo: string): Promise<string> {
 }
 
 /**
- * Captura una mitad de la pantalla doble: 864×500 recortados del centro de la
+ * Captura una mitad de la pantalla doble: 864×486 recortados del centro de la
  * vista, encuadrados sobre una tarjeta concreta.
  *
  * El encuadre no es un capricho: en la lista de postulaciones de DataMind,
@@ -182,6 +213,11 @@ async function capturarVista(page: Page, archivo: string): Promise<string> {
  * retrato, así que no pueden salir en el anuncio. Con `alineacion: "abajo"` la
  * tarjeta de Adrián queda pegada al borde inferior del recorte y Noa se queda
  * fuera; de Iván solo entra el pie de su tarjeta, sin nombre ni avatar.
+ *
+ * Y con la cámara acercándose a esta mitad hasta llenar el lienzo, el recorte
+ * tiene que llevar además la tarjeta **entera**: `exigirQueQuepa` mide su alto
+ * en el DOM y se niega a capturar si no cabe con su aire, porque una línea de
+ * texto cortada por la mitad a 36 px se ve como un fallo, no como un encuadre.
  */
 async function capturarMitad(
   page: Page,
@@ -189,16 +225,28 @@ async function capturarMitad(
   objetivo: Locator,
   encuadre: Locator,
   alineacion: "centro" | "abajo",
-  yFijo?: number,
-): Promise<{ archivo: string; punto: Punto; y: number }> {
+  opciones: { yFijo?: number; exigirQueQuepa?: string } = {},
+): Promise<{ archivo: string; punto: Punto; y: number; tarjeta: { alto: number } }> {
   await encuadre.scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
 
   const tarjeta = (await encuadre.boundingBox())!;
-  const margen = 16;
+
+  if (opciones.exigirQueQuepa !== undefined) {
+    const cabe = MITAD_ALTO - MARGEN_MITAD * 2 - RECORTE_DE_CAMARA;
+    if (tarjeta.height > cabe) {
+      throw new Error(
+        `${opciones.exigirQueQuepa}: la tarjeta mide ${Math.round(tarjeta.height)} px de alto y ` +
+          `en el recorte de ${MITAD_ALTO} px solo caben ${cabe} con su aire y lo que la cámara ` +
+          `se come al llenar el lienzo.\nEl plano 5 la quiere entera, con sus botones y sin ` +
+          `cortar ninguna línea (anuncio/guion.md).`,
+      );
+    }
+  }
+
   const deseado =
     alineacion === "abajo"
-      ? tarjeta.y + tarjeta.height + margen - MITAD_ALTO
+      ? tarjeta.y + tarjeta.height + MARGEN_MITAD - MITAD_ALTO
       : tarjeta.y + tarjeta.height / 2 - MITAD_ALTO / 2;
   // El "después" se recorta por donde se recortó el "antes" (`yFijo`): al
   // postularse, el botón deja sitio a una línea de texto más baja y la tarjeta
@@ -206,7 +254,7 @@ async function capturarMitad(
   // justo en el corte, y lo único que tiene que cambiar ahí es el botón.
   //
   // Nunca por encima de la barra superior fija (65px), ni fuera de la vista.
-  const y = yFijo ?? Math.min(Math.max(deseado, 70), ALTO - MITAD_ALTO);
+  const y = opciones.yFijo ?? Math.min(Math.max(deseado, 70), ALTO - MITAD_ALTO);
 
   const recorte = { x: (ANCHO - MITAD_ANCHO) / 2, y, width: MITAD_ANCHO, height: MITAD_ALTO };
   const caja = (await objetivo.boundingBox())!;
@@ -217,9 +265,16 @@ async function capturarMitad(
     animations: "disabled",
   });
 
+  console.log(
+    `  ${archivo}: tarjeta de ${Math.round(tarjeta.height)} px, recorte desde y=${Math.round(y)}, ` +
+      `objetivo en (${Math.round(caja.x + caja.width / 2 - recorte.x)}, ` +
+      `${Math.round(caja.y + caja.height / 2 - recorte.y)})`,
+  );
+
   return {
     archivo,
     y,
+    tarjeta: { alto: Math.round(tarjeta.height) },
     punto: {
       x: Math.round(caja.x + caja.width / 2 - recorte.x),
       y: Math.round(caja.y + caja.height / 2 - recorte.y),
@@ -334,14 +389,26 @@ async function plano3(page: Page): Promise<void> {
     );
   }
 
-  // Se encuadra para que entren el título de la búsqueda y la ficha del 100 %
-  // **entera, con su fila de botones**: una tarjeta cortada por abajo dentro
-  // del marco del portátil se lee como un fallo de encuadre. Lo que queda a
-  // medias es la miga de pan de arriba, tapada por la barra fija, que es lo
-  // que se ve en cualquier pantalla desplazada.
-  const y = Math.max(0, (await arribaEnPagina(primera)) - 470);
+  // La tarjeta del 100 % se deja **centrada en la pantalla del portátil**, no
+  // pegada abajo como antes: a este plano la cámara se le acerca hasta ella
+  // (`ZOOM.encaje`), y para eso el punto al que mira tiene que caer en el
+  // centro, no en el borde. Encima de ella sigue entrando el título de la
+  // búsqueda, que es lo que da el contexto; lo que queda a medias es la miga
+  // de pan, tapada por la barra fija, que es lo que se ve en cualquier
+  // pantalla desplazada.
+  const arriba = await arribaEnPagina(primera);
+  const alto = Math.round((await primera.boundingBox())!.height);
+  const y = Math.max(0, arriba + alto / 2 - ALTO / 2);
   await page.evaluate((destino) => window.scrollTo(0, destino), y);
   await page.waitForTimeout(200);
+
+  // El punto al que mira la cámara: el centro de la tarjeta, medido en el DOM
+  // ya desplazado, en coordenadas de la captura.
+  const objetivo = await centroEnVista(primera);
+  console.log(
+    `  plano3: tarjeta del 100 % de ${alto} px, centro de cámara en ` +
+      `(${objetivo.x}, ${objetivo.y}) de la captura`,
+  );
 
   planos.plano3 = {
     pagina: `/busquedas/${BUSQUEDA_PENTESTING}`,
@@ -352,7 +419,7 @@ async function plano3(page: Page): Promise<void> {
         nombre: "encaje",
         estados: [await capturarVista(page, "plano3-encaje-100.png")],
         encuadreY: 0,
-        objetivos: [{ x: 0, y: 0 }],
+        objetivos: [objetivo],
       },
     ],
   };
@@ -400,7 +467,13 @@ async function plano5Formador(page: Page): Promise<void> {
   const boton = page.getByRole("button", { name: "Postularme" });
   await boton.waitFor();
   const tarjeta = page.locator("main article, main > div > div").filter({ hasText: "Habilidades exigidas" }).last();
-  const antes = await capturarMitad(page, "plano5-formador-antes.png", boton, tarjeta, "centro");
+  // Por abajo, igual que la mitad derecha: lo que este lado tiene que enseñar
+  // es el encaje y el botón, que están al pie de la tarjeta. Lo que queda
+  // debajo de la banda de arriba con la cámara dentro es la línea de cabecera
+  // («DataMind Academy · Datos e IA · ONLINE»), que ya se ha visto en el plano
+  // general. Por eso esta no lleva `exigirQueQuepa`: la tarjeta de la búsqueda
+  // mide más que el recorte y se corta por arriba a propósito.
+  const antes = await capturarMitad(page, "plano5-formador-antes.png", boton, tarjeta, "abajo");
 
   await boton.click();
   const confirmacion = page.getByText("Te has postulado.");
@@ -410,8 +483,8 @@ async function plano5Formador(page: Page): Promise<void> {
     "plano5-formador-despues.png",
     confirmacion,
     tarjeta,
-    "centro",
-    antes.y,
+    "abajo",
+    { yFijo: antes.y },
   );
 
   planos.plano5Formador = {
@@ -431,7 +504,9 @@ async function plano5Empresa(page: Page): Promise<void> {
   const ficha = page.locator("[data-postulacion]", { hasText: "Adrián Font Rosselló" });
   await ficha.waitFor();
   const aceptar = ficha.getByRole("button", { name: "Aceptar" });
-  const antes = await capturarMitad(page, "plano5-empresa-antes.png", aceptar, ficha, "abajo");
+  const antes = await capturarMitad(page, "plano5-empresa-antes.png", aceptar, ficha, "abajo", {
+    exigirQueQuepa: "Plano 5, mitad derecha (antes de aceptar)",
+  });
 
   await aceptar.click();
   const fichaDecidida = page.locator("[data-postulacion]", { hasText: "Adrián Font Rosselló" });
@@ -443,7 +518,7 @@ async function plano5Empresa(page: Page): Promise<void> {
     aceptada,
     fichaDecidida,
     "abajo",
-    antes.y,
+    { yFijo: antes.y, exigirQueQuepa: "Plano 5, mitad derecha (ya aceptada)" },
   );
 
   planos.plano5Empresa = {

@@ -1,7 +1,8 @@
 // Los 900 fotogramas del anuncio, uno a uno.
 //
-//   npx tsx anuncio/scripts/renderizar.ts            # el vídeo entero
-//   npx tsx anuncio/scripts/renderizar.ts 300 360    # solo ese tramo, para mirar
+//   npx tsx anuncio/scripts/renderizar.ts                 # el vídeo entero
+//   npx tsx anuncio/scripts/renderizar.ts 300 360         # solo ese tramo, para mirar
+//   npx tsx anuncio/scripts/renderizar.ts --vista-previa  # los 900 a 960×540
 //
 // No necesita ni base de datos ni servidor: trabaja con las capturas ya
 // comiteadas en `anuncio/capturas/`. Lo que hace es abrir `escenario.html`,
@@ -18,6 +19,17 @@ import { ajustes, construirPlan, leerCapturas, type Estado } from "../escenario/
 const RAIZ = join(__dirname, "..");
 const SALIDA = join(RAIZ, "salida");
 export const FOTOGRAMAS = join(SALIDA, "fotogramas");
+export const FOTOGRAMAS_PREVIA = join(SALIDA, "vista-previa");
+
+/**
+ * La vista previa es el **mismo render a la mitad de resolución**: 960×540 en
+ * vez de 1920×1080. No es un recorte ni una composición aparte — el lienzo
+ * sigue midiendo 1920×1080 y lo que cambia es la densidad con la que Chromium
+ * lo rasteriza (`deviceScaleFactor`), así que los encuadres, los textos y los
+ * tiempos son exactamente los del vídeo final. Sirve para revisar el montaje
+ * en un par de minutos en vez de en veinte, no para publicarla.
+ */
+export const ESCALA_PREVIA = 0.5;
 
 /**
  * El plan se escribe como un `.js` que declara dos variables globales, no como
@@ -65,24 +77,38 @@ export async function fotografiar(
   return rutas;
 }
 
-async function main(): Promise<void> {
-  const desde = Number(process.argv[2] ?? 0);
+/**
+ * Renderiza un tramo de fotogramas en una carpeta. Es lo que usan tanto el
+ * render final como la vista previa y la hoja de contactos: una sola función
+ * para que las tres salgan del mismo escenario y del mismo plan.
+ */
+export async function renderizar(opciones: {
+  desde?: number;
+  hasta?: number;
+  escala?: number;
+  carpeta?: string;
+}): Promise<{ carpeta: string; fotogramas: number }> {
   const plan = construirPlan(leerCapturas());
-  const hasta = Number(process.argv[3] ?? plan.length);
+  const desde = opciones.desde ?? 0;
+  const hasta = Math.min(opciones.hasta ?? plan.length, plan.length);
+  const escala = opciones.escala ?? 1;
+  const carpeta = opciones.carpeta ?? FOTOGRAMAS;
 
   escribirPlan(plan);
 
-  if (desde === 0 && hasta === plan.length) rmSync(FOTOGRAMAS, { recursive: true, force: true });
+  // Solo se vacía la carpeta cuando se rehace el vídeo entero: pedir un tramo
+  // suelto para mirarlo no tiene que borrar lo demás.
+  if (desde === 0 && hasta === plan.length) rmSync(carpeta, { recursive: true, force: true });
 
   const fotogramas = [];
-  for (let n = desde; n < Math.min(hasta, plan.length); n++) fotogramas.push(n);
+  for (let n = desde; n < hasta; n++) fotogramas.push(n);
 
   const navegador = await chromium.launch();
-  const page = await navegador.newPage();
+  const page = await navegador.newPage({ deviceScaleFactor: escala });
   try {
     await abrirEscenario(page);
     const empezado = Date.now();
-    await fotografiar(page, fotogramas, FOTOGRAMAS, (hechos, total) => {
+    await fotografiar(page, fotogramas, carpeta, (hechos, total) => {
       const seg = (Date.now() - empezado) / 1000;
       console.log(`  ${hechos}/${total} fotogramas (${(hechos / seg).toFixed(1)}/s)`);
     });
@@ -90,7 +116,22 @@ async function main(): Promise<void> {
     await navegador.close();
   }
 
-  console.log(`\n${fotogramas.length} fotogramas en anuncio/salida/fotogramas/.`);
+  return { carpeta, fotogramas: fotogramas.length };
+}
+
+async function main(): Promise<void> {
+  const previa = process.argv.includes("--vista-previa");
+  const numeros = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+
+  const hecho = await renderizar({
+    desde: numeros[0] === undefined ? 0 : Number(numeros[0]),
+    hasta: numeros[1] === undefined ? undefined : Number(numeros[1]),
+    escala: previa ? ESCALA_PREVIA : 1,
+    carpeta: previa ? FOTOGRAMAS_PREVIA : FOTOGRAMAS,
+  });
+
+  const medida = previa ? "960×540" : "1920×1080";
+  console.log(`\n${hecho.fotogramas} fotogramas de ${medida} en ${hecho.carpeta}.`);
 }
 
 if (require.main === module) {

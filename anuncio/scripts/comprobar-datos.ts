@@ -14,7 +14,12 @@
 // la hizo tuviera el seed limpio.
 //
 // Qué se compara y qué no:
-//   - el **recuento de las 28 tablas**, que es lo que delata una fila nueva;
+//   - el **recuento de las 26 tablas** de datos, que es lo que delata una fila
+//     nueva. La base de datos tiene 29 tablas en `public`: los 28 modelos de
+//     `prisma/schema.prisma` más `_prisma_migrations`. Las tres que faltan
+//     hasta 29 son justo las que se excluyen abajo, y ninguna guarda datos del
+//     producto: `_prisma_migrations` es el registro de migraciones de Prisma,
+//     y `session` y `verification` las llena cualquier inicio de sesión;
 //   - el **id y el estado** de las tablas cuyos identificadores pone el seed a
 //     mano (búsquedas, postulaciones, publicaciones, visitas…), que es lo que
 //     delata un cambio de estado sin cambio de recuento;

@@ -1,6 +1,7 @@
-// TODOS los tiempos del anuncio, en fotogramas. Es el único archivo que hay
-// que tocar para ajustar el ritmo a la música: ni las medidas, ni los textos,
-// ni el código de render repiten un solo número de aquí.
+// TODOS los tiempos del anuncio, en fotogramas, y TODOS los niveles de cámara.
+// Es el único archivo que hay que tocar para ajustar el ritmo a la música: ni
+// las medidas, ni los textos, ni el código de render repiten un solo número de
+// aquí.
 //
 // 30 fps · 900 fotogramas · 30 segundos exactos.
 //
@@ -22,20 +23,30 @@ export const PLANOS = {
   cierre: 810, //   810-900 · 27-30 s · logotipo y frase
 } as const;
 
-/** Plano 1: tres cortes secos, cada uno un poco más largo que el anterior. */
+/**
+ * Plano 1: tres cortes secos, cortados a la música.
+ *
+ * 45/45/60 está elegido para **120 BPM**: a 120 BPM un tiempo son 15
+ * fotogramas, así que las dos primeras frases duran 3 tiempos (1,5 s) y la
+ * tercera 4 (2 s), y los tres cortes caen exactamente sobre un golpe. Si la
+ * música cambia de tempo, esto es lo único que hay que recalcular: con BPM b,
+ * un tiempo son 1800/b fotogramas.
+ */
 export const APERTURA = {
   /** Fotogramas de cada frase. Han de sumar la duración del plano (150). */
-  frases: [45, 50, 55],
+  frases: [45, 45, 60],
   /** Aparición del texto: de 0,92 a 1 de tamaño y de 0 a 1 de opacidad. */
   entrada: 6,
 };
 
 /** Plano 2: el formulario, tramo a tramo. */
 export const FORMULARIO = {
-  /** Quieto al entrar, antes de que empiece a escribir. */
-  espera: 10,
+  /** Quieto al entrar, con el portátil entero y la cámara todavía atrás. */
+  quieto: 12,
+  /** Lo que tarda la cámara en acercarse al campo del título. */
+  acercamiento: 18,
   /** Fotogramas del tramo "el título, letra a letra" (30 estados). */
-  titulo: 86,
+  titulo: 66,
   /** Fotogramas del tramo "los detalles" (8 estados). */
   detalles: 24,
   /** Fotogramas del tramo "la modalidad" (1 estado). */
@@ -46,13 +57,15 @@ export const FORMULARIO = {
   salto: 12,
 };
 
-/** Plano 3: el encaje al 100 %, con un retroceso de cámara muy lento. */
+/** Plano 3: del portátil entero a la tarjeta del 100 %. */
 export const ENCAJE = {
-  /** Tamaño al entrar; termina en 1. Es un retroceso, no un zoom. */
-  acercamiento: 1.04,
+  /** Quieto al entrar, con la pantalla entera a la vista. */
+  espera: 12,
+  /** Lo que tarda la cámara en llegar a la tarjeta de Lucía. */
+  viaje: 64,
 };
 
-/** Plano 4: los cuatro sectores. */
+/** Plano 4: los cuatro sectores. Este plano no se acerca (ver ZOOM.sectores). */
 export const SECTORES = {
   /** Cada sector quieto en pantalla. */
   sostenido: 30,
@@ -62,18 +75,46 @@ export const SECTORES = {
   cola: 15,
 };
 
-/** Plano 5: la pantalla doble. */
+/**
+ * Plano 5: la pantalla doble, de plano general a cada mitad y vuelta.
+ *
+ * Los siete tramos **suman exactos** los 180 fotogramas del plano, y en ese
+ * orden: espera · viaje · asiento · sostenidoIzquierda · viaje · asiento ·
+ * sostenidoDerecha · regreso · cola. Antes el plano se describía con tres
+ * números (espera, entreClics, descanso) que sumaban 133 y dejaban 47
+ * fotogramas sin nombre al final; ahora no sobra ninguno.
+ */
 export const DOBLE = {
-  /** Las dos mitades quietas antes de que pase nada. */
-  espera: 38,
+  /** Plano general de las dos mitades, antes de que la cámara se mueva. */
+  espera: 14,
+  /** Lo que tarda la cámara en acercarse a la mitad izquierda y en alejarse. */
+  viaje: 20,
+  /** La cámara ya está quieta y todavía no se pulsa: el encuadre se asienta. */
+  asiento: 6,
+  /**
+   * Quieto sobre cada mitad **después** del clic. Es lo que tiene que durar
+   * el rótulo de ese lado («Se postula.», «Lo acepta.»), que solo se ve
+   * mientras la cámara está dentro de esa mitad.
+   */
+  sostenidoIzquierda: 34,
+  sostenidoDerecha: 40,
+  /**
+   * El paso de una mitad a la otra: **un corte seco con un fundido corto**, no
+   * un desplazamiento de cámara. Cruzar en línea recta a nivel de mitad eran
+   * veinte fotogramas de movimiento lateral, y en seis segundos ya hay dos
+   * acercamientos y un alejamiento: demasiado. Ahora la imagen se va, la
+   * cámara salta y la imagen vuelve, en la mitad y la mitad de estos
+   * fotogramas.
+   */
+  corte: 12,
+  /** Alejamiento al plano general, con los dos estados ya cambiados. */
+  regreso: 22,
+  /** Plano general final; los últimos 10 son el fundido al cierre. */
+  cola: 26,
   /** El cursor aparece tantos fotogramas antes de cada clic. */
-  anticipacion: 20,
-  /** Entre el clic del formador y el de la empresa. */
-  entreClics: 55,
+  anticipacion: 14,
   /** El pulso verde que confirma el clic. */
   pulso: 10,
-  /** Las dos mitades quietas al final, con el estado ya cambiado. */
-  descanso: 40,
 };
 
 /** Plano 6: el cierre. */
@@ -84,6 +125,45 @@ export const CIERRE = {
   frase: 16,
   /** Fundido final, nunca a negro: al verde oscuro de marca. */
   fundido: 15,
+};
+
+/**
+ * Los niveles de cámara. **1 = el portátil entero en el lienzo**, con la
+ * captura a escala 1:1 (16 px de la aplicación son 16 px del vídeo). Al
+ * acercarse, el texto de la aplicación crece con el nivel: a 2,1 un texto de
+ * 16 px se ve a 34 px en un 1080p, que es lo que hace legible la aplicación en
+ * pantalla grande. Era el problema de la hoja de contactos anterior.
+ *
+ * Todos los planos **abren en 1** y se acercan: un plano que empieza ya cerca
+ * no deja ver dónde está. Los fotogramas en que ocurre cada acercamiento son
+ * los de arriba (`FORMULARIO.espera`, `ENCAJE.viaje`, `DOBLE.viaje`…).
+ *
+ * El mínimo para que la pantalla cubra el lienzo entero y no se vea fondo por
+ * los lados es 1920/ancho de la captura: **1,6** en el portátil (1200 px) y
+ * **2,23** en una mitad del plano doble (864 px). `comprobarCamara`
+ * (anuncio/escenario/guion.ts) se niega a renderizar si un nivel se queda por
+ * debajo de su mínimo.
+ */
+export const ZOOM = {
+  /** Plano 2, el campo del título mientras se escribe. */
+  titulo: 2.1,
+  /** Plano 2, el área de detalles: más texto a la vista, un poco más atrás. */
+  detalles: 1.9,
+  /** Plano 2, la fila de modalidad. */
+  modalidad: 2.0,
+  /** Plano 2, las casillas de habilidades, que es lo más pequeño del plano. */
+  habilidades: 2.3,
+  /** Plano 3, la tarjeta de Lucía con la barra al 100 %. */
+  encaje: 2.0,
+  /**
+   * Plano 4: **sin zoom, a propósito**. Este plano no va de leer la pantalla
+   * sino del color que la rodea, y acercarse dejaría fuera el degradado de
+   * sector, que es justo lo que cambia. Lo que hay que leer —el nombre del
+   * sector— va en la micro-etiqueta de abajo, a 36 px.
+   */
+  sectores: 1,
+  /** Plano 5, cada mitad a lienzo completo (mínimo 2,23). */
+  mitad: 2.25,
 };
 
 /** Lo que dura cada transición entre planos (fundido cruzado, sin destellos). */
@@ -124,6 +204,34 @@ export function planoDe(fotograma: number): NombrePlano {
   return actual;
 }
 
+/** Los tramos del plano doble, en orden y en fotogramas absolutos. */
+export function marcasDelPlanoDoble() {
+  const { desde } = tramoDe("doble");
+  const vaIzquierda = desde + DOBLE.espera;
+  const estaIzquierda = vaIzquierda + DOBLE.viaje;
+  const clicFormador = estaIzquierda + DOBLE.asiento;
+  /** Empieza el fundido de salida de la mitad izquierda. */
+  const empiezaCorte = clicFormador + DOBLE.sostenidoIzquierda;
+  /** El salto de cámara, a oscuras, en mitad del fundido. */
+  const corte = empiezaCorte + DOBLE.corte / 2;
+  /** La mitad derecha ya está del todo. */
+  const estaDerecha = empiezaCorte + DOBLE.corte;
+  const clicEmpresa = estaDerecha + DOBLE.asiento;
+  const retrocede = clicEmpresa + DOBLE.sostenidoDerecha;
+  const planoGeneral = retrocede + DOBLE.regreso;
+  return {
+    vaIzquierda,
+    estaIzquierda,
+    clicFormador,
+    empiezaCorte,
+    corte,
+    estaDerecha,
+    clicEmpresa,
+    retrocede,
+    planoGeneral,
+  };
+}
+
 /**
  * Comprueba que los tiempos cuadran. Se llama antes de renderizar: más vale
  * un mensaje claro aquí que un vídeo de 901 fotogramas o un plano que corta
@@ -148,7 +256,8 @@ export function comprobarTiempos(): void {
 
   const formulario = tramoDe("formulario");
   const sumaFormulario =
-    FORMULARIO.espera +
+    FORMULARIO.quieto +
+    FORMULARIO.acercamiento +
     FORMULARIO.titulo +
     FORMULARIO.detalles +
     FORMULARIO.modalidad +
@@ -157,6 +266,15 @@ export function comprobarTiempos(): void {
     fallos.push(
       `El plano del formulario necesita ${sumaFormulario} fotogramas y solo tiene ` +
         `${formulario.hasta - formulario.desde}.`,
+    );
+  }
+
+  const encaje = tramoDe("encaje");
+  const sumaEncaje = ENCAJE.espera + ENCAJE.viaje;
+  if (sumaEncaje > encaje.hasta - encaje.desde) {
+    fallos.push(
+      `El acercamiento del plano del encaje necesita ${sumaEncaje} fotogramas y el ` +
+        `plano solo tiene ${encaje.hasta - encaje.desde}.`,
     );
   }
 
@@ -170,12 +288,29 @@ export function comprobarTiempos(): void {
   }
 
   const doble = tramoDe("doble");
-  const sumaDoble = DOBLE.espera + DOBLE.entreClics + DOBLE.descanso;
-  if (sumaDoble > doble.hasta - doble.desde) {
+  const sumaDoble =
+    DOBLE.espera +
+    DOBLE.viaje +
+    DOBLE.asiento * 2 +
+    DOBLE.sostenidoIzquierda +
+    DOBLE.corte +
+    DOBLE.sostenidoDerecha +
+    DOBLE.regreso +
+    DOBLE.cola;
+  if (sumaDoble !== doble.hasta - doble.desde) {
     fallos.push(
-      `La pantalla doble necesita ${sumaDoble} fotogramas y solo tiene ` +
-        `${doble.hasta - doble.desde}.`,
+      `Los tramos de la pantalla doble suman ${sumaDoble} fotogramas y el plano dura ` +
+        `${doble.hasta - doble.desde}. Han de ser iguales: en este plano no sobra ninguno.`,
     );
+  }
+  if (DOBLE.anticipacion > DOBLE.viaje + DOBLE.asiento) {
+    fallos.push(
+      `DOBLE.anticipacion (${DOBLE.anticipacion}) hace aparecer el cursor antes de que la ` +
+        `cámara empiece a encuadrar esa mitad (${DOBLE.viaje + DOBLE.asiento}).`,
+    );
+  }
+  if (DOBLE.corte % 2 !== 0) {
+    fallos.push(`DOBLE.corte (${DOBLE.corte}) tiene que ser par: el salto cae en su mitad.`);
   }
 
   if (fallos.length > 0) {
