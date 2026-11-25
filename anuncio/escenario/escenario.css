@@ -1,0 +1,174 @@
+/* El lienzo del anuncio: 1920×1080 exactos, sin nada alrededor.
+   Las medidas concretas (dónde va el portátil, cuánto mide el bisel) no están
+   aquí sino en escenario/medidas.ts, y las aplica escenario.js al arrancar:
+   un solo sitio donde cambiarlas. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0f172a; /* slate-900, nunca negro puro */
+}
+
+#lienzo {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+}
+
+#contenido {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Tipografía: los tres tamaños cerrados de anuncio/guion.md ──────────── */
+
+.rotulo,
+.subrotulo,
+.micro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ffffff;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.rotulo {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 120px;
+  line-height: 128px;
+  letter-spacing: -0.02em;
+}
+
+.subrotulo {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 72px;
+}
+
+.micro {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#rotulo-centro {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ── El portátil ────────────────────────────────────────────────────────── */
+
+#portatil {
+  position: absolute;
+  transform-origin: center center;
+}
+
+#pantalla,
+.pantalla-mitad {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc; /* el propio fondo de página de la aplicación */
+}
+
+#pantalla img,
+.pantalla-mitad img {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+
+#peana,
+.peana-mitad {
+  position: absolute;
+  background: #0f172a;
+}
+
+/* ── La pantalla doble ──────────────────────────────────────────────────── */
+
+#doble {
+  position: absolute;
+  inset: 0;
+}
+
+.mitad {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+#separador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #059669; /* brand-600: el mismo filo que el bisel */
+}
+
+/* ── Cierre ─────────────────────────────────────────────────────────────── */
+
+#cierre {
+  position: absolute;
+  inset: 0;
+}
+
+#logo {
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: -56px;
+  color: #ffffff;
+}
+
+#frase {
+  top: 50%;
+  margin-top: 72px;
+  color: #ffffff;
+}
+
+/* ── Cursor y pulso ─────────────────────────────────────────────────────── */
+
+#cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 2px 2px; /* la punta de la flecha */
+  filter: drop-shadow(0 2px 4px rgb(15 23 42 / 0.18));
+}
+
+#cursor path {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+#pulso {
+  position: absolute;
+  border-radius: 9999px;
+  background: #059669;
+  pointer-events: none;
+}
+
+#velo {
+  position: absolute;
+  inset: 0;
+}
