@@ -1,6 +1,6 @@
 # Guía visual de FormaLink
 
-Última actualización: 2026-11-18
+Última actualización: 2026-11-25
 
 Esta guía define cómo se ve FormaLink. Es la fuente para `frontend-dev` a la hora de construir pantallas: aplica los tokens y componentes de aquí sin necesidad de volver a preguntar. Si algo no está aquí, se consulta a `especialista-diseno` antes de inventarlo.
 
@@ -261,7 +261,7 @@ Cambio respecto a lo que había: el **H2 de sección pasa de `font-semibold` a `
 
 | Nivel | Clases exactas | Cuándo se usa |
 |---|---|---|
-| H1 de página | `font-display text-2xl font-bold tracking-tight text-slate-900` (añadir `sm:text-3xl` solo en `/entrar` y `/registro`, que no compiten con una barra superior) | Un único `<h1>` por página: nombre de la persona/empresa en `/perfil/[id]` y `/empresa/[id]`, título de pantalla en `/buscar`, `/mensajes`, `/busquedas`, `/busquedas/[id]`, `/mis-postulaciones`, `/visitas`, `/editar-perfil` |
+| H1 de página | `font-display text-2xl font-bold tracking-tight text-slate-900` (añadir `sm:text-3xl` en `/entrar`, `/registro` y la portada sin sesión — decisión 15, sección 9 —, que no compiten con una barra superior) | Un único `<h1>` por página: nombre de la persona/empresa en `/perfil/[id]` y `/empresa/[id]`, título de pantalla en `/buscar`, `/mensajes`, `/busquedas`, `/busquedas/[id]`, `/mis-postulaciones`, `/visitas`, `/editar-perfil` |
 | H2 de sección | `font-display text-xl font-bold text-slate-900` | Encabezado de un bloque grande dentro de la pantalla: "Resultados" en `/buscar`, "Habilidades" en `/editar-perfil`, cabecera de una columna |
 | H3 / título de tarjeta propia | `font-display text-lg font-semibold text-slate-900` | Título dentro de una tarjeta que es su propio bloque de información: ficha de una búsqueda, cabecera del hilo de un mensaje, "Encajas al 80 %" del indicador de encaje expandido |
 | Título de tarjeta lateral / mini-bloque | `font-display text-base font-semibold text-slate-900` | Cabecera de tarjetas pequeñas: mi perfil en la columna derecha, cada uno de los tres bloques de "Sugerencias" |
@@ -547,6 +547,8 @@ La portada (feed social, `docs/producto.md`) es la pantalla de referencia de est
 
 Fija (`sticky top-0`): logo, buscador global con desplegable de sector integrado (ver sección 6) y, a la derecha, el estado de la cuenta — avatar + nombre + "Cerrar sesión" con sesión, o "Estás como invitado" + botón "Crear cuenta" sin ella.
 
+**Única excepción**: la portada sin sesión (decisión 15, sección 9) no lleva esta barra ni la inferior — tiene su propia cabecera, por un motivo que no se da en ninguna otra pantalla: no hay nada que buscar ni ninguna cuenta que mostrar.
+
 ### Escritorio: 2 columnas, en un solo punto de corte
 
 - **A partir de 1024px** (`lg:`) y en adelante: `grid-cols-[minmax(0,1fr)_300px]` dentro de un contenedor `max-w-6xl`.
@@ -603,3 +605,9 @@ Misma estructura de columnas que con sesión, según el ancho disponible, con do
 12. **Profundidad y jerarquía** (2026-11-18): la interfaz se veía plana porque fondo de página y tarjeta eran casi del mismo tono y la sombra por defecto de Tailwind (`shadow-sm`) es casi imperceptible sobre ese fondo; además, el espaciado era uniforme (`space-y-4` para todo) y el peso de los títulos no bajaba entre H1 y H2. Se añade una escala de sombra propia con tinte `slate-900` (`shadow-card`/`shadow-card-hover`/`shadow-elevated`, sección 2), un sistema explícito de niveles de superficie (fondo/tarjeta/hundido/flotante), una regla de espaciado de dos niveles (sección 5) y el H2 de sección pasa a `font-bold` (sección 4). Deliberadamente no se toca ningún color, radio ni tamaño de texto: es un ajuste de profundidad, no una nueva dirección visual.
 13. **Persona contra empresa, y búsqueda contra el resto** (2026-11-18): la forma del avatar distingue a una persona (círculo) de una empresa (cuadrado redondeado). Se eligió la **forma** porque el color ya está comprometido con el sector.
 14. **Las dos señales verdes de una tarjeta** (2026-11-18): la franja de la izquierda dice **quién publica** (una empresa) y el fondo dice **cuánto encajas** (una búsqueda con encaje ≥ 50 %, y solo para un profesional con sesión). Antes el verde hacía las dos cosas a la vez en la tarjeta de búsqueda, así que no se sabía qué estaba diciendo. Por debajo del umbral la tarjeta es normal y **nunca** roja ni ámbar: el color marca la presencia de encaje, no su falta.
+15. **Excepciones de la portada sin sesión** (2026-11-25): la pantalla de bienvenida para quien llega sin cuenta (`docs/landing.md`) rompe, a propósito y solo ahí, tres reglas que el resto de la aplicación mantiene cerradas:
+    - **Cabecera propia, sin `BarraSuperior` ni `BarraInferior`** (ver la excepción anotada en la sección 7). La barra superior existe para moverse *dentro* de la aplicación — buscar, ver la propia cuenta, los mensajes sin leer — y aquí no hay nada de eso todavía: repetirla habría obligado a mostrar un buscador que no filtra nada y un hueco donde iría una cuenta que no existe. Es una pantalla de entrada, no una pantalla de uso.
+    - **Dos botones primarios con el mismo peso**, para empresa y para formador/a (sección 6, "Botones"). La regla de "un único primario por pantalla" da por hecho que hay una sola acción que de verdad importa; aquí hay **dos públicos** y la plataforma no existe sin los dos a la vez. Dar más peso visual a uno habría dicho, sin decirlo, que el otro pesa menos — justo lo contrario de lo que hace falta transmitir en la primera pantalla que ve cada uno.
+    - **H1 a `sm:text-3xl`**, como ya hacían `/entrar` y `/registro` (sección 4, ya actualizada). Mismo motivo que en esas dos: sin barra superior con la que compartir protagonismo, el titular puede ocupar el espacio que ganaría si fuera la única cosa grande de la pantalla.
+
+    Ninguna de las tres se extiende a otra pantalla ni cambia la regla general: son del formato "portada publicitaria sin cuenta", no una revisión de lo que vale para el resto de la aplicación.
