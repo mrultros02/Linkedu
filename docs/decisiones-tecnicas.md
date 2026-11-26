@@ -1,6 +1,6 @@
 # Decisiones técnicas
 
-Última actualización: 2026-11-18
+Última actualización: 2026-11-26
 
 Decisiones del proyecto base de la primera versión. Las de producto están en `docs/producto.md`; las visuales, en `docs/guia-visual.md`.
 
@@ -178,14 +178,27 @@ Misma regla que las imágenes de las publicaciones: **toda imagen lleva su descr
 
 `npm audit` informa de 16 vulnerabilidades altas que son **una sola**: ReDoS en `picomatch` (GHSA-fc5q-39xc-vjpf), del que dependen ESLint, Vite y Vitest. Es herramienta de desarrollo, no llega al programa que se ejecuta, y no es alcanzable desde datos de un usuario. Lo que npm propone como arreglo es **bajar** a versiones anteriores (Vitest 3, eslint-config-next 16.3), así que no se aplica. Revisar cuando `picomatch` publique 4.0.8.
 
-## Pendiente
+## Notas que siguen vigentes
 
-Hecho: proyecto base, autenticación con su migración, modelo de dominio completo, datos iniciales, guía visual aplicada con sus componentes base, pantallas de cuentas (registro, inicio de sesión y confirmación), pruebas unitarias con Vitest y pruebas de extremo a extremo con Playwright para el flujo de cuentas.
-
-Queda: perfiles (ver y editar), feed, búsqueda con indicador de encaje, búsquedas publicadas con postulación, mensajería, visitas al perfil y lo premium, la prueba de extremo a extremo del flujo principal, y las fotos de perfil generadas (mientras no existan, se muestran las iniciales).
-
-**Orden obligado:** la **vista del perfil (sin edición) va antes de la mensajería**, porque el flujo principal pasa por abrir el perfil de un formador para escribirle.
+**El estado del trabajo no vive aquí, vive en `docs/estado.md`.** Este archivo guarda decisiones
+técnicas, que no caducan; el estado sí, y tenerlo en dos sitios garantiza que uno de los dos miente.
+Lo que queda hoy, en orden, está en `docs/estado.md`, sección "Lo que queda": exportar a CSV las
+postulaciones de una búsqueda y las alianzas editables. Todo lo demás de la primera versión está
+hecho y probado de punta a punta.
 
 **Nota sobre las pruebas con navegador:** los selectores de sector esconden el `input` real con `sr-only` para poder dibujar la pastilla de color. Playwright no puede marcar un elemento oculto, así que las pruebas **pulsan la etiqueta**, que es además lo que hace una persona, y comprueban después que el `input` quedó marcado.
 
-**Plan del feed si va justo:** se construyen primero los dos tipos que necesita el flujo principal (texto libre y búsquedas publicadas). Si sobra tiempo, **lo primero que se añade son los otros dos tipos: novedades de curso y logros o certificaciones** — por delante de cualquier otro extra. Ya están modelados en la base de datos, así que añadirlos no requiere migración.
+### Dos reglas de orden que ya se cumplieron, y por qué se anotaron
+
+Se dejan escritas porque el motivo sigue valiendo para cualquier funcionalidad nueva, no porque
+quede algo por hacer:
+
+- **La vista del perfil (sin edición) fue antes que la mensajería**, porque el flujo principal pasa
+  por abrir el perfil de un formador para escribirle. Una funcionalidad sin punto de entrada desde
+  el recorrido real no se puede comprobar de verdad. Mientras la mensajería no existió, el perfil y
+  los resultados de la búsqueda **no pintaron botón "Escribir"**: un enlace que da 404 es peor que su
+  ausencia.
+- **El feed se construyó empezando por los dos tipos que necesita el flujo principal** (texto libre
+  y búsquedas publicadas), con los otros dos —novedades de curso y logros o certificaciones— como lo
+  primero que se añadiría si sobraba tiempo, por delante de cualquier otro extra. Sobró: los cuatro
+  tipos están construidos. Ninguno requirió migración, porque ya estaban modelados.

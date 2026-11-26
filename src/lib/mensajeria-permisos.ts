@@ -4,7 +4,7 @@
 // Es una función PURA: recibe los hechos ya consultados y decide. Así la
 // regla —que es la parte delicada de la mensajería— se prueba entera sin
 // base de datos, y quien la lea ve la tabla de producto en un solo sitio.
-// Quien reúne los hechos es `src/server/mensajeria/relaciones.ts`.
+// Quien reúne los hechos es `src/server/mensajeria/contacto.ts`.
 import type { Plan, TipoCuenta } from "@/schemas/cuentas";
 
 /** Límite de conversaciones NUEVAS al mes de una empresa (docs/producto.md). */
