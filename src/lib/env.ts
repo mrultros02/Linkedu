@@ -6,7 +6,10 @@ const esquema = z.object({
   DATABASE_URL: z
     .string()
     .min(1, "Falta DATABASE_URL. Copia .env.example como .env.local y arranca la base de datos con `npm run db:up`.")
-    .startsWith("postgresql://", "DATABASE_URL tiene que ser una cadena de PostgreSQL."),
+    .refine(
+      (url) => url.startsWith("postgresql://") || url.startsWith("postgres://"),
+      "DATABASE_URL tiene que ser una cadena de PostgreSQL (postgresql:// o postgres://).",
+    ),
   BETTER_AUTH_SECRET: z
     .string()
     .min(16, "BETTER_AUTH_SECRET es demasiado corto. Genera uno con: openssl rand -base64 32"),
