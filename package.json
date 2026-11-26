@@ -18,6 +18,7 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
     "db:studio": "prisma studio",
+    "entregables:pdf": "node entregables/generador/generar.mjs",
     "postinstall": "prisma generate",
     "postdb:migrate": "prisma generate",
     "postdb:reset": "prisma generate"

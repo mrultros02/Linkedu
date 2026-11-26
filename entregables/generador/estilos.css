@@ -1,0 +1,682 @@
+/* Estilos de impresión de los entregables de LinkEdu.
+   Los colores y las tres familias tipográficas son los de docs/guia-visual.md:
+   aquí no se inventa ningún token. Lo que sí es propio de este medio es la
+   escala de tamaños, porque el papel se lee más cerca que una pantalla y
+   admite un cuerpo menor. */
+
+:root {
+  /* Marca */
+  --brand-50: #ecfdf5;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-800: #065f46;
+
+  /* Sectores */
+  --sector-ciberseguridad-50: #fff1f2;
+  --sector-ciberseguridad-700: #9d174d;
+  --sector-cloud-50: #f0f9ff;
+  --sector-cloud-700: #0369a1;
+  --sector-desarrollo-50: #fff7ed;
+  --sector-desarrollo-700: #c2410c;
+  --sector-datosia-50: #f5f3ff;
+  --sector-datosia-600: #7c3aed;
+
+  /* Estados */
+  --success-50: #f0fdf4;
+  --success-700: #15803d;
+  --warning-50: #fffbeb;
+  --warning-700: #b45309;
+  --error-50: #fef2f2;
+  --error-700: #b91c1c;
+  --info-50: #eef2ff;
+  --info-600: #4f46e5;
+
+  /* Neutros */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-400: #94a3b8;
+  --slate-600: #475569;
+  --slate-900: #0f172a;
+
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@page {
+  size: A4;
+  /* El hueco de arriba y abajo lo ocupan el encabezado y el pie que pinta
+     Playwright, así que el margen tiene que dejarles sitio. */
+  margin: 18mm 17mm 18mm 17mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10.5pt;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--slate-900);
+  /* Sin hyphens: parte palabras técnicas en sitios que confunden. */
+  text-align: left;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  break-after: page;
+  height: 245mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.portada-marca {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20pt;
+  color: var(--brand-700);
+  letter-spacing: -0.01em;
+}
+
+.portada-centro {
+  padding-bottom: 30mm;
+}
+
+.portada h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 30pt;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--slate-900);
+  margin: 0 0 6mm;
+  max-width: 150mm;
+}
+
+.portada .subtitulo {
+  font-size: 12pt;
+  color: var(--slate-600);
+  margin: 0 0 14mm;
+  max-width: 140mm;
+}
+
+.portada .presentacion {
+  font-size: 9.5pt;
+  color: var(--slate-600);
+  margin: 0 0 12mm;
+  max-width: 145mm;
+  line-height: 1.5;
+}
+
+.portada .presentacion strong {
+  color: var(--slate-900);
+}
+
+.portada .franja {
+  height: 6px;
+  width: 60mm;
+  background: var(--brand-700);
+  margin-bottom: 14mm;
+}
+
+.portada dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 26mm 1fr;
+  row-gap: 2.5mm;
+  font-size: 10.5pt;
+}
+
+.portada dt {
+  color: var(--slate-600);
+  font-weight: 500;
+}
+
+.portada dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.portada .pie-portada {
+  font-size: 9pt;
+  color: var(--slate-600);
+  border-top: 1px solid var(--slate-200);
+  padding-top: 4mm;
+}
+
+/* Los cuatro colores de sector, como firma discreta de la portada. */
+.portada .sectores {
+  display: flex;
+  gap: 0;
+  margin-bottom: 10mm;
+}
+
+.portada .sectores span {
+  height: 4mm;
+  width: 15mm;
+}
+
+/* ---------- Índice ---------- */
+
+.indice {
+  break-after: page;
+}
+
+.indice h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16pt;
+  margin: 0 0 8mm;
+  color: var(--slate-900);
+  border: 0;
+  padding: 0;
+}
+
+.indice ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.indice li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin-bottom: 1.1mm;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+
+.indice li.nivel-3 {
+  margin-left: 7mm;
+  font-size: 9pt;
+  color: var(--slate-600);
+  margin-bottom: 0.7mm;
+}
+
+.indice .titulo-entrada {
+  font-weight: 600;
+}
+
+.indice li.nivel-3 .titulo-entrada {
+  font-weight: 400;
+}
+
+.indice .puntos {
+  flex: 1;
+  border-bottom: 1px dotted var(--slate-200);
+  transform: translateY(-2px);
+  min-width: 10mm;
+}
+
+.indice .pagina {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 9pt;
+  color: var(--slate-600);
+}
+
+/* ---------- Cuerpo ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  color: var(--slate-900);
+  break-after: avoid;
+  text-wrap: balance;
+}
+
+/* Cada sección de primer nivel abre página: además de leerse mejor, hace que
+   el número de página del índice sea exacto y no una estimación. */
+.cuerpo h2 {
+  font-weight: 700;
+  font-size: 17pt;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--brand-700);
+  break-before: page;
+}
+
+.cuerpo h2:first-child {
+  break-before: avoid;
+}
+
+.cuerpo h3 {
+  font-weight: 700;
+  font-size: 12.5pt;
+  margin: 7mm 0 2.5mm;
+}
+
+.cuerpo h4 {
+  font-weight: 600;
+  font-size: 11pt;
+  margin: 5mm 0 2mm;
+  color: var(--brand-800);
+}
+
+p {
+  margin: 0 0 3mm;
+  orphans: 2;
+  widows: 2;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: var(--brand-700);
+  text-decoration: none;
+  /* Una dirección larga tiene que poder partirse o desborda la caja. */
+  word-break: break-word;
+}
+
+del {
+  color: var(--slate-600);
+}
+
+code {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.86em;
+  background: var(--slate-100);
+  padding: 0.5mm 1.2mm;
+  border-radius: 2px;
+  word-break: break-word;
+}
+
+pre {
+  background: var(--slate-900);
+  color: #ffffff;
+  padding: 3.5mm 4mm;
+  border-radius: 3mm;
+  overflow: hidden;
+  margin: 0 0 4mm;
+  break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  color: #ffffff;
+  padding: 0;
+  font-size: 9pt;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 6mm;
+}
+
+li {
+  margin-bottom: 1.2mm;
+  break-inside: avoid;
+}
+
+blockquote {
+  margin: 0 0 4mm;
+  padding: 3mm 4mm;
+  background: var(--brand-50);
+  border-left: 4px solid var(--brand-600);
+  border-radius: 0 2mm 2mm 0;
+  break-inside: avoid;
+  font-size: 10pt;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+hr.separador {
+  display: none; /* la separación ya la da el salto de página de cada sección */
+}
+
+/* ---------- Tablas ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 4.5mm;
+  font-size: 9pt;
+  /* Fijo: reparte el ancho sin depender del contenido, que es lo que evita
+     que una celda larga empuje la tabla fuera de la caja. */
+  table-layout: fixed;
+}
+
+thead {
+  /* Si una tabla cruza de página, su cabecera se repite. */
+  display: table-header-group;
+}
+
+th,
+td {
+  border: 1px solid var(--slate-200);
+  padding: 1.8mm 2.2mm;
+  vertical-align: top;
+  /* Las dos reglas que impiden el texto desbordado. */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+th {
+  background: var(--slate-100);
+  font-weight: 600;
+  font-family: var(--display);
+  font-size: 8.5pt;
+}
+
+tr {
+  /* Ninguna fila se parte entre dos páginas. */
+  break-inside: avoid;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--slate-50);
+}
+
+td code,
+th code {
+  font-size: 8pt;
+}
+
+/* ---------- Figuras ---------- */
+
+figure {
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+
+figcaption {
+  font-size: 8.5pt;
+  color: var(--slate-600);
+  margin-top: 2mm;
+}
+
+/* ---------- Piezas del manual de marca ---------- */
+
+.muestras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+
+.muestra {
+  border: 1px solid var(--slate-200);
+  border-radius: 2mm;
+  overflow: hidden;
+}
+
+.muestra .tinta {
+  height: 20mm;
+}
+
+.muestra .datos {
+  padding: 2mm 2.5mm 2.5mm;
+}
+
+.muestra .nombre {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 8.5pt;
+  display: block;
+  margin-bottom: 0.8mm;
+}
+
+.muestra .hex {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 8pt;
+  color: var(--slate-600);
+  display: block;
+  text-transform: uppercase;
+}
+
+.muestra .uso {
+  font-size: 7.5pt;
+  color: var(--slate-600);
+  display: block;
+  margin-top: 1mm;
+  line-height: 1.35;
+}
+
+.pareja-sector {
+  display: flex;
+  height: 20mm;
+}
+
+.pareja-sector span {
+  flex: 1;
+}
+
+.pareja-sector span.fondo {
+  flex: 0 0 35%;
+}
+
+/* Ejemplos tipográficos */
+.tipo-ejemplo {
+  border: 1px solid var(--slate-200);
+  border-radius: 2mm;
+  padding: 4mm;
+  margin: 0 0 4mm;
+  break-inside: avoid;
+}
+
+.tipo-ejemplo .etiqueta {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-600);
+  display: block;
+  margin-bottom: 2mm;
+}
+
+.tipo-muestra-display {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22pt;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5mm;
+}
+
+.tipo-muestra-sans {
+  font-family: var(--sans);
+  font-size: 11pt;
+  margin: 0 0 1.5mm;
+}
+
+.tipo-muestra-mono {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11pt;
+  margin: 0;
+}
+
+.tipo-alfabeto {
+  font-size: 9pt;
+  color: var(--slate-600);
+  word-break: break-all;
+}
+
+/* Logotipo, favicon y espacio de respeto */
+.piezas-marca {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin: 0 0 5mm;
+  break-inside: avoid;
+}
+
+.pieza {
+  border: 1px solid var(--slate-200);
+  border-radius: 2mm;
+  padding: 4mm;
+  text-align: center;
+}
+
+.pieza .etiqueta {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-600);
+  display: block;
+  margin-bottom: 3mm;
+}
+
+.logo-claro {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18pt;
+  color: var(--brand-700);
+}
+
+.pieza.oscura {
+  background: var(--slate-900);
+  border-color: var(--slate-900);
+}
+
+.pieza.oscura .etiqueta {
+  color: var(--slate-400);
+}
+
+.logo-oscuro {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18pt;
+  color: #ffffff;
+}
+
+.favicon-fila {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5mm;
+}
+
+.favicon-fila figure {
+  margin: 0;
+  text-align: center;
+}
+
+.favicon-fila img {
+  display: block;
+  margin: 0 auto 1.5mm;
+  border-radius: 1mm;
+}
+
+.favicon-fila figcaption {
+  font-family: var(--mono);
+  font-size: 7pt;
+  color: var(--slate-600);
+  margin: 0;
+}
+
+/* El espacio de respeto, dibujado */
+.respeto {
+  border: 1px solid var(--slate-200);
+  border-radius: 2mm;
+  padding: 5mm;
+  margin: 0 0 3mm;
+  break-inside: avoid;
+}
+
+.respeto-lienzo {
+  position: relative;
+  display: inline-block;
+  padding: 18px; /* la altura de la x de Manrope a 36pt, el tamaño de la muestra */
+  outline: 1px dashed var(--brand-600);
+  background: var(--brand-50);
+}
+
+.respeto-lienzo .logo-respeto {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 36pt;
+  line-height: 1;
+  color: var(--brand-700);
+  background: #ffffff;
+  display: block;
+  outline: 1px solid var(--slate-200);
+}
+
+.respeto-cota {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 7.5pt;
+  color: var(--brand-800);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.respeto-x {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 36pt;
+  line-height: 1;
+  color: var(--brand-600);
+  background: var(--brand-50);
+  outline: 1px dashed var(--brand-600);
+}
+
+/* ---------- Capturas de la memoria ---------- */
+
+.capturas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin: 0 0 3mm;
+  break-inside: avoid;
+}
+
+.capturas figure {
+  margin: 0;
+}
+
+.capturas img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--slate-200);
+  border-radius: 2mm;
+  /* La sombra de nivel 1 de la guía visual. */
+  box-shadow:
+    0 1px 2px 0 rgb(15 23 42 / 0.04),
+    0 2px 6px -1px rgb(15 23 42 / 0.09);
+}
+
+.capturas figcaption {
+  font-size: 8pt;
+  margin-top: 1.5mm;
+}
+
+/* Aviso de que algo no se puede contratar, cobrar, etc. Discreto a propósito:
+   la guía visual descarta el recuadro de alerta ámbar. */
+.nota-cierre {
+  margin-top: 8mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--slate-200);
+  font-size: 8.5pt;
+  color: var(--slate-600);
+}
