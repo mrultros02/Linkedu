@@ -171,12 +171,27 @@ Misma regla que las imágenes de las publicaciones: **toda imagen lleva su descr
 ## Datos iniciales y cuentas de prueba
 
 - **Los correos y las webs usan el dominio reservado `.test`** (`admin@nebulasec-academy.test`, `mateo.herrera@correo-demo.test`). `.test` está reservado por la norma RFC 2606 y **nunca puede existir de verdad**, así que ningún correo de prueba puede acabar enviándose a una persona real ni ninguna web ficticia apuntar a un sitio que exista. La empresa `CodeCrafters School` mantiene a propósito un correo (`admin.codecrafters@correo-personal.test`) cuyo dominio no coincide con su web, para poder probar el caso de la empresa sin distintivo.
-- **Las cuentas de prueba se eliminan antes de cualquier despliegue.** Están pensadas solo para el ordenador del propietario: comparten una contraseña conocida y escrita en el README (`formalink123`) y varias están marcadas como verificadas o premium sin haber pasado por ninguna comprobación. Antes de publicar en internet hay que vaciar la base de datos de producción de todo lo que venga de `prisma/seed.ts` y no ejecutar nunca el seed contra ella. Conviene además que el seed se niegue a ejecutarse si `NODE_ENV` es `production`.
+- **Las cuentas de prueba, con la contraseña de siempre (`formalink123`), están pensadas solo para el ordenador del propietario.** Para el despliegue de evaluación (`docs/despliegue.md`, decidido el 2026-11-26) se sembró aposta una demo equivalente contra Neon, pero con dos diferencias: la contraseña viene de `SEED_PASSWORD` (nunca `formalink123` fuera de local, `prisma/seed.ts`) y lo que crea sectores y habilidades —imprescindible para que la aplicación funcione— vive separado en `prisma/seed-taxonomia.ts`, que sí es seguro de ejecutar contra cualquier base. El seed completo sigue negándose a ejecutarse si `NODE_ENV` es `production` (Vercel lo pone así siempre, así que nunca corre como parte del build: se siembra a mano, desde un equipo de desarrollo, apuntando a la base remota).
 - **Cambiar los identificadores del seed exige vaciar la base de datos.** El seed es idempotente porque hace `upsert` sobre claves estables (el correo de cada cuenta, la clave de cada empresa). Si se cambian esos identificadores —como ocurrió al pasar los dominios a `.test`— el `upsert` no reconoce las filas antiguas y crea otras nuevas al lado, dejando la base duplicada y a medias. En ese caso hay que vaciarla y rellenarla: `npx prisma migrate reset --force` seguido de `npm run db:seed`. Ojo: ese comando está protegido y pide consentimiento explícito de la persona antes de borrar nada.
 
 ## Aviso de seguridad conocido y aceptado
 
 `npm audit` informa de 16 vulnerabilidades altas que son **una sola**: ReDoS en `picomatch` (GHSA-fc5q-39xc-vjpf), del que dependen ESLint, Vite y Vitest. Es herramienta de desarrollo, no llega al programa que se ejecuta, y no es alcanzable desde datos de un usuario. Lo que npm propone como arreglo es **bajar** a versiones anteriores (Vitest 3, eslint-config-next 16.3), así que no se aplica. Revisar cuando `picomatch` publique 4.0.8.
+
+## Despliegue en Vercel (2026-11-26)
+
+Guía completa, paso a paso, en `docs/despliegue.md`. Lo que cambió en el código para hacerlo
+posible, en tres piezas:
+
+- **`scripts/comprobar-bd-local.cjs`**: barrera que comprueba que `DATABASE_URL` apunta a
+  `localhost`/`127.0.0.1` antes de `db:reset`, `db:migrate` (modo desarrollo) o cualquier prueba.
+  En `.cjs`, no `.mjs`, porque Playwright carga su configuración con `require()` y no puede
+  cargar un módulo ESM; Vitest (que sí es ESM) importa nombres de un módulo CommonJS sin
+  problema.
+- **`src/lib/env.ts`** acepta `postgres://` además de `postgresql://`: algunos proveedores en la
+  nube (Neon entre ellos) pueden entregar la cadena con ese esquema.
+- **`prisma/seed-taxonomia.ts`**, separado de `prisma/seed.ts`: ver la entrada de arriba sobre
+  cuentas de prueba.
 
 ## Notas que siguen vigentes
 

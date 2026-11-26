@@ -90,7 +90,11 @@ Con esto la sección 3 queda resuelta y la propuesta pasa a ser el plan de const
     (pone la cookie y redirige), no un enlace.
 12. **Etiqueta del segundo acceso**: forma con barra, «Soy formador/a o creador/a de contenido».
 13. **Tercera captura**: la vista del **formador** en `/busquedas/[id]`, con su encaje.
-14. **El pie no lleva línea de marca**: solo el logotipo y los cuatro enlaces.
+14. **El pie no lleva línea de marca**: solo el logotipo y los cuatro enlaces. **Actualizado el
+    2026-11-26**: al desplegar una demostración de evaluación (`docs/despliegue.md`), "Privacidad"
+    pasó a llevar a un aviso real (`/legal/privacidad`) en vez de a `/legal/pendiente`; los otros
+    tres enlaces de este bloque (y todo lo de más abajo que dice "los cuatro a `/legal/pendiente`")
+    sigue describiendo lo que había antes de ese cambio.
 15. **Sin iconos en los dos accesos.** La condición era "solo si ya existen en la aplicación", y
     los únicos que hay (`IconoPersonaMas`, `IconoEmpresaMas`) ya significan **"conectar con esta
     persona"** y **"seguir a esta empresa"**: reutilizarlos aquí les daría un segundo significado,
