@@ -171,9 +171,9 @@ Es el punto más fácil de malinterpretar del plan, así que va completo:
   **verificada**. Sin verificar, una empresa solo puede escribir a quien se haya postulado a una de
   sus búsquedas. **La verificación no la da el premium.**
 
-`[PENDIENTE: dato]` — disposición a pagar de una empresa de formación española por este premium
-concreto (lista de visitas más 100 conversaciones). No hay ninguna conversación con empresas reales
-documentada.
+Los 15 € son una decisión tomada, no una cifra validada: no hay ninguna conversación con empresas
+reales documentada, así que la disposición a pagar por este premium concreto sigue siendo una
+hipótesis (apartado 10).
 
 ---
 
@@ -212,14 +212,32 @@ análisis de terceros de carácter comercial, no de fuentes primarias, y se cita
 herohunt.ai, «LinkedIn Recruiter AI Features: Practical Guide 2026»; aprende.studio, «Mejores
 Plataformas de Cursos Online en 2026».
 
-`[PENDIENTE: dato]` — existencia y alcance de un competidor directo, tipo marketplace o red social
-específica de formadores tecnológicos, en España o en otros mercados de habla hispana. Conviene
-repetir esta búsqueda periódicamente: es el hueco que justifica LinkEdu y también el que más rápido
-podría ocupar otro.
+**En la búsqueda realizada (noviembre de 2026) no se ha identificado un competidor directo**: ningún
+marketplace ni red social específica de formadores tecnológicos, con presencia relevante en España o
+en otros mercados de habla hispana, que organice su producto por sector y calcule un encaje por
+habilidades. Lo más parecido son bolsas de «formador freelance» dentro de portales generalistas, que
+son listados de ofertas y no un espacio propio del gremio. Conviene repetir la búsqueda de forma
+periódica: ese hueco es lo que justifica LinkEdu y también lo que otro actor podría ocupar antes.
 
-`[PENDIENTE: dato]` — precios de las alternativas de pago (LinkedIn Recruiter, planes de empresa de
-las plataformas de freelance) para situar los 15 € en su contexto. No se incluye ninguna cifra
-porque no se ha verificado ninguna con fuente primaria.
+**Sobre el precio de las alternativas, este documento no da ninguna cifra**, porque ninguna se ha
+verificado con fuente primaria. Lo que sí se puede describir es **de qué tipo de producto se trata
+en cada caso**, que es lo que de verdad hace difícil la comparación:
+
+- **LinkedIn Recruiter** es una licencia de herramienta de contratación, contratada por puesto de
+  trabajo del equipo que recluta y pensada para un volumen de contratación continuado. Se paga por
+  la capacidad de buscar y contactar, no por un resultado.
+- **Las plataformas de freelance** (Malt, Upwork) no cobran una cuota por usar el catálogo: cobran
+  una **comisión sobre cada encargo**. El coste crece con el trabajo contratado y aparece solo
+  cuando hay transacción.
+- **Los marketplaces de cursos** (Udemy, Coursera, Domestika) tampoco cobran a quien busca: se
+  quedan una **parte de la venta del curso** al estudiante final, que es un cliente distinto del de
+  LinkEdu.
+- **LinkEdu** es una cuota plana y baja por cuenta y mes, sin comisión por colaboración y sin cobrar
+  por la capacidad de buscar, que es gratuita.
+
+Las tres primeras monetizan la transacción o la capacidad de reclutar en volumen; LinkEdu monetiza
+dos límites de una cuenta. Comparar las cifras sin esa diferencia de modelo llevaría a conclusiones
+falsas en las dos direcciones.
 
 ---
 
@@ -339,8 +357,8 @@ Si se recorta esa redacción, el miedo vuelve.
    exacto de tu sector» y con cuatro sectores el inventario se parte en cuatro. Una empresa de Datos
    e IA no se beneficia de que haya muchos formadores de Ciberseguridad. Esto hace que el premium
    sea invendible en un sector poco poblado, y que abrir sectores nuevos **diluya** el arranque en
-   vez de acelerarlo. `[PENDIENTE: dato]` — cuántos formadores por sector hacen falta para que una
-   empresa encuentre a alguien con encaje alto.
+   vez de acelerarlo. Cuántos formadores por sector hacen falta para que una empresa encuentre a
+   alguien con encaje alto es una de las hipótesis del apartado 10.
 5. **El premium tiene un sustituto gratuito muy bueno: el propio plan gratuito.** No caduca, no
    recorta el feed ni la búsqueda, no limita las búsquedas publicadas y deja ver las postulaciones
    ordenadas por encaje. Es correcto para la adopción, pero significa que **el gratuito ya resuelve
@@ -353,8 +371,7 @@ Si se recorta esa redacción, el miedo vuelve.
    criterios de facturación una cifra que protege a los usuarios.
 7. **Dependencia de muy pocas cuentas.** Con un solo plan de 15 € y un mercado inicial acotado a
    España y cuatro sectores, los ingresos iniciales dependerían de un número muy pequeño de
-   empresas. `[PENDIENTE: dato]` — no hay ninguna estimación de cuántas empresas de formación podrían
-   ser clientes.
+   empresas, y no hay ninguna estimación de cuántas podrían serlo (apartado 10).
 
 ### 7.3 Riesgos de mercado
 
@@ -396,16 +413,23 @@ Sin adornos, porque el resto del documento no se entiende sin esto:
 
 ### Costes e ingresos
 
-`[PENDIENTE: dato]` — no hay ninguna cifra de costes documentada: ni alojamiento, ni base de datos
-gestionada, ni dominio, ni comisión de la pasarela, ni envío real de correo. Hoy todo es desarrollo
-en local, cuyo coste de infraestructura es cero.
+**No hay ninguna cifra, y este documento no la inventa.** Hoy todo es desarrollo en local, cuyo
+coste de infraestructura es cero, no hay cobros y no hay usuarios reales. Con esos tres datos,
+cualquier previsión sería ficción.
 
-`[PENDIENTE: dato]` — no hay ingresos, ni previsión de ingresos, ni número de empresas objetivo, ni
-tasa de conversión de gratuito a premium. Con cero cobros y cero usuarios reales, cualquier cifra
-sería inventada y este documento no la pone.
+Lo que sí se puede enunciar son **los conceptos de coste que aparecerán el día que la aplicación
+salga a internet**, que hoy valen cero precisamente porque no ha salido:
 
-`[PENDIENTE: dato]` — quién factura (persona física o sociedad), con qué datos fiscales y con qué
-proveedor de cobro. No está decidido.
+| Concepto | Por qué aparece |
+|---|---|
+| Alojamiento de la aplicación | Hoy corre en el ordenador de desarrollo |
+| Base de datos gestionada | Hoy es un contenedor en local |
+| Dominio | No hay ninguno registrado |
+| Envío real de correo | Hoy el enlace de confirmación se imprime en la consola del servidor; la confirmación de cuenta y la verificación por dominio no funcionan fuera del entorno local sin esto |
+| Comisión de la pasarela de pago | Aparece solo si se habilita el cobro |
+| Almacenamiento de imágenes | Aparece cuando exista la subida de foto de perfil |
+
+Ninguno de los seis tiene todavía proveedor elegido, así que no hay importe que poner al lado.
 
 **Lo único defendible hoy** es la aritmética del precio publicado: 12,40 € de base más el 21 % de
 IVA son 15,00 € por cuenta y mes.
@@ -419,6 +443,35 @@ IVA son 15,00 € por cuenta y mes.
 | **Cuándo se publica la exportación a CSV** | Construirla antes de habilitar cualquier cobro, o dejarla para después | **Construirla antes de cobrar.** Es la única de las tres funciones premium cuyo valor no depende del tamaño de la red |
 | **Plan único o tramos de precio** | Mantener los 15 € como punto único, o abrir una escala | **Mantener el plan único** mientras no haya cobro real. Abrir tramos contradiría el «no es desde nada» ya publicado, y la primera señal de precio vendrá de hablar con empresas |
 | **Quién manda en el límite de 15/100 conversaciones** | Fijarlo por protección contra el contacto masivo, o fijarlo por incentivo a pagar | **Por protección, y dejarlo escrito.** Si no, se acabará ajustando con criterios de facturación una cifra que existe para proteger a los formadores |
+
+---
+
+## 10. Hipótesis por validar
+
+Todo lo anterior describe un modelo decidido, no un modelo comprobado. Estas son las seis preguntas
+cuya respuesta no se conoce y que ninguna cantidad de trabajo sobre el documento puede resolver:
+hace falta hablar con empresas reales, o tener la aplicación publicada y cobrando.
+
+Se enuncian como hipótesis, con cómo se comprobaría cada una, para que nadie las lea como datos.
+
+| # | Hipótesis | Cómo se comprobaría |
+|---|---|---|
+| 1 | **Una empresa de formación española pagaría 15 € al mes por este premium concreto** —la lista de visitas y 100 conversaciones nuevas en lugar de 15 | Entrevistas con empresas del sector antes de habilitar el cobro, enseñando la tabla de precios real y preguntando por esas dos funciones por separado |
+| 2 | **Hay suficientes empresas de formación en España para sostener el modelo** | Un censo propio de academias, bootcamps, centros de formación para empresas y partners de certificación de los cuatro sectores. No existe una fuente oficial que lo aísle, así que habría que construirlo |
+| 3 | **Existe un número mínimo de formadores por sector a partir del cual una empresa encuentra encaje alto** | Medirlo en la propia aplicación: cuántas búsquedas publicadas reciben al menos una postulación por encima del umbral de encaje destacado, en función de cuántos formadores hay en ese sector |
+| 4 | **La conversión de gratuito a premium es suficiente con un solo plan** | Imposible de medir sin pasarela de pago. Es la razón principal para construirla, por encima de los ingresos que traiga al principio |
+| 5 | **Los costes de salir a internet caben dentro de los ingresos de unas pocas cuentas** | Elegir proveedor para cada concepto del apartado 8 y sumar; hasta entonces no hay cifra que comparar con nada |
+| 6 | **El límite de 15 conversaciones es el correcto** —ni tan bajo que la empresa gratuita no pueda trabajar, ni tan alto que nadie necesite el premium | Medir cuántas empresas llegan al límite y qué hacen después. Hoy ni el numerador ni el denominador existen |
+
+Hay además una decisión pendiente que no es una hipótesis, porque no se comprueba sino que se toma:
+**quién factura** —persona física o sociedad—, con qué datos fiscales y con qué proveedor de cobro.
+Es condición previa a habilitar cualquier pago, junto con los términos de uso y la política de
+privacidad.
+
+**Qué significa todo esto junto:** el modelo de negocio de LinkEdu está decidido y escrito, y una
+parte está incluso implementada —los dos límites del plan y quién ve qué—, pero **no está validado
+en ningún punto**. Es lo esperable en una primera versión que todavía no se ha publicado; lo que no
+sería aceptable es presentarlo como si lo estuviera.
 
 ---
 

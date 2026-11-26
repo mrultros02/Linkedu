@@ -99,17 +99,21 @@ mayúsculas y el resto en minúscula — **LinkEdu**.
 
 **En una frase:** «Regístrate en LinkEdu con el correo de tu empresa.»
 
-`[PENDIENTE: dato]` — comprobación de marca registrada (OEPM y EUIPO) y de disponibilidad de
-dominio. No se ha hecho. Antes de usar el nombre fuera de la documentación interna del proyecto hay
-que verificar que no coincide con una marca registrada ni con una empresa conocida del sector de la
-formación o del software.
+**Paso obligatorio antes de usar el nombre fuera del proyecto.** Antes de publicar LinkEdu en
+internet, registrar un dominio o usar el nombre en cualquier material que salga de aquí, hay que
+hacer una búsqueda de marca registrada en la **OEPM** (Oficina Española de Patentes y Marcas) y en
+la **EUIPO**, y comprobar la disponibilidad del dominio. Esa búsqueda no se ha hecho todavía, así
+que el nombre es firme como decisión de producto pero no como marca: mientras no se compruebe, no se
+puede dar por hecho que esté libre.
 
 ### 2.2 El logotipo
 
-Hoy LinkEdu **no tiene isotipo ni símbolo**: la marca es puramente tipográfica. Es la palabra
-«LinkEdu» escrita en **Manrope, peso 700**, en **verde `brand-700` (#047857)** sobre fondo claro, o
-en **blanco** sobre el fondo oscuro del cierre del anuncio. No existe ningún archivo de logotipo en
-el proyecto: se pinta siempre como texto, con CSS, cada vez que aparece.
+El logotipo de LinkEdu es **puramente tipográfico**: la palabra «LinkEdu» escrita en **Manrope, peso
+700**, en **verde `brand-700` (#047857)** sobre fondo claro, o en **blanco** sobre fondo oscuro. No
+hay isotipo ni símbolo que acompañe a la palabra, y en la interfaz no existe como archivo: se pinta
+como texto, con CSS, cada vez que aparece. La única pieza gráfica de la marca es el **favicon**
+(apartado 2.3), que es un monograma derivado de este logotipo para un tamaño en el que la palabra no
+cabe.
 
 | Dónde aparece | Tratamiento | Tamaño |
 |---|---|---|
@@ -128,31 +132,57 @@ convive con el resto de elementos de la barra. Criterio práctico: **no bajar de
 700** en ninguna aplicación nueva, porque por debajo no hay ninguna comprobación de legibilidad
 hecha.
 
-**Espacio de respeto.** Tampoco está definido como regla. En la práctica, el logotipo vive siempre
-dentro del contenedor estándar de página, con el relleno vertical de su propia barra: nunca pegado a
-un borde. `[PENDIENTE: dato]` — una regla de espacio de respeto en múltiplos fijos (por ejemplo,
-igual a la altura de la «x» de Manrope) para materiales fuera de la aplicación: papelería,
-documentos impresos, redes.
+**Espacio de respeto: la altura de la «x» de Manrope.** Alrededor del logotipo queda libre, por los
+cuatro lados, una franja igual a la altura de la «x» minúscula de Manrope al tamaño al que esté
+escrito el logotipo. A 18 px, la medida de la barra superior, eso son unos 9 px; a 120 px, la del
+cierre del anuncio, unos 60. La ventaja de medirlo así, y no en píxeles fijos, es que la franja
+escala sola con el logotipo y se puede comprobar a ojo: es el hueco de una «x» por cada lado. Nada
+—ni texto, ni icono, ni borde, ni el canto de una imagen— entra en esa franja.
 
 **Versiones admitidas.**
 
-- *Sobre blanco o fondo claro:* verde `brand-700`. Es la única versión que usa la aplicación, porque
-  toda la interfaz es de fondo claro.
-- *Sobre fondo oscuro:* blanco puro, no una variante de verde. Existe una sola vez, en el cierre del
-  anuncio.
+- *Sobre blanco o fondo claro:* verde `brand-700`. Es la versión principal y la única que usa la
+  interfaz, porque toda ella es de fondo claro.
+- *Sobre fondo oscuro:* blanco puro, no una variante de verde. Se usa en el cierre del anuncio.
 
-### 2.3 Lo que falta para completar la identidad
+### 2.3 El favicon
 
-1. **Decidir si LinkEdu lleva símbolo** o se queda como marca puramente tipográfica. Hoy la
-   respuesta de facto es la segunda, pero no está tomada como decisión.
-2. **Fijar por escrito el tamaño mínimo y el espacio de respeto**, que hoy se infieren de la barra
-   superior.
-3. **Crear un favicon propio.** No existe: el navegador usa el que viene por defecto con el
-   entorno de desarrollo. `[PENDIENTE: dato]`
-4. **Documentar la versión en negativo como variante estable**, si van a hacer falta más superficies
-   oscuras. Hoy el blanco del anuncio es un ajuste puntual para ese fotograma, no un activo
-   reutilizable. `[PENDIENTE: dato]`
-5. **Plantillas de redes sociales, papelería y firma de correo.** No existen. `[PENDIENTE: dato]`
+El favicon es un **monograma derivado del logotipo**, no un isotipo nuevo: la **L** de LinkEdu en
+blanco sobre un cuadrado de esquinas redondeadas en verde `brand-700`. Vive en `src/app/icon.svg` y
+la aplicación lo enlaza por convención de archivo, sin declararlo en los metadatos.
+
+Tres decisiones que lo explican:
+
+- **Por qué un monograma y no la palabra entera.** A 16 o 32 px, que es el tamaño real de una
+  pestaña, «LinkEdu» en Manrope se convierte en una mancha ilegible. La inicial es lo máximo que
+  cabe sin dejar de ser reconocible.
+- **Por qué blanco sobre verde.** Es la misma pareja de colores del botón primario y del cierre del
+  anuncio, así que no estrena ninguna combinación. Además, un favicon de fondo claro se pierde en la
+  pestaña de un navegador claro.
+- **Por qué la letra va dibujada como trazado y no como texto.** Por el mismo motivo que los
+  logotipos de las empresas de los datos iniciales: así el icono no depende de que ninguna fuente
+  esté disponible.
+
+El cuadrado de esquinas redondeadas es coherente con la forma que la marca ya da a una empresa en el
+avatar. No existe todavía versión en PNG a varios tamaños ni `apple-touch-icon`: el SVG basta para
+los navegadores actuales.
+
+### 2.4 Próximos pasos de la marca
+
+Lo que queda por decidir o por producir, en orden de importancia:
+
+1. **Decidir si LinkEdu lleva símbolo propio** o se queda como marca puramente tipográfica. Hoy la
+   respuesta de facto es la segunda, con el monograma del favicon como única excepción, y conviene
+   convertirla en decisión explícita antes de encargar cualquier material.
+2. **Documentar la versión en negativo como variante estable.** Hoy el blanco sobre fondo oscuro
+   existe en el cierre del anuncio como ajuste para ese fotograma, no como activo reutilizable. En
+   cuanto haya una segunda superficie oscura, conviene fijarla con su contraste comprobado.
+3. **Producir las plantillas que no existen:** redes sociales, papelería y firma de correo. No hay
+   ninguna, y cada una necesita su propia decisión de encuadre y de tamaño mínimo.
+4. **Completar el favicon con una versión en PNG y un `apple-touch-icon`**, si hace falta soporte
+   para navegadores antiguos o para el icono de pantalla de inicio en móvil.
+5. **Volver a comprobar el contraste antes de activar el modo oscuro.** Los tonos están calculados
+   (apartado 3.8), pero la comprobación hay que repetirla con una herramienta sobre la pantalla real.
 
 ---
 
@@ -528,11 +558,7 @@ lienzo y el bisel del portátil son `slate-900`, nunca negro puro, coherente con
 sombras.
 
 **Degradados:** el escenario usa degradados entre tonos de marca o de sector hacia `slate-800` para
-dar volumen al portátil sobre el fondo. Es una **diferencia deliberada respecto a la interfaz**,
-donde los degradados están descartados: el anuncio es un medio distinto y ahí el degradado da
-profundidad a un objeto simulado, no decora un botón. `[PENDIENTE: dato]` — esta excepción vive hoy
-como comentario en el código, no como decisión de marca escrita; conviene fijarla si el manual va a
-gobernar también el vídeo.
+dar volumen al portátil sobre el fondo. Están permitidos aquí por la regla del apartado 6.4.
 
 **Cierre:** fondo verde oscuro a `slate-900`, logotipo en Manrope 700 de 120 px en blanco, y debajo
 el titular ya aprobado de la bienvenida. Es el único sitio donde el logotipo se ve en negativo.
@@ -544,9 +570,23 @@ aceptación en pantalla partida, y cierre con el titular de la bienvenida. **Sin
 sin cifras y sin testimonios**: en 30 segundos no caben los avisos que la ley obliga a poner junto a
 los 15 €.
 
-`[PENDIENTE: dato]` — teñir la pantalla entera con el tono 700 de cada sector, como hace uno de los
-planos, no está aprobado en ningún documento como aplicación oficial de la marca. Funciona en el
-vídeo; conviene decidir si se admite en otros soportes.
+### 6.4 Regla: qué se permite en vídeo y en piezas promocionales, y no en la interfaz
+
+Dos recursos están **aprobados para el vídeo y para cualquier pieza promocional** —anuncios,
+cabeceras de redes sociales, material de presentación— y **prohibidos dentro de la interfaz**:
+
+| Recurso | Permitido en vídeo y piezas promocionales | Prohibido en la interfaz |
+|---|---|---|
+| **Degradados** entre tonos de marca o de sector, hacia `slate-800` o `slate-900` | Sí. Dan volumen y profundidad a un objeto —el portátil simulado del anuncio— sobre un fondo oscuro, y evitan que se funda con él | Sí. Dentro de la aplicación un degradado no da profundidad a nada: decora, y es justo el aspecto de panel de administración genérico del que la marca se aleja. La profundidad en la interfaz la dan las sombras del apartado 3.7 |
+| **El color de sector a pantalla completa**, con el tono 700 de cada uno | Sí. En una pieza cuyo tema *es* el sector —como el plano que recorre los cuatro— el color a sangre es el mensaje | Sí. En la interfaz el color de sector identifica un elemento concreto: una publicación, un perfil, un avatar. Teñir una pantalla entera lo convertiría en decoración y dejaría de señalar nada |
+
+La frontera entre los dos casos es la misma en las dos filas: **en una pieza promocional el color y
+el degradado son el contenido; en la interfaz son una señal que apunta a algo.** Una señal que lo
+cubre todo ha dejado de señalar.
+
+Lo que no cambia en ningún soporte: los hexadecimales son los de este manual, el verde no gana un
+sexto significado, el fondo oscuro es `slate-900` y nunca negro puro, y no se usa rojo ni ámbar para
+marcar la falta de encaje.
 
 ---
 
@@ -556,7 +596,8 @@ vídeo; conviene decidir si se admite en otros soportes.
 |---|---|
 | Azul tipo LinkedIn, en cualquier tono | Es la referencia de la que LinkEdu se aleja. El verde esmeralda existe precisamente para no competir con ese azul, y la familia azul y violeta está reservada a los sectores |
 | Sombras exageradas (`shadow-2xl` o equivalente) | Se ven planas y anticuadas proyectadas. La escala propia tiene techo deliberado en `shadow-elevated` |
-| Degradados de «SaaS corporativo» dentro de la interfaz | Es el aspecto de panel de administración genérico que la marca descarta. Solo se admiten, documentados, en el escenario del anuncio |
+| Degradados dentro de la interfaz | Es el aspecto de panel de administración genérico que la marca descarta. Solo se admiten en vídeo y piezas promocionales, con la regla del apartado 6.4 |
+| El color de sector a pantalla completa dentro de la interfaz | Ahí el color de sector señala un elemento concreto; cubriendo la pantalla deja de señalar nada. Permitido solo en piezas promocionales (apartado 6.4) |
 | `slate-50` dentro de una tarjeta | Es el tono del fondo de página: cero contraste de profundidad. Para hundido, siempre `slate-100` |
 | Una tarjeta sin su sombra de nivel | El borde solo no la separa del fondo cuando los dos son casi blancos |
 | El color como único portador de significado | Deja fuera a quien no distingue bien los colores. Sector siempre con icono y nombre; encaje siempre con porcentaje y texto; coincide y falta siempre con icono y texto |
