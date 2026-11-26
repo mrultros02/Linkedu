@@ -95,7 +95,8 @@ export function Bienvenida() {
       </main>
 
       {/* Bloque 7 — Pie, sin línea de marca (decisión 14): solo el logotipo
-          y los cuatro enlaces, los cuatro a la misma página-aviso. */}
+          y los cuatro enlaces. "Privacidad" lleva a un aviso real
+          (docs/estado.md); los otros tres, a la misma página-aviso. */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -111,7 +112,7 @@ export function Bienvenida() {
                 Contacto
               </Link>
               <Link
-                href="/legal/pendiente?seccion=privacidad"
+                href="/legal/privacidad"
                 className="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 hover:text-slate-900"
               >
                 Privacidad
