@@ -4,6 +4,7 @@ const BASE_URL = "http://localhost:3000";
 
 export default defineConfig({
   testDir: "./tests",
+  globalSetup: "./playwright.global-setup.ts",
   // Las pruebas tocan la misma base de datos: en serie para no pisarse.
   workers: 1,
   fullyParallel: false,
