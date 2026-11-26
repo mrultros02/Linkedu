@@ -13,6 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Los .cjs son CommonJS a propósito (Playwright carga su configuración con
+  // require() y no puede cargar un módulo ESM): require() ahí no es un
+  // import que se haya olvidado modernizar.
+  {
+    files: ["**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

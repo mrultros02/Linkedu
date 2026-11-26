@@ -8,7 +8,11 @@
 //
 // Mismo archivo de entorno que carga Prisma (`prisma7.config.ts`): solo
 // `.env.local`, que es el que usa Next en desarrollo.
-import { config } from "dotenv";
+//
+// En CommonJS (no .mjs) a propósito: Playwright carga su configuración con
+// `require()`, que no puede cargar un módulo ESM. Vitest, que sí es ESM,
+// puede importar nombres de un módulo CommonJS sin problema.
+const { config } = require("dotenv");
 
 const HOSTS_LOCALES = new Set(["localhost", "127.0.0.1", "::1"]);
 
@@ -16,7 +20,7 @@ function cargarEntornoLocal() {
   config({ path: ".env.local" });
 }
 
-export function esUrlLocal(urlBaseDeDatos) {
+function esUrlLocal(urlBaseDeDatos) {
   if (!urlBaseDeDatos) return false;
   try {
     return HOSTS_LOCALES.has(new URL(urlBaseDeDatos).hostname);
@@ -25,7 +29,7 @@ export function esUrlLocal(urlBaseDeDatos) {
   }
 }
 
-export function comprobarBaseLocal(contexto) {
+function comprobarBaseLocal(contexto) {
   cargarEntornoLocal();
   const url = process.env.DATABASE_URL;
   if (!esUrlLocal(url)) {
@@ -40,7 +44,9 @@ export function comprobarBaseLocal(contexto) {
   }
 }
 
-const esInvocacionDirecta = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
-if (esInvocacionDirecta) {
+exports.esUrlLocal = esUrlLocal;
+exports.comprobarBaseLocal = comprobarBaseLocal;
+
+if (require.main === module) {
   comprobarBaseLocal(process.argv[2] ?? "este script");
 }

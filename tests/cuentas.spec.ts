@@ -47,8 +47,11 @@ test.describe("Cuentas", () => {
       await page.locator("label", { hasText: "Datos e IA" }).click();
       await expect(page.getByRole("checkbox", { name: "Datos e IA" })).toBeChecked();
 
-      // Avisa de que no tendrá distintivo, pero deja continuar.
-      await expect(page.getByRole("status")).toContainText(/distintivo|coincide/i);
+      // Avisa de que no tendrá distintivo, pero deja continuar. (Hay otro
+      // aviso de "status" en la página: el de que esto es una demostración.)
+      await expect(
+        page.getByRole("status").filter({ hasText: /distintivo|coincide/i }),
+      ).toBeVisible();
 
       await page.getByRole("button", { name: /Crear cuenta/i }).click();
       await expect(page).toHaveURL(/\/verificar-correo/);

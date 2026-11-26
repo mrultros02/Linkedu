@@ -15,7 +15,7 @@ config({ path: ".env.local" });
 
 import { PrismaPg } from "@prisma/adapter-pg";
 
-import { esUrlLocal } from "../scripts/comprobar-bd-local.mjs";
+import { esUrlLocal } from "../scripts/comprobar-bd-local.cjs";
 import { auth } from "../src/server/auth/config";
 import {
   Disponibilidad,

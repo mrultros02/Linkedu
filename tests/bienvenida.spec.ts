@@ -62,10 +62,9 @@ test("ningún enlace de la bienvenida está roto, incluidos los cuatro del pie",
     expect.soft(respuesta.status(), `enlace roto: ${href}`).toBe(200);
   }
 
-  // Los cuatro del pie, cada uno a su variante de /legal/pendiente con el nombre correcto.
+  // Tres del pie van a su variante de /legal/pendiente con el nombre correcto.
   const secciones: Array<[string, string]> = [
     ["Contacto", "Contacto"],
-    ["Privacidad", "Privacidad"],
     ["Términos de uso", "Términos de uso"],
     ["Cookies", "Cookies"],
   ];
@@ -76,6 +75,12 @@ test("ningún enlace de la bienvenida está roto, incluidos los cuatro del pie",
     await expect(page).toHaveURL(/\/legal\/pendiente\?seccion=/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(nombre);
   }
+
+  // "Privacidad" lleva a un aviso real, no a la página-aviso genérica.
+  await page.goto("/");
+  await page.getByRole("link", { name: "Privacidad", exact: true }).click();
+  await expect(page).toHaveURL("/legal/privacidad");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Privacidad");
 });
 
 test("no hay desplazamiento horizontal a 360px", async ({ page }) => {

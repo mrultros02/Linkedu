@@ -1,4 +1,4 @@
-import { comprobarBaseLocal } from "./scripts/comprobar-bd-local.mjs";
+import { comprobarBaseLocal } from "./scripts/comprobar-bd-local.cjs";
 
 export default function globalSetup() {
   // Las pruebas de navegador escriben de verdad en la base de datos a
