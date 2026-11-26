@@ -107,3 +107,25 @@ test("las tres capturas cargan y cada una tiene su descripción", async ({ page 
     await expect(imagen).toHaveAttribute("alt", /.{40,}/);
   }
 });
+
+// El favicon es `src/app/icon.svg`: Next lo descubre por convención de archivo
+// y pinta el <link> solo, sin que `metadata` lo declare. Por eso la prueba
+// comprueba las dos mitades — que el enlace está en el head y que la dirección
+// a la que apunta devuelve de verdad un SVG —: un renombrado del archivo no
+// rompería ninguna pantalla, solo dejaría la pestaña con el icono genérico.
+test("la aplicación enlaza su propio favicon y el archivo se sirve", async ({ page, request }) => {
+  await page.goto("/");
+
+  const enlace = page.locator('link[rel="icon"]');
+  await expect(enlace).toHaveCount(1);
+
+  const href = await enlace.getAttribute("href");
+  expect(href, "el <link rel=icon> tiene que apuntar a algún sitio").toBeTruthy();
+
+  const respuesta = await request.get(href!);
+  expect(respuesta.status(), `${href} no se sirve`).toBe(200);
+  expect(respuesta.headers()["content-type"]).toContain("svg");
+
+  // Que sea el nuestro y no un icono de relleno: lleva el verde de marca.
+  expect(await respuesta.text()).toContain("#047857");
+});

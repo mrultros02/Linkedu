@@ -1,0 +1,10 @@
+<!-- Favicon de LinkEdu. No es un isotipo nuevo: es la inicial del logotipo
+     (la L de LinkEdu) en blanco sobre el verde de marca brand-700 (#047857),
+     la misma pareja de colores del botón primario y del cierre del anuncio.
+     La letra va dibujada como trazado, no como texto, por el mismo motivo que
+     los logotipos de public/seed/: así no depende de ninguna fuente. Cuadrado
+     de esquinas redondeadas, como el avatar de una empresa. docs/guia-visual.md -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LinkEdu">
+  <rect width="32" height="32" rx="7" fill="#047857"/>
+  <path d="M10.5 8h4.5v11.5h6.5V24h-11z" fill="#FFFFFF"/>
+</svg>
