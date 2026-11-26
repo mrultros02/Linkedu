@@ -1,7 +1,7 @@
 # Plan de monetización — LinkEdu
 
 **Autor:** Ángel Rosales Gálvez
-**Fecha:** 26-11-2028
+**Fecha:** 26-11-2026
 **Versión del producto:** primera versión (aplicación en local, sin publicar)
 
 > **Antes de leer la tabla de precios, un aviso que vale para todo el documento:** hoy **no se cobra

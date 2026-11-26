@@ -7,8 +7,17 @@
 //   2. inserta los bloques visuales que no son texto (extras.mjs);
 //   3. monta portada, índice y cuerpo con los tokens de docs/guia-visual.md;
 //   4. imprime una primera vez para averiguar en qué página cae cada sección;
-//   5. vuelve a imprimir, ya con esos números en el índice;
-//   6. comprueba el resultado y falla si algo no cuadra.
+//   5. vuelve a imprimir, ya con esos números en el índice, en dos archivos:
+//      la portada sola, sin encabezado ni pie, y el resto con los suyos;
+//   6. une los dos archivos en el PDF que se entrega;
+//   7. comprueba el resultado y falla si algo no cuadra.
+//
+// La portada se imprime aparte porque el encabezado y el pie los pinta el
+// navegador en todas las páginas o en ninguna: no hay manera de excluir una.
+// Al imprimir solo de la página 2 en adelante, el navegador conserva la
+// numeración del documento completo, así que el pie de la segunda página sigue
+// diciendo «2 / 27» y los números del índice siguen siendo los reales: la
+// portada no lleva número, pero sí cuenta como página.
 //
 // La doble pasada es necesaria porque los números del índice no se pueden
 // conocer antes de paginar, y adivinarlos dividiendo la altura del contenido
@@ -207,8 +216,65 @@ const piePagina = `
   <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
 </div>`;
 
-/** Imprime el HTML a PDF y devuelve además lo que se vio al paginar. */
-async function imprimir(navegador, html, rutaHtml, rutaPdf, tituloEncabezado) {
+/**
+ * La herramienta con la que se pegan los dos PDF. Se busca una sola vez.
+ *
+ * qpdf primero, que es la habitual para esto; si no está, `pdfunite`, que hace
+ * lo mismo y es de poppler, de donde ya salen `pdftotext` y `pdfinfo`, así que
+ * no añade ninguna dependencia nueva al proyecto.
+ */
+let unificador;
+function herramientaDeUnion() {
+  if (unificador !== undefined) return unificador;
+
+  for (const orden of ["qpdf", "pdfunite"]) {
+    try {
+      execFileSync(orden, ["--version"], { stdio: "ignore" });
+      unificador = orden;
+      return unificador;
+    } catch (error) {
+      // Que la orden termine con error da igual: significa que está instalada.
+      // Solo ENOENT dice que no existe y hay que probar la siguiente.
+      if (error.code !== "ENOENT") {
+        unificador = orden;
+        return unificador;
+      }
+    }
+  }
+
+  unificador = null;
+  return unificador;
+}
+
+/** Pega la portada delante del resto y escribe el PDF que se entrega. */
+function unir(rutaPortada, rutaResto, destino) {
+  const orden = herramientaDeUnion();
+  if (orden === null) {
+    throw new Error(
+      "Para unir la portada con el resto hace falta qpdf o pdfunite (poppler). " +
+        "En Arch: pacman -S qpdf, o poppler, que ya se necesita para pdftotext.",
+    );
+  }
+
+  // pdfunite no sobrescribe de forma fiable un archivo que ya existe.
+  rmSync(destino, { force: true });
+
+  const argumentos =
+    orden === "qpdf"
+      ? ["--empty", "--pages", rutaPortada, rutaResto, "--", destino]
+      : [rutaPortada, rutaResto, destino];
+  execFileSync(orden, argumentos, { stdio: "ignore" });
+}
+
+/**
+ * Imprime el HTML y escribe una o varias salidas del mismo trazado: todas
+ * salen de la misma maquetación, así que los números de página de una valen
+ * para las demás. Devuelve además lo que se vio al paginar.
+ *
+ * Cada salida es `{ ruta, conEncabezado, paginas }`, donde `paginas` es un
+ * rango como los del diálogo de impresión («1», «2-») y omitirlo imprime todo.
+ */
+async function imprimir(navegador, html, rutaHtml, tituloEncabezado, salidas) {
   writeFileSync(rutaHtml, html, "utf8");
   // El viewport imita la caja de impresión (A4 menos los márgenes laterales:
   // 176 mm de ancho ≈ 665 px a 96 ppp). Sin esto, el navegador maqueta a 1280 px
@@ -239,15 +305,18 @@ async function imprimir(navegador, html, rutaHtml, rutaPdf, tituloEncabezado) {
     return malos;
   });
 
-  await pagina.pdf({
-    path: rutaPdf,
-    format: "A4",
-    printBackground: true,
-    displayHeaderFooter: true,
-    headerTemplate: encabezadoPagina(tituloEncabezado),
-    footerTemplate: piePagina,
-    margin: { top: "18mm", bottom: "18mm", left: "0", right: "0" },
-  });
+  for (const salida of salidas) {
+    await pagina.pdf({
+      path: salida.ruta,
+      format: "A4",
+      printBackground: true,
+      displayHeaderFooter: salida.conEncabezado,
+      headerTemplate: encabezadoPagina(tituloEncabezado),
+      footerTemplate: piePagina,
+      margin: { top: "18mm", bottom: "18mm", left: "0", right: "0" },
+      ...(salida.paginas ? { pageRanges: salida.paginas } : {}),
+    });
+  }
 
   await pagina.close();
   return { desbordes };
@@ -259,12 +328,133 @@ function textoPorPagina(rutaPdf) {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
   });
-  return texto.split("\f");
+  // pdftotext cierra la última página con un salto de hoja, de modo que al
+  // partir queda un trozo vacío al final que no es una página.
+  const paginas = texto.split("\f");
+  if (paginas.at(-1) === "") paginas.pop();
+  return paginas;
 }
 
 function numeroDePaginas(rutaPdf) {
   const info = execFileSync("pdfinfo", [rutaPdf], { encoding: "utf8" });
   return Number(info.match(/^Pages:\s+(\d+)$/m)?.[1] ?? 0);
+}
+
+/** El «3 / 27» del pie de cada página, o null donde no hay pie. */
+function piesDePagina(paginasTexto) {
+  return paginasTexto.map((pagina) => {
+    const ultima =
+      pagina
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .at(-1) ?? "";
+    const pie = ultima.match(/^(\d+)\s*\/\s*(\d+)$/);
+    return pie ? { numero: Number(pie[1]), total: Number(pie[2]) } : null;
+  });
+}
+
+/**
+ * Si una página lleva el encabezado del documento. Lo delata su primera línea:
+ * el encabezado es la única que contiene el título completo.
+ */
+const llevaEncabezado = (pagina, titulo) =>
+  normalizar(pagina.split("\n")[0] ?? "").includes(normalizar(titulo));
+
+/**
+ * Comprueba la paginación del PDF ya unido: la portada limpia, sin encabezado
+ * ni pie ni número, y cada página siguiente con su encabezado, con su número
+ * real y con el total correcto. Es lo que garantiza que unir los dos archivos
+ * no haya descolocado la numeración.
+ */
+function comprobarPaginacion(paginasTexto, titulo) {
+  const total = paginasTexto.length;
+  const pies = piesDePagina(paginasTexto);
+  const fallos = [];
+
+  if (llevaEncabezado(paginasTexto[0] ?? "", titulo)) {
+    fallos.push("la portada lleva encabezado");
+  }
+  if (pies[0] !== null) {
+    fallos.push(`la portada lleva número de página (${pies[0].numero})`);
+  }
+
+  for (let n = 1; n < total; n += 1) {
+    if (!llevaEncabezado(paginasTexto[n], titulo)) {
+      fallos.push(`la página ${n + 1} no lleva encabezado`);
+    }
+    const pie = pies[n];
+    if (pie === null) fallos.push(`la página ${n + 1} no lleva número al pie`);
+    else if (pie.numero !== n + 1) fallos.push(`la página ${n + 1} dice al pie ${pie.numero}`);
+    else if (pie.total !== total) {
+      fallos.push(`la página ${n + 1} dice que el documento tiene ${pie.total} páginas, y tiene ${total}`);
+    }
+  }
+
+  return { fallos, pies };
+}
+
+/**
+ * Lo que dice el índice impreso: cada entrada, con su título y su número, en
+ * el orden en que aparece. Se lee del PDF definitivo y no del HTML, porque lo
+ * que hay que comprobar es lo que se entrega.
+ */
+function indiceImpreso(paginasTexto, primeraDelCuerpo) {
+  const entradas = [];
+  // El índice ocupa de la página 2 a la anterior a la primera sección.
+  for (let n = 1; n < primeraDelCuerpo - 1; n += 1) {
+    for (const linea of (paginasTexto[n] ?? "").split("\n")) {
+      // El título, el hueco que dejan los puntos y el número: «1. Modelo
+      // freemium        3». Se exige una letra en el título para no confundir
+      // una entrada con el «2 / 20» del pie, que también acaba en número.
+      const entrada = linea.trim().match(/^(.+?)\s{2,}(\d+)$/);
+      if (entrada && /\p{L}/u.test(entrada[1])) {
+        entradas.push({ texto: entrada[1].trim(), pagina: Number(entrada[2]) });
+      }
+    }
+  }
+  return entradas;
+}
+
+/**
+ * Compara, entrada por entrada, lo que dice el índice impreso con la página en
+ * la que de verdad empieza cada título y con el número que esa página lleva al
+ * pie. Si los tres no coinciden, el documento no se entrega.
+ */
+function comprobarIndiceImpreso({ paginasTexto, encabezados, paginasReales, pies }) {
+  const esperadas = encabezados.filter((e) => e.nivel === 2 || e.nivel === 3);
+  const reales = Object.values(paginasReales);
+  const primeraDelCuerpo = reales.length > 0 ? Math.min(...reales) : paginasTexto.length;
+  const impresas = indiceImpreso(paginasTexto, primeraDelCuerpo);
+  const fallos = [];
+
+  if (impresas.length !== esperadas.length) {
+    fallos.push(
+      `el índice impreso tiene ${impresas.length} entradas y el documento ${esperadas.length} títulos`,
+    );
+    return fallos;
+  }
+
+  esperadas.forEach((titulo, n) => {
+    const impresa = impresas[n];
+    if (normalizar(impresa.texto) !== normalizar(titulo.texto)) {
+      fallos.push(`el índice dice «${impresa.texto}» donde el documento tiene «${titulo.texto}»`);
+      return;
+    }
+    const real = paginasReales[titulo.id];
+    if (real !== undefined && impresa.pagina !== real) {
+      fallos.push(`«${titulo.texto}»: el índice dice ${impresa.pagina} y empieza en la ${real}`);
+      return;
+    }
+    const pie = pies[impresa.pagina - 1];
+    if (!pie || pie.numero !== impresa.pagina) {
+      fallos.push(
+        `«${titulo.texto}»: el índice dice ${impresa.pagina} y esa página lleva al pie ${pie?.numero ?? "nada"}`,
+      );
+    }
+  });
+
+  return fallos;
 }
 
 /**
@@ -355,6 +545,9 @@ async function generar() {
 
     const rutaHtml = join(TEMPORAL, `.render-${doc.nombre}.html`);
     const rutaPdf = join(SALIDA, `${doc.nombre}.pdf`);
+    const rutaPasada1 = join(TEMPORAL, `.pasada1-${doc.nombre}.pdf`);
+    const rutaPortada = join(TEMPORAL, `.portada-${doc.nombre}.pdf`);
+    const rutaResto = join(TEMPORAL, `.resto-${doc.nombre}.pdf`);
 
     // Pasada 1: sin números en el índice, solo para saber dónde cae cada cosa.
     const primera = montarHtml({
@@ -365,13 +558,19 @@ async function generar() {
       encabezados,
       paginas: null,
     });
-    const { desbordes } = await imprimir(navegador, primera, rutaHtml, rutaPdf, partes.titulo);
+    const { desbordes } = await imprimir(navegador, primera, rutaHtml, partes.titulo, [
+      { ruta: rutaPasada1, conEncabezado: true },
+    ]);
 
-    const { paginas, sinLocalizar } = paginasDeEncabezados(rutaPdf, encabezados);
+    const { paginas, sinLocalizar } = paginasDeEncabezados(rutaPasada1, encabezados);
 
-    // Pasada 2: la definitiva, ya con los números.
+    // Pasada 2: la definitiva, ya con los números, en dos archivos que se unen.
     const segunda = montarHtml({ doc, partes, cuerpoHtml, entradillaHtml, encabezados, paginas });
-    await imprimir(navegador, segunda, rutaHtml, rutaPdf, partes.titulo);
+    await imprimir(navegador, segunda, rutaHtml, partes.titulo, [
+      { ruta: rutaPortada, conEncabezado: false, paginas: "1" },
+      { ruta: rutaResto, conEncabezado: true, paginas: "2-" },
+    ]);
+    unir(rutaPortada, rutaResto, rutaPdf);
 
     // Los números se calcularon sobre la primera pasada: si el índice cambió de
     // tamaño al escribirlos, las páginas ya no valen. Se vuelve a comprobar
@@ -382,6 +581,19 @@ async function generar() {
     );
 
     const total = numeroDePaginas(rutaPdf);
+    const paginasTexto = textoPorPagina(rutaPdf);
+
+    // La portada limpia y la numeración del pie, sobre el PDF ya unido.
+    const { fallos: fallosPaginacion, pies } = comprobarPaginacion(paginasTexto, partes.titulo);
+
+    // Y, con eso, que el número del índice sea el que lleva al pie la página en
+    // la que empieza cada sección.
+    const fallosIndice = comprobarIndiceImpreso({
+      paginasTexto,
+      encabezados,
+      paginasReales: comprobacion.paginas,
+      pies,
+    });
 
     informe.push({
       nombre: doc.nombre,
@@ -391,14 +603,28 @@ async function generar() {
       desbordes,
       sinLocalizar: [...new Set([...sinLocalizar, ...comprobacion.sinLocalizar])],
       desajustes,
+      fallosPaginacion,
+      fallosIndice,
     });
 
-    problemas += desbordes.length + sinLocalizar.length + desajustes.length;
+    problemas +=
+      desbordes.length +
+      sinLocalizar.length +
+      desajustes.length +
+      fallosPaginacion.length +
+      fallosIndice.length;
   }
 
   await navegador.close();
   for (const doc of DOCUMENTOS) {
-    rmSync(join(TEMPORAL, `.render-${doc.nombre}.html`), { force: true });
+    for (const temporal of [
+      `.render-${doc.nombre}.html`,
+      `.pasada1-${doc.nombre}.pdf`,
+      `.portada-${doc.nombre}.pdf`,
+      `.resto-${doc.nombre}.pdf`,
+    ]) {
+      rmSync(join(TEMPORAL, temporal), { force: true });
+    }
   }
 
   console.log("");
@@ -409,12 +635,18 @@ async function generar() {
     console.log(
       `  índice que no cuadra: ${r.desajustes.length} · títulos no localizados: ${r.sinLocalizar.length} · desbordes: ${r.desbordes.length}`,
     );
+    console.log(
+      `  portada y numeración: ${r.fallosPaginacion.length} · índice impreso: ${r.fallosIndice.length}`,
+    );
     for (const d of r.desbordes.slice(0, 8)) {
       console.log(`      desborda <${d.etiqueta} class="${d.clase}"> ${d.caja}→${d.scroll}: ${d.texto}`);
     }
     for (const t of r.sinLocalizar.slice(0, 8)) console.log(`      sin localizar: ${t}`);
     for (const [id, p] of r.desajustes.slice(0, 8)) {
       console.log(`      ${id}: el índice dice ${p}`);
+    }
+    for (const f of [...r.fallosPaginacion, ...r.fallosIndice].slice(0, 8)) {
+      console.log(`      ${f}`);
     }
     console.log("");
   }
@@ -423,7 +655,10 @@ async function generar() {
     console.error(`Hay ${problemas} cosas que revisar. Los PDF están generados, pero no limpios.`);
     process.exitCode = 1;
   } else {
-    console.log("Los tres PDF están generados y comprobados: sin desbordes y con el índice exacto.");
+    console.log(
+      `Los tres PDF están generados y comprobados (portada unida con ${herramientaDeUnion()}): ` +
+        "portada limpia y sin número, sin desbordes y con el índice exacto, número a número.",
+    );
   }
 }
 

@@ -1,7 +1,7 @@
 # Manual de marca — LinkEdu
 
 **Autor:** Ángel Rosales Gálvez
-**Fecha:** 26-11-2028
+**Fecha:** 26-11-2026
 **Alcance:** la aplicación, la página de bienvenida y el anuncio de 30 segundos
 
 Este manual describe **lo que existe hoy**. Donde falta una pieza de marca, lo dice y la marca como

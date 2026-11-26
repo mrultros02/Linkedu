@@ -1,7 +1,7 @@
 # Memoria del proyecto — LinkEdu
 
 **Autor:** Ángel Rosales Gálvez
-**Fecha:** 26-11-2028
+**Fecha:** 26-11-2026
 
 ---
 
